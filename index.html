@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>흥부쌤의 교육LAB</title>
+  <!-- Noto Sans KR Webfont (본문용) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'system-ui', '-apple-system', 'sans-serif'],
+            title: ['"HakgyoansimDunggeunmiso"', '"Noto Sans KR"', 'sans-serif'],
+          },
+          colors: {
+            cotton: {
+              bg: '#FDFBFF',
+              darkBg: '#1A1723',
+              darkCard: '#231F30',
+              plum: '#2E2836',
+              muted: '#655D73',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* 제목 폰트: 학교안심 둥근미소 (눈누 CDN) */
+    @font-face {
+      font-family: 'HakgyoansimDunggeunmiso';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimDunggeunmisoTTF-R.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'HakgyoansimDunggeunmiso';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimDunggeunmisoTTF-B.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+      background-color: #FDFBFF;
+      color: #2E2836;
+    }
+    h1, h2, h3, .font-title {
+      font-family: 'HakgyoansimDunggeunmiso', 'Noto Sans KR', sans-serif;
+    }
+    html.dark body {
+      background-color: #1A1723;
+      color: #F3EFFA;
+    }
+
+    /* 은은한 솜사탕 파스텔 글래스 카드 */
+    .pastel-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(232, 220, 245, 0.85);
+      box-shadow: 0 10px 30px -12px rgba(154, 130, 185, 0.14), 0 4px 12px -4px rgba(244, 180, 210, 0.08);
+    }
+    .pastel-card:hover {
+      box-shadow: 0 18px 36px -12px rgba(154, 130, 185, 0.22), 0 8px 18px -6px rgba(186, 220, 255, 0.18);
+      border-color: rgba(216, 195, 242, 0.95);
+    }
+    html.dark .pastel-card {
+      background: rgba(35, 31, 48, 0.82);
+      border: 1px solid rgba(167, 139, 250, 0.16);
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.45);
+    }
+    html.dark .pastel-card:hover {
+      border-color: rgba(244, 179, 213, 0.32);
+      box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    /* 은은한 솜사탕 그라데이션 버튼 */
+    .btn-cotton {
+      background: linear-gradient(135deg, #F4A7C8 0%, #C6A9F5 52%, #97CCF8 100%);
+      color: #2E2836;
+      box-shadow: 0 6px 18px -6px rgba(186, 152, 232, 0.55);
+    }
+    .btn-cotton:hover {
+      filter: brightness(0.98) saturate(1.06);
+      box-shadow: 0 10px 22px -6px rgba(186, 152, 232, 0.7);
+    }
+    html.dark .btn-cotton {
+      background: linear-gradient(135deg, #E896BA 0%, #B393E8 52%, #80BBE8 100%);
+      color: #1A1723;
+    }
+
+    /* 은은한 배경 파스텔 오브 */
+    .cotton-orb-1 {
+      background: radial-gradient(circle, rgba(252, 231, 243, 0.78) 0%, rgba(252, 231, 243, 0) 70%);
+    }
+    .cotton-orb-2 {
+      background: radial-gradient(circle, rgba(224, 242, 254, 0.78) 0%, rgba(224, 242, 254, 0) 70%);
+    }
+    .cotton-orb-3 {
+      background: radial-gradient(circle, rgba(237, 233, 254, 0.75) 0%, rgba(237, 233, 254, 0) 70%);
+    }
+    html.dark .cotton-orb-1 {
+      background: radial-gradient(circle, rgba(244, 114, 182, 0.13) 0%, rgba(244, 114, 182, 0) 70%);
+    }
+    html.dark .cotton-orb-2 {
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(56, 189, 248, 0) 70%);
+    }
+    html.dark .cotton-orb-3 {
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.14) 0%, rgba(167, 139, 250, 0) 70%);
+    }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* 부드러운 스크롤바 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(196, 178, 224, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(196, 178, 224, 0.7);
+    }
+  </style>
+</head>
+<body class="bg-cotton-bg text-cotton-plum dark:bg-cotton-darkBg dark:text-[#F3EFFA] transition-colors duration-300 min-h-screen flex flex-col relative overflow-x-hidden">
+
+  <!-- 배경 파스텔 솜사탕 오브 (고정 장식) -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div class="cotton-orb-1 absolute -top-28 -left-24 w-[28rem] h-[28rem] rounded-full blur-2xl"></div>
+    <div class="cotton-orb-2 absolute top-24 -right-24 w-[30rem] h-[30rem] rounded-full blur-2xl"></div>
+    <div class="cotton-orb-3 absolute bottom-0 left-1/3 w-[34rem] h-[26rem] rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FDFBFF]/80 dark:bg-[#1A1723]/80 border-b border-[#EFE6F7] dark:border-white/10 transition-colors">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Logo -->
+      <a href="#home" class="flex items-center gap-2.5 group min-w-0">
+        <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#FCE7F3] via-[#EDE9FE] to-[#E0F2FE] dark:from-[#3B2B4A] dark:via-[#31294D] dark:to-[#24374F] border border-[#F3D5E8] dark:border-white/15 flex items-center justify-center text-lg shadow-sm group-hover:scale-105 transition-transform shrink-0">
+          🧪
+        </span>
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="nav-site-title" class="font-title font-bold text-base sm:text-lg tracking-tight text-cotton-plum dark:text-[#F8F5FF] truncate">
+            흥부쌤의 교육LAB
+          </span>
+          <span class="hidden lg:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FCE7F3] dark:bg-[#3A2842] text-[#9D4E76] dark:text-[#F5B8D7]">
+            LAB
+          </span>
+        </div>
+      </a>
+
+      <!-- Anchor Navigation Links (Desktop) -->
+      <nav class="hidden md:flex items-center gap-1 text-sm font-semibold text-cotton-muted dark:text-[#BEB5CF]">
+        <a href="#home" class="px-3.5 py-2 rounded-xl hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:text-cotton-plum dark:hover:text-white transition-colors">홈</a>
+        <a href="#apps" class="px-3.5 py-2 rounded-xl hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:text-cotton-plum dark:hover:text-white transition-colors">앱 모음</a>
+        <a href="#about" class="px-3.5 py-2 rounded-xl hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:text-cotton-plum dark:hover:text-white transition-colors">소개</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Dark/Light Mode Toggle -->
+        <button
+          id="btn-theme-toggle"
+          type="button"
+          title="라이트/다크 모드 전환"
+          class="p-2.5 rounded-xl border border-[#ECE2F5] dark:border-white/10 bg-white/80 dark:bg-white/5 text-cotton-muted dark:text-[#D5CBE8] hover:bg-[#F7F1FC] dark:hover:bg-white/10 transition-colors"
+        >
+          <span id="theme-icon-light" class="hidden">☀️</span>
+          <span id="theme-icon-dark">🌙</span>
+        </button>
+
+        <!-- Manage Mode Toggle -->
+        <button
+          id="btn-manage-toggle"
+          type="button"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[#ECE2F5] dark:border-white/10 bg-white/80 dark:bg-white/5 text-cotton-plum dark:text-[#E7E0F5] hover:bg-[#F7F1FC] dark:hover:bg-white/10 transition-all flex items-center gap-1.5"
+        >
+          <span>⚙️</span>
+          <span class="hidden sm:inline">관리 모드</span>
+        </button>
+
+        <!-- Add App Button -->
+        <button
+          id="btn-add-app"
+          type="button"
+          class="btn-cotton px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold active:scale-95 transition-all flex items-center gap-1"
+        >
+          <span>+</span>
+          <span>앱 추가</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Anchor Links -->
+    <div class="md:hidden border-t border-[#F2EBF9] dark:border-white/10 px-4 py-2 flex items-center justify-center gap-5 text-xs font-semibold text-cotton-muted dark:text-[#BEB5CF]">
+      <a href="#home" class="px-2 py-1 rounded-lg hover:text-cotton-plum dark:hover:text-white">홈</a>
+      <a href="#apps" class="px-2 py-1 rounded-lg hover:text-cotton-plum dark:hover:text-white">앱 모음</a>
+      <a href="#about" class="px-2 py-1 rounded-lg hover:text-cotton-plum dark:hover:text-white">소개</a>
+    </div>
+  </header>
+
+  <!-- Manage Mode Banner -->
+  <div id="manage-banner" class="hidden bg-[#FDF2F8]/90 dark:bg-[#2F2138]/90 border-b border-[#FBCFE8] dark:border-[#6B3B5E]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-[#83395F] dark:text-[#F7C6DF]">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#FCE7F3] dark:bg-[#522D48] text-[#9D4E76] dark:text-[#F9D5E8] text-xs font-bold">✦</span>
+        <span><strong>관리 모드</strong>가 켜져 있습니다. 앱 카드를 수정·삭제하거나 사이트/프로필 정보를 편집할 수 있어요.</span>
+      </div>
+      <button
+        id="btn-edit-profile-banner"
+        type="button"
+        class="px-3 py-1.5 rounded-xl bg-white dark:bg-[#3F2A4D] border border-[#F5C2DC] dark:border-[#7B4B6E] text-[#83395F] dark:text-[#FCE7F3] hover:bg-[#FCE7F3] dark:hover:bg-[#4F3561] font-semibold text-xs transition-colors"
+      >
+        ✏️ 사이트/프로필 편집
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+
+    <!-- 1. Hero Section (#home) -->
+    <section id="home" class="relative pt-12 pb-10 sm:pt-16 sm:pb-14">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <!-- Soft Pastel Pill Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 dark:bg-white/10 border border-[#EEDDF7] dark:border-white/15 text-cotton-muted dark:text-[#DDD4EE] text-xs font-semibold shadow-sm mb-5">
+          <span>☁️</span>
+          <span>따뜻한 교실을 위한 작은 웹앱 실험실</span>
+        </div>
+
+        <h1 id="hero-title" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-cotton-plum dark:text-[#FAF7FF] leading-tight">
+          흥부쌤의 교육LAB
+        </h1>
+
+        <p id="hero-subtitle" class="mt-4 text-base sm:text-lg text-cotton-muted dark:text-[#C5BCD6] max-w-2xl mx-auto leading-relaxed">
+          수업과 일상을 즐겁게 만드는 작은 웹앱 실험실입니다. 필요한 도구를 직접 만들고 나누며, 오늘의 교실을 조금 더 따뜻하게 채워갑니다.
+        </p>
+
+        <!-- Hero CTA Buttons -->
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="#apps"
+            class="btn-cotton px-6 py-3 rounded-2xl text-sm sm:text-base font-bold active:scale-[0.98] transition-all inline-flex items-center gap-2"
+          >
+            <span>✨</span>
+            <span>앱 둘러보기</span>
+          </a>
+          <button
+            id="btn-hero-add-app"
+            type="button"
+            class="px-6 py-3 rounded-2xl text-sm sm:text-base font-bold bg-white/85 dark:bg-white/10 border border-[#E9DCF5] dark:border-white/15 text-cotton-plum dark:text-[#F3EFFA] hover:bg-[#F7F1FC] dark:hover:bg-white/15 shadow-sm transition-all inline-flex items-center gap-1.5"
+          >
+            <span>+</span>
+            <span>새 앱 등록</span>
+          </button>
+        </div>
+
+        <!-- Live Search Bar -->
+        <div class="mt-8 max-w-xl mx-auto">
+          <div class="relative flex items-center">
+            <span class="absolute left-4 text-cotton-muted dark:text-[#AEA4C4] text-base pointer-events-none">🔍</span>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="앱 이름, 설명, 태그로 검색해 보세요..."
+              class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-white/90 dark:bg-[#242032]/90 border border-[#EBDFF6] dark:border-white/15 text-cotton-plum dark:text-white placeholder-[#9C93AE] dark:placeholder-[#8D83A3] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#D3B6F5] dark:focus:ring-[#B393E8] transition-all text-sm sm:text-base"
+            />
+            <button
+              id="btn-clear-search"
+              type="button"
+              class="hidden absolute right-3 p-1.5 rounded-lg text-[#9C93AE] hover:text-cotton-plum dark:hover:text-white hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors text-xs font-bold"
+              title="검색어 지우기"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- Compact Stats Summary -->
+        <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-4 sm:gap-6 px-5 py-2.5 rounded-2xl bg-white/80 dark:bg-white/5 border border-[#EFE5F8] dark:border-white/10 shadow-sm text-xs sm:text-sm">
+          <div class="flex items-center gap-2">
+            <span class="text-cotton-muted dark:text-[#B9AFCB]">보유 웹앱</span>
+            <span id="stat-total-apps" class="font-extrabold text-[#8B5AA8] dark:text-[#D9B8FF] text-sm sm:text-base">0개</span>
+          </div>
+          <span class="h-3.5 w-px bg-[#E8DCF4] dark:bg-white/15"></span>
+          <div class="flex items-center gap-2">
+            <span class="text-cotton-muted dark:text-[#B9AFCB]">카테고리</span>
+            <span id="stat-total-categories" class="font-extrabold text-[#4E84A8] dark:text-[#A5D8FF] text-sm sm:text-base">0개</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Category Filter & App Card Grid (#apps) -->
+    <section id="apps" class="py-8 sm:py-12">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header & Category Pills -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-cotton-plum dark:text-[#FAF7FF] flex items-center gap-2">
+            <span>🫧</span>
+            <span>웹앱 모음</span>
+          </h2>
+
+          <!-- Category Filter Pills -->
+          <div id="category-filters" class="flex flex-wrap items-center gap-2">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- App Cards Grid -->
+        <div id="app-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden text-center py-16 px-4 rounded-3xl border border-dashed border-[#E4D5F2] dark:border-white/15 bg-white/60 dark:bg-white/5">
+          <div class="text-4xl mb-3">☁️</div>
+          <h3 class="text-lg font-bold text-cotton-plum dark:text-[#F3EFFA]">조건에 맞는 웹앱이 없어요</h3>
+          <p class="mt-1 text-sm text-cotton-muted dark:text-[#B9AFCB]">검색어나 카테고리를 바꾸거나 새로운 웹앱을 등록해 보세요.</p>
+          <button
+            id="btn-reset-filters"
+            type="button"
+            class="mt-5 px-4 py-2 rounded-xl bg-[#F3EAFB] dark:bg-white/10 text-cotton-plum dark:text-white text-sm font-semibold hover:bg-[#E9DAF8] dark:hover:bg-white/20 transition-colors"
+          >
+            필터 초기화
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. About & GitHub Pages Export Section (#about) -->
+    <section id="about" class="py-12 sm:py-16 border-t border-[#F0E6F8] dark:border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 sm:gap-8">
+          <!-- Creator Intro Card -->
+          <div class="lg:col-span-3 pastel-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex items-center gap-4">
+                  <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#FCE7F3] via-[#EDE9FE] to-[#E0F2FE] dark:from-[#3D2B4C] dark:via-[#322B50] dark:to-[#243850] border border-[#F2D9EA] dark:border-white/10 flex items-center justify-center text-2xl shadow-sm shrink-0">
+                    🧑‍🏫
+                  </div>
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#9D63B5] dark:text-[#D5B2F2]">About Lab</span>
+                    <h3 id="about-creator-name" class="text-xl font-extrabold text-cotton-plum dark:text-[#FAF7FF] mt-0.5">
+                      흥부쌤
+                    </h3>
+                  </div>
+                </div>
+                <button
+                  id="btn-edit-profile-card"
+                  type="button"
+                  class="hidden px-3 py-1.5 rounded-xl text-xs font-semibold border border-[#E8DCF4] dark:border-white/15 bg-white/80 dark:bg-white/5 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#F7F1FC] dark:hover:bg-white/10 transition-colors"
+                >
+                  ✏️ 프로필 수정
+                </button>
+              </div>
+
+              <p id="about-creator-bio" class="mt-5 text-sm sm:text-base text-cotton-muted dark:text-[#C5BCD6] leading-relaxed">
+                아이들과 함께 웃고 배우는 교실을 꿈꾸며, 수업과 학급 운영에 꼭 필요한 작은 웹앱들을 직접 만들고 있습니다. 교육연극, 학급 활동, 간편한 수업 도구를 이곳에 차곡차곡 기록해 나갑니다.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-[#F2EBF9] dark:border-white/10 flex flex-wrap items-center gap-3">
+              <a
+                id="about-github-link"
+                href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#F5EEFB] dark:bg-white/10 text-cotton-plum dark:text-[#F3EFFA] text-sm font-semibold hover:bg-[#EBE0F8] dark:hover:bg-white/15 transition-colors"
+              >
+                <span>🐙</span>
+                <span>GitHub 방문하기</span>
+              </a>
+              <a
+                id="about-email-link"
+                href="mailto:heungbu.lab@example.com"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#EBE0F6] dark:border-white/15 bg-white/80 dark:bg-white/5 text-cotton-muted dark:text-[#D5CBE8] text-sm font-medium hover:bg-[#F8F3FD] dark:hover:bg-white/10 transition-colors"
+              >
+                <span>✉️</span>
+                <span id="about-email-text">heungbu.lab@example.com</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- GitHub Pages Export & Data Management Card -->
+          <div class="lg:col-span-2 pastel-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-[#FFF7FB]/90 via-[#FAF6FF]/90 to-[#F2F9FF]/90 dark:from-[#2A2238]/90 dark:via-[#241F34]/90 dark:to-[#1F293B]/90">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E0F2FE] dark:bg-[#1E3A52] text-[#356C91] dark:text-[#A5D8FF] text-xs font-bold mb-3">
+                <span>🌐</span>
+                <span>GitHub Pages 배포</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-cotton-plum dark:text-[#FAF7FF]">
+                내 교육LAB 내보내기
+              </h3>
+              <p class="mt-2 text-sm text-cotton-muted dark:text-[#C0B7D1] leading-relaxed">
+                현재 브라우저에 저장된 앱 목록과 수정된 프로필이 기본값으로 담긴 완성형 <code class="px-1.5 py-0.5 rounded-md bg-white/90 dark:bg-white/10 text-[#8B5AA8] dark:text-[#DFC2FF] text-xs font-mono">index.html</code> 파일을 내려받습니다. GitHub 저장소에 그대로 올리면 바로 배포됩니다.
+              </p>
+            </div>
+
+            <div class="mt-6 flex flex-col gap-2.5">
+              <button
+                id="btn-export-html"
+                type="button"
+                class="btn-cotton w-full px-4 py-3 rounded-xl font-bold text-sm active:scale-[0.99] transition-all flex items-center justify-center gap-2"
+              >
+                <span>⬇️</span>
+                <span>GitHub Pages용 index.html 다운로드</span>
+              </button>
+              <button
+                id="btn-reset-sample"
+                type="button"
+                class="w-full px-4 py-2.5 rounded-xl border border-[#EAE0F5] dark:border-white/15 bg-white/80 dark:bg-white/5 hover:bg-[#F7F1FC] dark:hover:bg-white/10 text-cotton-muted dark:text-[#C5BCD6] font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5"
+              >
+                <span>🔄</span>
+                <span>기본 샘플 데이터로 초기화</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#F0E6F8] dark:border-white/10 py-6 text-center text-xs text-cotton-muted dark:text-[#9D93B2]">
+    <div class="max-w-6xl mx-auto px-4">
+      <span id="footer-text">© 2026 흥부쌤의 교육LAB. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- Modal 1: Add / Edit App Modal                             -->
+  <!-- ========================================================= -->
+  <div id="app-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2E2836]/45 dark:bg-black/65 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-3xl bg-[#FDFBFF] dark:bg-[#231F30] border border-[#EBDFF6] dark:border-white/15 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-[#F2EBF9] dark:border-white/10 flex items-center justify-between">
+        <h3 id="app-modal-title" class="text-lg font-extrabold text-cotton-plum dark:text-white">새 웹앱 등록</h3>
+        <button id="btn-close-app-modal" type="button" class="p-2 rounded-xl text-cotton-muted hover:text-cotton-plum dark:hover:text-white hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Form -->
+      <form id="app-form" class="p-6 space-y-4 overflow-y-auto">
+        <input type="hidden" id="app-id" />
+
+        <!-- App Name & Emoji -->
+        <div class="grid grid-cols-4 gap-3">
+          <div class="col-span-3">
+            <label for="app-title" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">앱 이름 *</label>
+            <input
+              id="app-title"
+              type="text"
+              required
+              placeholder="예: 두근두근 모둠 뽑기"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]"
+            />
+          </div>
+          <div class="col-span-1">
+            <label for="app-icon" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">아이콘</label>
+            <input
+              id="app-icon"
+              type="text"
+              maxlength="4"
+              value="✨"
+              placeholder="🧪"
+              class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-center text-lg focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]"
+            />
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div>
+          <label for="app-desc" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">한 줄 설명 *</label>
+          <textarea
+            id="app-desc"
+            rows="2"
+            required
+            placeholder="이 웹앱이 수업이나 일상에서 어떻게 쓰이는지 간단히 적어주세요."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5] resize-none"
+          ></textarea>
+        </div>
+
+        <!-- URL -->
+        <div>
+          <label for="app-url" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">웹앱 URL *</label>
+          <input
+            id="app-url"
+            type="url"
+            required
+            placeholder="https://username.github.io/my-app/"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]"
+          />
+        </div>
+
+        <!-- Category & Badge -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="app-category" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">카테고리</label>
+            <select
+              id="app-category"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]"
+            >
+              <option value="수업/학급">수업/학급</option>
+              <option value="교육연극">교육연극</option>
+              <option value="게임/활동">게임/활동</option>
+              <option value="유틸리티">유틸리티</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+          <div>
+            <label for="app-badge" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">배지</label>
+            <select
+              id="app-badge"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]"
+            >
+              <option value="">없음</option>
+              <option value="NEW">NEW</option>
+              <option value="인기">인기</option>
+              <option value="추천">추천</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Tags -->
+        <div>
+          <label for="app-tags" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">태그 (쉼표로 구분)</label>
+          <input
+            id="app-tags"
+            type="text"
+            placeholder="예: 교육연극, 모둠활동, 타이머"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]"
+          />
+        </div>
+
+        <!-- Pastel Accent Color Selector -->
+        <div>
+          <label class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-2">대표 파스텔 컬러</label>
+          <div id="color-picker" class="flex flex-wrap items-center gap-2.5">
+            <!-- Rendered by JS -->
+          </div>
+          <input type="hidden" id="app-color" value="pink" />
+        </div>
+
+        <!-- Submit Buttons -->
+        <div class="pt-3 flex items-center justify-end gap-2 border-t border-[#F2EBF9] dark:border-white/10">
+          <button
+            id="btn-cancel-app-modal"
+            type="button"
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold text-cotton-muted dark:text-[#C5BCD6] hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors"
+          >
+            취소
+          </button>
+          <button
+            type="submit"
+            class="btn-cotton px-5 py-2.5 rounded-xl text-sm font-bold transition-all"
+          >
+            저장하기
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- Modal 2: Edit Site & Profile Modal                        -->
+  <!-- ========================================================= -->
+  <div id="profile-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2E2836]/45 dark:bg-black/65 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-3xl bg-[#FDFBFF] dark:bg-[#231F30] border border-[#EBDFF6] dark:border-white/15 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-[#F2EBF9] dark:border-white/10 flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-cotton-plum dark:text-white">사이트 및 프로필 편집</h3>
+        <button id="btn-close-profile-modal" type="button" class="p-2 rounded-xl text-cotton-muted hover:text-cotton-plum dark:hover:text-white hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <form id="profile-form" class="p-6 space-y-4 overflow-y-auto">
+        <div>
+          <label for="prof-site-title" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">사이트 이름</label>
+          <input id="prof-site-title" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]" />
+        </div>
+        <div>
+          <label for="prof-hero-title" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">메인 타이틀</label>
+          <input id="prof-hero-title" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]" />
+        </div>
+        <div>
+          <label for="prof-hero-subtitle" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">히어로 소개 문구</label>
+          <textarea id="prof-hero-subtitle" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5] resize-none"></textarea>
+        </div>
+        <div class="pt-2 border-t border-[#F2EBF9] dark:border-white/10">
+          <label for="prof-creator-name" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">제작자 이름 / 닉네임</label>
+          <input id="prof-creator-name" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]" />
+        </div>
+        <div>
+          <label for="prof-creator-bio" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">제작자 소개글</label>
+          <textarea id="prof-creator-bio" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5] resize-none"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="prof-github" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">GitHub URL</label>
+            <input id="prof-github" type="url" placeholder="https://github.com/username" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]" />
+          </div>
+          <div>
+            <label for="prof-email" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">이메일</label>
+            <input id="prof-email" type="email" placeholder="heungbu.lab@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]" />
+          </div>
+        </div>
+
+        <div class="pt-3 flex items-center justify-end gap-2 border-t border-[#F2EBF9] dark:border-white/10">
+          <button id="btn-cancel-profile-modal" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-cotton-muted dark:text-[#C5BCD6] hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors">
+            취소
+          </button>
+          <button type="submit" class="btn-cotton px-5 py-2.5 rounded-xl text-sm font-bold transition-all">
+            적용하기
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- Modal 3: Custom Confirmation Modal (No native confirm())  -->
+  <!-- ========================================================= -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2E2836]/45 dark:bg-black/65 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-3xl bg-[#FDFBFF] dark:bg-[#231F30] border border-[#EBDFF6] dark:border-white/15 shadow-2xl p-6 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-[#FCE7F3] dark:bg-[#43253B] text-[#B84A78] dark:text-[#F8B4D4] flex items-center justify-center text-2xl mx-auto mb-3">
+        🌸
+      </div>
+      <h3 id="confirm-title" class="text-lg font-extrabold text-cotton-plum dark:text-white">정말 진행할까요?</h3>
+      <p id="confirm-message" class="mt-2 text-sm text-cotton-muted dark:text-[#C0B7D1] leading-relaxed"></p>
+      <div class="mt-6 flex items-center justify-center gap-2.5">
+        <button id="btn-confirm-cancel" type="button" class="flex-1 px-4 py-2.5 rounded-xl border border-[#E8DCF4] dark:border-white/15 text-sm font-semibold text-cotton-muted dark:text-[#D5CBE8] hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors">
+          취소
+        </button>
+        <button id="btn-confirm-ok" type="button" class="flex-1 px-4 py-2.5 rounded-xl bg-[#F4A7C8] hover:bg-[#EB92B8] text-[#2E2836] text-sm font-bold shadow-sm transition-colors">
+          확인
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-3 transition-all duration-300">
+    <div class="px-5 py-3 rounded-2xl bg-[#2E2836] dark:bg-[#F5EEFB] text-white dark:text-[#2E2836] text-sm font-semibold shadow-xl flex items-center gap-2">
+      <span id="toast-icon">✨</span>
+      <span id="toast-message">저장되었습니다.</span>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    (function () {
+      const STORAGE_KEY = 'heungbu_edulab_v1';
+      const THEME_KEY = 'heungbu_edulab_theme';
+
+      const CATEGORIES = ['전체', '수업/학급', '교육연극', '게임/활동', '유틸리티', '기타'];
+
+      // 은은한 솜사탕 파스텔 컬러 프리셋 (파스텔 배경 + 톤 다운된 진한 글씨)
+      const COLOR_PRESETS = {
+        pink: {
+          label: '솜사탕 핑크',
+          dot: 'bg-[#F7C6DF]',
+          iconBg: 'bg-[#FCE7F3] dark:bg-[#42283C] text-[#9D4E76] dark:text-[#F8B8D8]',
+          catBg: 'bg-[#FCE7F3] dark:bg-[#3F263A] text-[#94476E] dark:text-[#F5B8D7]',
+          ring: 'ring-[#E89AC2]',
+        },
+        sky: {
+          label: '파스텔 스카이',
+          dot: 'bg-[#BAE0FA]',
+          iconBg: 'bg-[#E0F2FE] dark:bg-[#22394F] text-[#356C91] dark:text-[#9FD6FC]',
+          catBg: 'bg-[#E0F2FE] dark:bg-[#20364A] text-[#326587] dark:text-[#9FD6FC]',
+          ring: 'ring-[#8FC5EE]',
+        },
+        lavender: {
+          label: '소프트 라벤더',
+          dot: 'bg-[#D7C6FA]',
+          iconBg: 'bg-[#EDE9FE] dark:bg-[#342A4F] text-[#6B4EA1] dark:text-[#D4BFFF]',
+          catBg: 'bg-[#EDE9FE] dark:bg-[#32284A] text-[#654999] dark:text-[#D4BFFF]',
+          ring: 'ring-[#B89DF0]',
+        },
+        mint: {
+          label: '크림 민트',
+          dot: 'bg-[#BCEAD5]',
+          iconBg: 'bg-[#DCFCE7] dark:bg-[#1E3B33] text-[#2F755A] dark:text-[#9CE5C4]',
+          catBg: 'bg-[#DCFCE7] dark:bg-[#1E3830] text-[#2D6E55] dark:text-[#9CE5C4]',
+          ring: 'ring-[#8ED6B5]',
+        },
+        peach: {
+          label: '살구 피치',
+          dot: 'bg-[#FCD5B8]',
+          iconBg: 'bg-[#FFEDD5] dark:bg-[#443023] text-[#9C5B2E] dark:text-[#FBC99F]',
+          catBg: 'bg-[#FFEDD5] dark:bg-[#402D20] text-[#94562B] dark:text-[#FBC99F]',
+          ring: 'ring-[#F2B488]',
+        },
+      };
+
+      // 카테고리별 기본 파스텔 배지 매핑
+      const CATEGORY_COLOR_MAP = {
+        '수업/학급': 'sky',
+        '교육연극': 'pink',
+        '게임/활동': 'peach',
+        '유틸리티': 'mint',
+        '기타': 'lavender',
+      };
+
+      // Default / Embedded Data (Replaced automatically on HTML export)
+      /* __INITIAL_DATA_START__ */
+      const INITIAL_DATA = {
+        profile: {
+          siteTitle: '흥부쌤의 교육LAB',
+          heroTitle: '흥부쌤의 교육LAB',
+          heroSubtitle: '수업과 일상을 즐겁게 만드는 작은 웹앱 실험실입니다. 필요한 도구를 직접 만들고 나누며, 오늘의 교실을 조금 더 따뜻하게 채워갑니다.',
+          creatorName: '흥부쌤',
+          creatorBio: '아이들과 함께 웃고 배우는 교실을 꿈꾸며, 수업과 학급 운영에 꼭 필요한 작은 웹앱들을 직접 만들고 있습니다. 교육연극, 학급 활동, 간편한 수업 도구를 이곳에 차곡차곡 기록해 나갑니다.',
+          githubUrl: 'https://github.com',
+          email: 'heungbu.lab@example.com',
+        },
+        apps: [
+          {
+            id: 'app-1',
+            title: '교육연극 활동 모음',
+            description: '교실에서 바로 활용할 수 있는 몸풀기, 정지장면, 즉흥극 등 교육연극 기법과 활동 카드를 한눈에 살펴봅니다.',
+            url: 'https://example.com/edu-drama',
+            category: '교육연극',
+            icon: '🎭',
+            color: 'pink',
+            badge: '추천',
+            tags: ['교육연극', '몸풀기', '표현활동'],
+          },
+          {
+            id: 'app-2',
+            title: '우리 반 1년 기억 뉴스',
+            description: '한 해 동안 우리 반의 소중한 추억과 사건들을 신문·뉴스 카드 형태로 모아보고 함께 회고하는 학급 아카이브입니다.',
+            url: 'https://example.com/class-news',
+            category: '수업/학급',
+            icon: '📰',
+            color: 'sky',
+            badge: '인기',
+            tags: ['학급경영', '추억기록', '학급뉴스'],
+          },
+          {
+            id: 'app-3',
+            title: '두근두근 모둠 뽑기 & 타이머',
+            description: '공정하고 재미있는 랜덤 모둠 편성과 발표·활동 시간을 알려주는 대형 화면 타이머를 하나로 담았습니다.',
+            url: 'https://example.com/group-timer',
+            category: '수업/학급',
+            icon: '⏱️',
+            color: 'lavender',
+            badge: '인기',
+            tags: ['모둠뽑기', '수업타이머', '발표자'],
+          },
+          {
+            id: 'app-4',
+            title: '쉬는 시간 미니 게임',
+            description: '쉬는 시간이나 자투리 시간에 아이들과 함께 가볍게 즐길 수 있는 초성 퀴즈·두뇌 퍼즐 미니 게임 모음입니다.',
+            url: 'https://example.com/break-game',
+            category: '게임/활동',
+            icon: '🎮',
+            color: 'peach',
+            badge: 'NEW',
+            tags: ['쉬는시간', '아이스브레이킹', '미니게임'],
+          },
+          {
+            id: 'app-5',
+            title: '수업용 체크리스트 & 메모',
+            description: '오늘의 알림장, 준비물, 수업 진행 단계를 칠판 화면에 깔끔하게 띄워두고 체크할 수 있는 간편 메모 도구입니다.',
+            url: 'https://example.com/class-memo',
+            category: '유틸리티',
+            icon: '📝',
+            color: 'mint',
+            badge: '',
+            tags: ['체크리스트', '알림장', '칠판메모'],
+          },
+        ],
+      };
+      /* __INITIAL_DATA_END__ */
+
+      // Application State
+      let state = {
+        profile: { ...INITIAL_DATA.profile },
+        apps: JSON.parse(JSON.stringify(INITIAL_DATA.apps)),
+        selectedCategory: '전체',
+        searchQuery: '',
+        manageMode: false,
+      };
+
+      let pendingConfirmCallback = null;
+      let toastTimer = null;
+
+      // DOM Elements
+      const els = {
+        navSiteTitle: document.getElementById('nav-site-title'),
+        heroTitle: document.getElementById('hero-title'),
+        heroSubtitle: document.getElementById('hero-subtitle'),
+        statTotalApps: document.getElementById('stat-total-apps'),
+        statTotalCategories: document.getElementById('stat-total-categories'),
+        searchInput: document.getElementById('search-input'),
+        btnClearSearch: document.getElementById('btn-clear-search'),
+        categoryFilters: document.getElementById('category-filters'),
+        appGrid: document.getElementById('app-grid'),
+        emptyState: document.getElementById('empty-state'),
+        btnResetFilters: document.getElementById('btn-reset-filters'),
+
+        // About
+        aboutCreatorName: document.getElementById('about-creator-name'),
+        aboutCreatorBio: document.getElementById('about-creator-bio'),
+        aboutGithubLink: document.getElementById('about-github-link'),
+        aboutEmailLink: document.getElementById('about-email-link'),
+        aboutEmailText: document.getElementById('about-email-text'),
+        footerText: document.getElementById('footer-text'),
+
+        // Controls
+        btnThemeToggle: document.getElementById('btn-theme-toggle'),
+        themeIconLight: document.getElementById('theme-icon-light'),
+        themeIconDark: document.getElementById('theme-icon-dark'),
+        btnManageToggle: document.getElementById('btn-manage-toggle'),
+        manageBanner: document.getElementById('manage-banner'),
+        btnEditProfileBanner: document.getElementById('btn-edit-profile-banner'),
+        btnEditProfileCard: document.getElementById('btn-edit-profile-card'),
+        btnAddApp: document.getElementById('btn-add-app'),
+        btnHeroAddApp: document.getElementById('btn-hero-add-app'),
+        btnExportHtml: document.getElementById('btn-export-html'),
+        btnResetSample: document.getElementById('btn-reset-sample'),
+
+        // App Modal
+        appModal: document.getElementById('app-modal'),
+        appModalTitle: document.getElementById('app-modal-title'),
+        appForm: document.getElementById('app-form'),
+        appId: document.getElementById('app-id'),
+        appTitle: document.getElementById('app-title'),
+        appIcon: document.getElementById('app-icon'),
+        appDesc: document.getElementById('app-desc'),
+        appUrl: document.getElementById('app-url'),
+        appCategory: document.getElementById('app-category'),
+        appBadge: document.getElementById('app-badge'),
+        appTags: document.getElementById('app-tags'),
+        appColor: document.getElementById('app-color'),
+        colorPicker: document.getElementById('color-picker'),
+        btnCloseAppModal: document.getElementById('btn-close-app-modal'),
+        btnCancelAppModal: document.getElementById('btn-cancel-app-modal'),
+
+        // Profile Modal
+        profileModal: document.getElementById('profile-modal'),
+        profileForm: document.getElementById('profile-form'),
+        profSiteTitle: document.getElementById('prof-site-title'),
+        profHeroTitle: document.getElementById('prof-hero-title'),
+        profHeroSubtitle: document.getElementById('prof-hero-subtitle'),
+        profCreatorName: document.getElementById('prof-creator-name'),
+        profCreatorBio: document.getElementById('prof-creator-bio'),
+        profGithub: document.getElementById('prof-github'),
+        profEmail: document.getElementById('prof-email'),
+        btnCloseProfileModal: document.getElementById('btn-close-profile-modal'),
+        btnCancelProfileModal: document.getElementById('btn-cancel-profile-modal'),
+
+        // Confirm Modal
+        confirmModal: document.getElementById('confirm-modal'),
+        confirmTitle: document.getElementById('confirm-title'),
+        confirmMessage: document.getElementById('confirm-message'),
+        btnConfirmCancel: document.getElementById('btn-confirm-cancel'),
+        btnConfirmOk: document.getElementById('btn-confirm-ok'),
+
+        // Toast
+        toast: document.getElementById('toast'),
+        toastIcon: document.getElementById('toast-icon'),
+        toastMessage: document.getElementById('toast-message'),
+      };
+
+      // =========================================================
+      // Utilities
+      // =========================================================
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(message, icon = '✨') {
+        els.toastIcon.textContent = icon;
+        els.toastMessage.textContent = message;
+        els.toast.classList.remove('opacity-0', 'translate-y-3');
+        els.toast.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toast.classList.remove('opacity-100', 'translate-y-0');
+          els.toast.classList.add('opacity-0', 'translate-y-3');
+        }, 2600);
+      }
+
+      function openConfirm(title, message, onConfirm) {
+        els.confirmTitle.textContent = title;
+        els.confirmMessage.textContent = message;
+        pendingConfirmCallback = onConfirm;
+        els.confirmModal.classList.remove('hidden');
+      }
+
+      function closeConfirm() {
+        els.confirmModal.classList.add('hidden');
+        pendingConfirmCallback = null;
+      }
+
+      // =========================================================
+      // Persistence (localStorage)
+      // =========================================================
+      function loadData() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && Array.isArray(parsed.apps) && parsed.profile) {
+              state.profile = { ...INITIAL_DATA.profile, ...parsed.profile };
+              state.apps = parsed.apps;
+            }
+          }
+        } catch (err) {
+          console.error('Failed to load from localStorage:', err);
+        }
+      }
+
+      function saveData() {
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              profile: state.profile,
+              apps: state.apps,
+            })
+          );
+        } catch (err) {
+          console.error('Failed to save to localStorage:', err);
+        }
+      }
+
+      // =========================================================
+      // Theme Management (Light mode default for cotton-candy pastel)
+      // =========================================================
+      function initTheme() {
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        const isDark = savedTheme === 'dark';
+        applyTheme(isDark);
+      }
+
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        els.themeIconLight.classList.toggle('hidden', !isDark);
+        els.themeIconDark.classList.toggle('hidden', isDark);
+        localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      }
+
+      // =========================================================
+      // Rendering
+      // =========================================================
+      function renderProfile() {
+        const p = state.profile;
+        document.title = p.siteTitle;
+        els.navSiteTitle.textContent = p.siteTitle;
+        els.heroTitle.textContent = p.heroTitle;
+        els.heroSubtitle.textContent = p.heroSubtitle;
+        els.aboutCreatorName.textContent = p.creatorName;
+        els.aboutCreatorBio.textContent = p.creatorBio;
+
+        if (p.githubUrl) {
+          els.aboutGithubLink.href = p.githubUrl;
+          els.aboutGithubLink.classList.remove('hidden');
+        } else {
+          els.aboutGithubLink.classList.add('hidden');
+        }
+
+        if (p.email) {
+          els.aboutEmailLink.href = 'mailto:' + p.email;
+          els.aboutEmailText.textContent = p.email;
+          els.aboutEmailLink.classList.remove('hidden');
+        } else {
+          els.aboutEmailLink.classList.add('hidden');
+        }
+
+        els.footerText.textContent = `© ${new Date().getFullYear()} ${p.siteTitle}. All rights reserved.`;
+      }
+
+      function renderStats() {
+        els.statTotalApps.textContent = `${state.apps.length}개`;
+        const uniqueCategories = new Set(state.apps.map((a) => a.category));
+        els.statTotalCategories.textContent = `${uniqueCategories.size}개`;
+      }
+
+      function renderCategoryFilters() {
+        els.categoryFilters.innerHTML = CATEGORIES.map((cat) => {
+          const isActive = state.selectedCategory === cat;
+          const count = cat === '전체' ? state.apps.length : state.apps.filter((a) => a.category === cat).length;
+          const activeClasses = isActive
+            ? 'btn-cotton border-transparent font-bold'
+            : 'bg-white/80 dark:bg-white/5 text-cotton-muted dark:text-[#C5BCD6] border-[#EAE0F5] dark:border-white/10 hover:bg-[#F7F1FC] dark:hover:bg-white/10';
+          return `
+            <button
+              type="button"
+              data-category="${escapeHtml(cat)}"
+              class="category-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all flex items-center gap-1.5 ${activeClasses}"
+            >
+              <span>${escapeHtml(cat)}</span>
+              <span class="text-[11px] opacity-75">${count}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function getBadgeHtml(badge) {
+        if (!badge) return '';
+        const styles = {
+          NEW: 'bg-[#DCFCE7] dark:bg-[#1F3A32] text-[#2F755A] dark:text-[#9CE5C4]',
+          인기: 'bg-[#FCE7F3] dark:bg-[#42283C] text-[#9D4E76] dark:text-[#F8B8D8]',
+          추천: 'bg-[#FFEDD5] dark:bg-[#443023] text-[#9C5B2E] dark:text-[#FBC99F]',
+        };
+        const cls = styles[badge] || 'bg-[#EDE9FE] dark:bg-[#342A4F] text-[#6B4EA1] dark:text-[#D4BFFF]';
+        return `<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold ${cls}">${escapeHtml(badge)}</span>`;
+      }
+
+      function renderApps() {
+        const query = state.searchQuery.trim().toLowerCase();
+        const filtered = state.apps.filter((app) => {
+          const matchCat = state.selectedCategory === '전체' || app.category === state.selectedCategory;
+          if (!matchCat) return false;
+          if (!query) return true;
+          const inTitle = (app.title || '').toLowerCase().includes(query);
+          const inDesc = (app.description || '').toLowerCase().includes(query);
+          const inTags = (app.tags || []).some((t) => t.toLowerCase().includes(query));
+          return inTitle || inDesc || inTags;
+        });
+
+        if (filtered.length === 0) {
+          els.appGrid.innerHTML = '';
+          els.emptyState.classList.remove('hidden');
+          return;
+        }
+
+        els.emptyState.classList.add('hidden');
+        els.appGrid.innerHTML = filtered
+          .map((app) => {
+            const preset = COLOR_PRESETS[app.color] || COLOR_PRESETS.pink;
+            const catColorKey = CATEGORY_COLOR_MAP[app.category] || 'lavender';
+            const catPreset = COLOR_PRESETS[catColorKey] || COLOR_PRESETS.lavender;
+
+            const tagsHtml = (app.tags || [])
+              .slice(0, 4)
+              .map(
+                (tag) =>
+                  `<span class="px-2 py-0.5 rounded-lg bg-[#F6F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#BFB5D4] text-[11px] font-medium">#${escapeHtml(tag)}</span>`
+              )
+              .join('');
+
+            const manageControls = state.manageMode
+              ? `
+                <div class="mt-3 pt-3 border-t border-[#F2EBF9] dark:border-white/10 flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-action="edit"
+                    data-id="${escapeHtml(app.id)}"
+                    class="flex-1 py-2 rounded-xl bg-[#F5EEFB] dark:bg-white/10 hover:bg-[#ECE0F8] dark:hover:bg-white/15 text-cotton-plum dark:text-[#F3EFFA] text-xs font-semibold transition-colors"
+                  >
+                    ✏️ 수정
+                  </button>
+                  <button
+                    type="button"
+                    data-action="delete"
+                    data-id="${escapeHtml(app.id)}"
+                    class="flex-1 py-2 rounded-xl bg-[#FCE7F3] dark:bg-[#42283C] hover:bg-[#F9D5E8] dark:hover:bg-[#52304B] text-[#9D4E76] dark:text-[#F8B8D8] text-xs font-semibold transition-colors"
+                  >
+                    🗑️ 삭제
+                  </button>
+                </div>
+              `
+              : '';
+
+            return `
+              <article class="pastel-card group rounded-3xl p-5 sm:p-6 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                  <!-- Card Top: Icon + Category & Status Badge -->
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="w-12 h-12 rounded-2xl ${preset.iconBg} flex items-center justify-center text-2xl shadow-sm group-hover:scale-105 transition-transform shrink-0">
+                      ${escapeHtml(app.icon || '✨')}
+                    </div>
+                    <div class="flex flex-wrap items-center justify-end gap-1.5">
+                      <span class="px-2.5 py-0.5 rounded-full ${catPreset.catBg} text-[11px] font-bold">
+                        ${escapeHtml(app.category)}
+                      </span>
+                      ${getBadgeHtml(app.badge)}
+                    </div>
+                  </div>
+
+                  <!-- Title & Description -->
+                  <h3 class="mt-4 text-lg font-extrabold text-cotton-plum dark:text-[#FAF7FF] group-hover:text-[#7E4EA1] dark:group-hover:text-[#DFC2FF] transition-colors">
+                    ${escapeHtml(app.title)}
+                  </h3>
+                  <p class="mt-1.5 text-sm text-cotton-muted dark:text-[#C0B7D1] leading-relaxed line-clamp-2 min-h-[2.6rem]">
+                    ${escapeHtml(app.description)}
+                  </p>
+
+                  <!-- Tags -->
+                  <div class="mt-4 flex flex-wrap gap-1.5 min-h-[1.5rem]">
+                    ${tagsHtml}
+                  </div>
+                </div>
+
+                <!-- Primary Action -->
+                <div class="mt-5">
+                  <a
+                    href="${escapeHtml(app.url)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full py-2.5 px-4 rounded-xl bg-[#F5EEFB] dark:bg-white/10 hover:bg-gradient-to-r hover:from-[#F4A7C8] hover:via-[#C6A9F5] hover:to-[#97CCF8] text-cotton-plum dark:text-[#F3EFFA] hover:text-[#2E2836] dark:hover:text-[#1A1723] text-sm font-bold transition-all flex items-center justify-center gap-1.5"
+                  >
+                    <span>열어보기</span>
+                    <span class="text-xs">↗</span>
+                  </a>
+                  ${manageControls}
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      function renderManageModeUI() {
+        els.manageBanner.classList.toggle('hidden', !state.manageMode);
+        els.btnEditProfileCard.classList.toggle('hidden', !state.manageMode);
+
+        if (state.manageMode) {
+          els.btnManageToggle.classList.add('border-[#F2B5D4]', 'bg-[#FCE7F3]', 'dark:bg-[#42283C]', 'text-[#8D3E66]', 'dark:text-[#F8B8D8]');
+          els.btnManageToggle.classList.remove('border-[#ECE2F5]', 'dark:border-white/10', 'bg-white/80', 'dark:bg-white/5');
+        } else {
+          els.btnManageToggle.classList.remove('border-[#F2B5D4]', 'bg-[#FCE7F3]', 'dark:bg-[#42283C]', 'text-[#8D3E66]', 'dark:text-[#F8B8D8]');
+          els.btnManageToggle.classList.add('border-[#ECE2F5]', 'dark:border-white/10', 'bg-white/80', 'dark:bg-white/5');
+        }
+      }
+
+      function renderAll() {
+        renderProfile();
+        renderStats();
+        renderCategoryFilters();
+        renderManageModeUI();
+        renderApps();
+      }
+
+      // =========================================================
+      // App Modal (Add / Edit)
+      // =========================================================
+      function renderColorPicker(selectedColor) {
+        els.colorPicker.innerHTML = Object.entries(COLOR_PRESETS)
+          .map(([key, preset]) => {
+            const isSelected = key === selectedColor;
+            const ringCls = isSelected
+              ? `ring-2 ring-offset-2 dark:ring-offset-[#231F30] ${preset.ring} scale-110`
+              : 'opacity-85 hover:opacity-100';
+            return `
+              <button
+                type="button"
+                data-color="${key}"
+                title="${preset.label}"
+                class="color-dot w-8 h-8 rounded-full ${preset.dot} ${ringCls} border border-white/80 dark:border-white/20 shadow-sm transition-all"
+              ></button>
+            `;
+          })
+          .join('');
+      }
+
+      function openAppModal(app = null) {
+        if (app) {
+          els.appModalTitle.textContent = '웹앱 수정';
+          els.appId.value = app.id;
+          els.appTitle.value = app.title;
+          els.appIcon.value = app.icon || '✨';
+          els.appDesc.value = app.description;
+          els.appUrl.value = app.url;
+          els.appCategory.value = app.category;
+          els.appBadge.value = app.badge || '';
+          els.appTags.value = (app.tags || []).join(', ');
+          els.appColor.value = app.color || 'pink';
+          renderColorPicker(app.color || 'pink');
+        } else {
+          els.appModalTitle.textContent = '새 웹앱 등록';
+          els.appForm.reset();
+          els.appId.value = '';
+          els.appIcon.value = '✨';
+          els.appColor.value = 'pink';
+          renderColorPicker('pink');
+        }
+        els.appModal.classList.remove('hidden');
+        els.appTitle.focus();
+      }
+
+      function closeAppModal() {
+        els.appModal.classList.add('hidden');
+      }
+
+      // =========================================================
+      // Profile Modal
+      // =========================================================
+      function openProfileModal() {
+        const p = state.profile;
+        els.profSiteTitle.value = p.siteTitle;
+        els.profHeroTitle.value = p.heroTitle;
+        els.profHeroSubtitle.value = p.heroSubtitle;
+        els.profCreatorName.value = p.creatorName;
+        els.profCreatorBio.value = p.creatorBio;
+        els.profGithub.value = p.githubUrl || '';
+        els.profEmail.value = p.email || '';
+        els.profileModal.classList.remove('hidden');
+      }
+
+      function closeProfileModal() {
+        els.profileModal.classList.add('hidden');
+      }
+
+      // =========================================================
+      // Export Standalone HTML for GitHub Pages
+      // =========================================================
+      function exportStandaloneHtml() {
+        try {
+          const exportData = {
+            profile: state.profile,
+            apps: state.apps,
+          };
+
+          const docClone = document.documentElement.cloneNode(true);
+
+          // Reset transient UI states on the cloned document
+          ['#app-modal', '#profile-modal', '#confirm-modal', '#manage-banner'].forEach((sel) => {
+            const node = docClone.querySelector(sel);
+            if (node) node.classList.add('hidden');
+          });
+
+          let htmlString = '<!DOCTYPE html>\n' + docClone.outerHTML;
+
+          const startMarker = '/* __INITIAL_DATA_START__ */';
+          const endMarker = '/* __INITIAL_DATA_END__ */';
+          const startIdx = htmlString.indexOf(startMarker);
+          const endIdx = htmlString.indexOf(endMarker);
+
+          if (startIdx !== -1 && endIdx !== -1) {
+            const serialized = JSON.stringify(exportData, null, 2).replace(/<\/script>/gi, '<\\/script>');
+            const replacement = `${startMarker}\n      const INITIAL_DATA = ${serialized};\n      ${endMarker}`;
+            htmlString =
+              htmlString.slice(0, startIdx) +
+              replacement +
+              htmlString.slice(endIdx + endMarker.length);
+          }
+
+          const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'index.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+
+          showToast('GitHub Pages용 index.html이 다운로드되었습니다!', '⬇️');
+        } catch (err) {
+          console.error('Export failed:', err);
+          showToast('HTML 내보내기 중 오류가 발생했습니다.', '⚠️');
+        }
+      }
+
+      // =========================================================
+      // Event Listeners
+      // =========================================================
+      els.btnThemeToggle.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.contains('dark');
+        applyTheme(!isDark);
+      });
+
+      els.btnManageToggle.addEventListener('click', () => {
+        state.manageMode = !state.manageMode;
+        renderManageModeUI();
+        renderApps();
+        showToast(state.manageMode ? '관리 모드가 켜졌습니다.' : '관리 모드가 꺼졌습니다.', '⚙️');
+      });
+
+      els.btnAddApp.addEventListener('click', () => openAppModal(null));
+      els.btnHeroAddApp.addEventListener('click', () => openAppModal(null));
+      els.btnCloseAppModal.addEventListener('click', closeAppModal);
+      els.btnCancelAppModal.addEventListener('click', closeAppModal);
+
+      els.colorPicker.addEventListener('click', (e) => {
+        const btn = e.target.closest('.color-dot');
+        if (!btn) return;
+        const color = btn.dataset.color;
+        els.appColor.value = color;
+        renderColorPicker(color);
+      });
+
+      els.appForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = els.appId.value;
+        const tags = els.appTags.value
+          .split(',')
+          .map((t) => t.trim())
+          .filter(Boolean);
+
+        const appData = {
+          id: id || 'app-' + Date.now(),
+          title: els.appTitle.value.trim(),
+          icon: els.appIcon.value.trim() || '✨',
+          description: els.appDesc.value.trim(),
+          url: els.appUrl.value.trim(),
+          category: els.appCategory.value,
+          badge: els.appBadge.value,
+          color: els.appColor.value || 'pink',
+          tags,
+        };
+
+        if (id) {
+          const idx = state.apps.findIndex((a) => a.id === id);
+          if (idx !== -1) state.apps[idx] = appData;
+          showToast('웹앱 정보가 수정되었습니다.');
+        } else {
+          state.apps.unshift(appData);
+          showToast('새 웹앱이 등록되었습니다.', '🎉');
+        }
+
+        saveData();
+        closeAppModal();
+        renderAll();
+      });
+
+      // Category filter clicks
+      els.categoryFilters.addEventListener('click', (e) => {
+        const btn = e.target.closest('.category-pill');
+        if (!btn) return;
+        state.selectedCategory = btn.dataset.category;
+        renderCategoryFilters();
+        renderApps();
+      });
+
+      // Search input
+      els.searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        els.btnClearSearch.classList.toggle('hidden', !state.searchQuery);
+        renderApps();
+      });
+
+      els.btnClearSearch.addEventListener('click', () => {
+        state.searchQuery = '';
+        els.searchInput.value = '';
+        els.btnClearSearch.classList.add('hidden');
+        renderApps();
+        els.searchInput.focus();
+      });
+
+      els.btnResetFilters.addEventListener('click', () => {
+        state.selectedCategory = '전체';
+        state.searchQuery = '';
+        els.searchInput.value = '';
+        els.btnClearSearch.classList.add('hidden');
+        renderCategoryFilters();
+        renderApps();
+      });
+
+      // Card Edit / Delete actions
+      els.appGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+        const targetApp = state.apps.find((a) => a.id === id);
+        if (!targetApp) return;
+
+        if (action === 'edit') {
+          openAppModal(targetApp);
+        } else if (action === 'delete') {
+          openConfirm(
+            '웹앱을 삭제할까요?',
+            `"${targetApp.title}" 앱을 목록에서 삭제합니다. 이 작업은 되돌릴 수 없습니다.`,
+            () => {
+              state.apps = state.apps.filter((a) => a.id !== id);
+              saveData();
+              renderAll();
+              showToast('웹앱이 삭제되었습니다.', '🗑️');
+            }
+          );
+        }
+      });
+
+      // Profile Modal
+      els.btnEditProfileBanner.addEventListener('click', openProfileModal);
+      els.btnEditProfileCard.addEventListener('click', openProfileModal);
+      els.btnCloseProfileModal.addEventListener('click', closeProfileModal);
+      els.btnCancelProfileModal.addEventListener('click', closeProfileModal);
+
+      els.profileForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.profile = {
+          siteTitle: els.profSiteTitle.value.trim(),
+          heroTitle: els.profHeroTitle.value.trim(),
+          heroSubtitle: els.profHeroSubtitle.value.trim(),
+          creatorName: els.profCreatorName.value.trim(),
+          creatorBio: els.profCreatorBio.value.trim(),
+          githubUrl: els.profGithub.value.trim(),
+          email: els.profEmail.value.trim(),
+        };
+        saveData();
+        closeProfileModal();
+        renderProfile();
+        showToast('사이트 및 프로필 정보가 저장되었습니다.');
+      });
+
+      // Export & Reset
+      els.btnExportHtml.addEventListener('click', exportStandaloneHtml);
+
+      els.btnResetSample.addEventListener('click', () => {
+        openConfirm(
+          '기본 샘플 데이터로 초기화할까요?',
+          '현재 저장된 모든 웹앱과 프로필 변경 사항이 흥부쌤의 교육LAB 기본 샘플로 초기화됩니다.',
+          () => {
+            localStorage.removeItem(STORAGE_KEY);
+            state.profile = { ...INITIAL_DATA.profile };
+            state.apps = JSON.parse(JSON.stringify(INITIAL_DATA.apps));
+            state.selectedCategory = '전체';
+            state.searchQuery = '';
+            els.searchInput.value = '';
+            els.btnClearSearch.classList.add('hidden');
+            renderAll();
+            showToast('기본 샘플 데이터로 초기화되었습니다.', '🔄');
+          }
+        );
+      });
+
+      // Confirm Modal
+      els.btnConfirmCancel.addEventListener('click', closeConfirm);
+      els.btnConfirmOk.addEventListener('click', () => {
+        if (typeof pendingConfirmCallback === 'function') {
+          pendingConfirmCallback();
+        }
+        closeConfirm();
+      });
+
+      // Close modals on backdrop click or Escape key
+      [els.appModal, els.profileModal, els.confirmModal].forEach((modal) => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            modal.classList.add('hidden');
+          }
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeAppModal();
+          closeProfileModal();
+          closeConfirm();
+        }
+      });
+
+      // Initialize
+      initTheme();
+      loadData();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
