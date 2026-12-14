@@ -11,7 +11,7 @@
   <meta id="meta-og-title" property="og:title" content="흥부쌤의 교육LAB | 교실에서 바로 쓰는 교육용 웹앱 모음" />
   <meta id="meta-og-description" property="og:description" content="교육연극 활동 모음, 우리 반 1년 신문 기사 만들기 등 수업과 학급 운영에 바로 활용하는 웹앱 허브입니다." />
   <meta id="meta-og-url" property="og:url" content="https://edulab-rust.vercel.app/" />
-  <meta id="meta-og-image" property="og:image" content="https://edulab-rust.vercel.app/og-image.png" />
+  <meta id="meta-og-image" property="og:image" content="https://edulab-rust.vercel.app/og-image.jpg?v=2" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta id="meta-twitter-title" name="twitter:title" content="흥부쌤의 교육LAB | 교실에서 바로 쓰는 교육용 웹앱 모음" />
   <meta id="meta-twitter-description" name="twitter:description" content="교육연극 활동 모음, 우리 반 1년 신문 기사 만들기 등 수업과 학급 운영에 바로 활용하는 웹앱 허브입니다." />
-  <meta id="meta-twitter-image" name="twitter:image" content="https://edulab-rust.vercel.app/og-image.png" />
+  <meta id="meta-twitter-image" name="twitter:image" content="https://edulab-rust.vercel.app/og-image.jpg?v=2" />
 
   <!-- Noto Sans KR Webfont (본문용) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -397,6 +397,13 @@
           class="px-3 py-1.5 rounded-xl bg-white/90 dark:bg-[#3F2A4D] border border-[#F5C2DC] dark:border-[#7B4B6E] text-[#83395F] dark:text-[#FCE7F3] hover:bg-[#FCE7F3] dark:hover:bg-[#4F3561] font-semibold text-xs transition-colors"
         >
           ✏️ 프로필·소개 편집
+        </button>
+        <button
+          id="btn-open-og-optimizer"
+          type="button"
+          class="px-3 py-1.5 rounded-xl bg-[#FEFCE8] dark:bg-[#3F351D] border border-[#FDE68A] dark:border-[#635325] text-[#7C5E10] dark:text-[#FDE68A] hover:brightness-95 font-bold text-xs transition-all"
+        >
+          🖼️ OG 용량 줄이기
         </button>
         <button
           id="btn-change-password"
@@ -960,7 +967,7 @@
         </div>
 
         <!-- KakaoTalk Link OG Settings & Live Card Preview -->
-        <div class="p-4 rounded-2xl bg-[#FEFCE8]/85 dark:bg-[#2F2A1D]/85 border border-[#FDE68A] dark:border-[#635325] space-y-3">
+        <div id="og-settings-section" class="p-4 rounded-2xl bg-[#FEFCE8]/85 dark:bg-[#2F2A1D]/85 border border-[#FDE68A] dark:border-[#635325] space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-bold text-[#7C5E10] dark:text-[#FDE68A] flex items-center gap-1.5">
               <span>💬</span>
@@ -975,6 +982,47 @@
             </button>
           </div>
 
+          <!-- Built-in OG Image Compressor (PNG -> Lightweight 1200x630 JPG) -->
+          <div class="p-3 rounded-xl bg-white/90 dark:bg-[#1E1B29]/90 border border-[#FDE68A] dark:border-white/10 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="og-compress-file" class="text-[11px] font-bold text-cotton-plum dark:text-[#FDE68A] flex items-center gap-1">
+                <span>⚡</span>
+                <span>OG 이미지 용량 줄이기 (카톡 최적화 1200×630 JPG 변환)</span>
+              </label>
+              <span class="text-[10px] font-semibold text-[#2F7252] dark:text-[#A3E8C4]">권장 500KB 이하</span>
+            </div>
+
+            <input
+              id="og-compress-file"
+              type="file"
+              accept="image/*"
+              class="w-full text-xs text-cotton-muted dark:text-[#C5BCD6] file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-[#FEF3C7] file:text-[#7C5E10] dark:file:bg-[#4A3D1C] dark:file:text-[#FDE68A] hover:file:brightness-95 cursor-pointer"
+            />
+
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="flex-1 min-w-[140px]">
+                <div class="flex items-center justify-between text-[11px] font-semibold text-cotton-muted dark:text-[#C5BCD6] mb-1">
+                  <span>압축 화질 (JPG)</span>
+                  <span id="og-compress-quality-val" class="font-bold text-[#7C5E10] dark:text-[#FDE68A]">82%</span>
+                </div>
+                <input id="og-compress-quality" type="range" min="0.5" max="0.92" step="0.02" value="0.82" class="cotton-range w-full" />
+              </div>
+
+              <button
+                id="btn-download-og-jpg"
+                type="button"
+                disabled
+                class="px-3.5 py-2 rounded-xl bg-[#FEE500] text-[#191919] text-xs font-bold shadow-xs hover:brightness-95 disabled:opacity-40 disabled:cursor-not-allowed transition-all shrink-0"
+              >
+                📥 og-image.jpg 다운로드
+              </button>
+            </div>
+
+            <p id="og-compress-stats" class="text-[11px] text-cotton-muted dark:text-[#B9AFCB]">
+              고화질 PNG 이미지를 선택하면 카톡에 바로 뜨는 가벼운 <strong>og-image.jpg</strong>로 변환해 드립니다.
+            </p>
+          </div>
+
           <div class="grid grid-cols-1 gap-2.5">
             <div>
               <label for="prof-og-url" class="block text-[11px] font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1">
@@ -983,7 +1031,7 @@
               <input
                 id="prof-og-url"
                 type="url"
-                placeholder="https://본인아이디.github.io/저장소이름/"
+                placeholder="https://edulab-rust.vercel.app/"
                 class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-xs text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#FCD34D]"
               />
             </div>
@@ -994,7 +1042,7 @@
               <input
                 id="prof-og-image"
                 type="url"
-                placeholder="https://본인아이디.github.io/저장소이름/og-image.png"
+                placeholder="https://edulab-rust.vercel.app/og-image.jpg?v=2"
                 class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-xs text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#FCD34D]"
               />
             </div>
@@ -1283,7 +1331,7 @@
           blogUrl: 'https://blog.naver.com',
           email: 'heungbu.lab@example.com',
           ogUrl: 'https://edulab-rust.vercel.app/',
-          ogImage: 'https://edulab-rust.vercel.app/og-image.png',
+          ogImage: 'https://edulab-rust.vercel.app/og-image.jpg?v=2',
           characterImage: '',
           avatarZoom: 3.3,
           avatarPosX: 74.5,
@@ -1366,6 +1414,14 @@
         startPosY: 50,
       };
 
+      // Temporary state for OG image compressor (PNG -> 1200x630 lightweight JPG)
+      const ogCompressState = {
+        sourceImg: null,
+        originalSize: 0,
+        blob: null,
+        blobUrl: null,
+      };
+
       // DOM Element References
       const els = {
         navSiteTitle: document.getElementById('nav-site-title'),
@@ -1403,6 +1459,7 @@
         manageBanner: document.getElementById('manage-banner'),
         btnAddApp: document.getElementById('btn-add-app'),
         btnEditProfileBanner: document.getElementById('btn-edit-profile-banner'),
+        btnOpenOgOptimizer: document.getElementById('btn-open-og-optimizer'),
         btnEditProfileCard: document.getElementById('btn-edit-profile-card'),
         btnChangePassword: document.getElementById('btn-change-password'),
         btnExportHtmlBar: document.getElementById('btn-export-html-bar'),
@@ -1461,6 +1518,12 @@
         profEmail: document.getElementById('prof-email'),
         profOgUrl: document.getElementById('prof-og-url'),
         profOgImage: document.getElementById('prof-og-image'),
+        ogSettingsSection: document.getElementById('og-settings-section'),
+        ogCompressFile: document.getElementById('og-compress-file'),
+        ogCompressQuality: document.getElementById('og-compress-quality'),
+        ogCompressQualityVal: document.getElementById('og-compress-quality-val'),
+        ogCompressStats: document.getElementById('og-compress-stats'),
+        btnDownloadOgJpg: document.getElementById('btn-download-og-jpg'),
         btnFillCurrentUrl: document.getElementById('btn-fill-current-url'),
         previewOgImg: document.getElementById('preview-og-img'),
         previewOgFallback: document.getElementById('preview-og-fallback'),
@@ -1514,6 +1577,79 @@
 
       function clamp(val, min, max) {
         return Math.min(max, Math.max(min, val));
+      }
+
+      function formatBytes(bytes) {
+        if (!Number.isFinite(bytes) || bytes <= 0) return '0KB';
+        if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(2)}MB`;
+        return `${Math.round(bytes / 1024)}KB`;
+      }
+
+      // Compress uploaded OG image to KakaoTalk-friendly 1200x630 JPEG
+      function runOgCompression() {
+        if (!ogCompressState.sourceImg) return;
+        const img = ogCompressState.sourceImg;
+        const quality = parseFloat((els.ogCompressQuality && els.ogCompressQuality.value) || '0.82');
+        if (els.ogCompressQualityVal) {
+          els.ogCompressQualityVal.textContent = `${Math.round(quality * 100)}%`;
+        }
+
+        const targetW = 1200;
+        const targetH = 630;
+        const canvas = document.createElement('canvas');
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext('2d');
+
+        // Fill soft white base so PNG transparency never turns black in JPEG
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, targetW, targetH);
+
+        // Center-cover fit into 1200x630
+        const scale = Math.max(targetW / img.width, targetH / img.height);
+        const drawW = img.width * scale;
+        const drawH = img.height * scale;
+        const offsetX = (targetW - drawW) / 2;
+        const offsetY = (targetH - drawH) / 2;
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+
+        canvas.toBlob(
+          (blob) => {
+            if (!blob) return;
+            if (ogCompressState.blobUrl) {
+              URL.revokeObjectURL(ogCompressState.blobUrl);
+            }
+            ogCompressState.blob = blob;
+            ogCompressState.blobUrl = URL.createObjectURL(blob);
+
+            const savedPct = ogCompressState.originalSize
+              ? Math.max(0, Math.round((1 - blob.size / ogCompressState.originalSize) * 100))
+              : 0;
+
+            if (els.ogCompressStats) {
+              els.ogCompressStats.innerHTML = `✅ 변환 완료: <strong>${formatBytes(ogCompressState.originalSize)}</strong> → <strong class="text-[#2F7252] dark:text-[#A3E8C4]">${formatBytes(blob.size)}</strong> (${savedPct}% 절감 · 1200×630 JPG)`;
+            }
+            if (els.btnDownloadOgJpg) {
+              els.btnDownloadOgJpg.disabled = false;
+            }
+            if (els.previewOgImg) {
+              els.previewOgImg.classList.remove('hidden');
+              if (els.previewOgFallback) els.previewOgFallback.classList.add('hidden');
+              els.previewOgImg.onload = () => {
+                if (els.ogImgStatus) {
+                  els.ogImgStatus.textContent = `✅ 카톡 최적화 완료 (${formatBytes(blob.size)})`;
+                  els.ogImgStatus.className =
+                    'absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#DCFCE7] text-[#166534] shadow-xs';
+                }
+              };
+              els.previewOgImg.src = ogCompressState.blobUrl;
+            }
+          },
+          'image/jpeg',
+          quality
+        );
       }
 
       // Pure JS SHA-256 fallback for non-HTTPS/file:// environments
@@ -1821,9 +1957,9 @@
         if (!ogImage) {
           try {
             const baseForImg = ogUrl.endsWith('/') || ogUrl.endsWith('.html') ? ogUrl : `${ogUrl}/`;
-            ogImage = new URL('og-image.png', baseForImg).href;
+            ogImage = new URL('og-image.jpg?v=2', baseForImg).href;
           } catch (err) {
-            ogImage = 'https://username.github.io/heungbu-edulab/og-image.png';
+            ogImage = 'https://edulab-rust.vercel.app/og-image.jpg?v=2';
           }
         }
         const ogSiteName = (p.siteTitle || '흥부쌤의 교육LAB').trim();
@@ -2491,6 +2627,16 @@
 
       // Profile Modal & Interactive Crop/Zoom/Preview Events
       els.btnEditProfileBanner.addEventListener('click', openProfileModal);
+      if (els.btnOpenOgOptimizer) {
+        els.btnOpenOgOptimizer.addEventListener('click', () => {
+          openProfileModal();
+          setTimeout(() => {
+            if (els.ogSettingsSection) {
+              els.ogSettingsSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          }, 80);
+        });
+      }
       els.btnEditProfileCard.addEventListener('click', openProfileModal);
       els.btnCloseProfileModal.addEventListener('click', closeProfileModal);
       els.btnCancelProfileModal.addEventListener('click', closeProfileModal);
@@ -2513,7 +2659,7 @@
           if (urlVal && els.profOgImage && !els.profOgImage.dataset.manual) {
             try {
               const base = urlVal.endsWith('/') || urlVal.endsWith('.html') ? urlVal : `${urlVal}/`;
-              els.profOgImage.value = new URL('og-image.png', base).href;
+              els.profOgImage.value = new URL('og-image.jpg?v=2', base).href;
             } catch (err) {
               // Ignore incomplete URL while typing
             }
@@ -2527,11 +2673,49 @@
           syncOgPreviewUI();
         });
       }
+      if (els.ogCompressFile) {
+        els.ogCompressFile.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          ogCompressState.originalSize = file.size;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              ogCompressState.sourceImg = img;
+              runOgCompression();
+              showToast('카톡 최적화 JPG로 변환되었습니다! 다운로드 버튼을 눌러 저장하세요.', '⚡');
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+      if (els.ogCompressQuality) {
+        els.ogCompressQuality.addEventListener('input', () => {
+          if (els.ogCompressQualityVal) {
+            els.ogCompressQualityVal.textContent = `${Math.round(parseFloat(els.ogCompressQuality.value) * 100)}%`;
+          }
+          runOgCompression();
+        });
+      }
+      if (els.btnDownloadOgJpg) {
+        els.btnDownloadOgJpg.addEventListener('click', () => {
+          if (!ogCompressState.blobUrl) return;
+          const a = document.createElement('a');
+          a.href = ogCompressState.blobUrl;
+          a.download = 'og-image.jpg';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('og-image.jpg가 다운로드되었습니다! 배포 폴더에 올려주세요.', '📥');
+        });
+      }
       if (els.btnFillCurrentUrl) {
         els.btnFillCurrentUrl.addEventListener('click', () => {
           const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
           if (!isHttp) {
-            showToast('로컬 파일 환경입니다. GitHub Pages 배포 주소를 직접 입력해 주세요.', '💡');
+            showToast('로컬 파일 환경입니다. 배포 주소를 직접 입력해 주세요.', '💡');
             return;
           }
           const currentCleanUrl = window.location.href.split('#')[0].split('?')[0];
@@ -2540,10 +2724,16 @@
             currentCleanUrl.endsWith('/') || currentCleanUrl.endsWith('.html')
               ? currentCleanUrl
               : `${currentCleanUrl}/`;
-          els.profOgImage.value = new URL('og-image.png', base).href;
+          els.profOgImage.value = new URL('og-image.jpg?v=2', base).href;
           els.profOgImage.dataset.manual = '';
           syncOgPreviewUI();
-          showToast('현재 배포 주소와 og-image.png 경로가 채워졌습니다!', '✨');
+          showToast('현재 배포 주소와 og-image.jpg 경로가 채워졌습니다!', '✨');
+        });
+      }
+      if (els.rangeAvatarZoom) {
+        els.rangeAvatarZoom.addEventListener('input', (e) => {
+          cropDraft.zoom = clamp(parseFloat(e.target.value), 1, 5);
+          syncProfilePreviewUI();
         });
       }
       if (els.rangeAvatarX) {
