@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>흥부쌤의 교육LAB</title>
-  <!-- Open Graph (카카오톡, 페이스북, 블로그 등 공유 미리보기) -->
+   <!-- Open Graph (카카오톡, 페이스북, 블로그 등 공유 미리보기) -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="흥부쌤의 교육LAB" />
 <meta property="og:title" content="흥부쌤의 교육LAB | 교실에서 바로 쓰는 교육용 웹앱 모음" />
@@ -19,6 +19,22 @@
 <meta name="twitter:title" content="흥부쌤의 교육LAB | 교실에서 바로 쓰는 교육용 웹앱 모음" />
 <meta name="twitter:description" content="교육연극 활동 모음, 우리 반 1년 신문 기사 만들기 등 수업과 학급 운영에 바로 활용하는 웹앱 허브입니다." />
 <meta name="twitter:image" content="https://edulab-rust.vercel.app/og-image.png" />
+
+  <!-- Open Graph (카카오톡, 페이스북, 블로그 등 공유 미리보기) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="흥부쌤의 교육LAB" />
+  <meta property="og:title" content="흥부쌤의 교육LAB | 교실에서 바로 쓰는 교육용 웹앱 모음" />
+  <meta property="og:description" content="교육연극 활동 모음, 우리 반 1년 신문 기사 만들기 등 수업과 학급 운영에 바로 활용하는 웹앱 허브입니다." />
+  <meta property="og:url" content="https://username.github.io/heungbu-edulab/" />
+  <meta property="og:image" content="https://username.github.io/heungbu-edulab/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X 공유 미리보기 -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="흥부쌤의 교육LAB | 교실에서 바로 쓰는 교육용 웹앱 모음" />
+  <meta name="twitter:description" content="교육연극 활동 모음, 우리 반 1년 신문 기사 만들기 등 수업과 학급 운영에 바로 활용하는 웹앱 허브입니다." />
+  <meta name="twitter:image" content="https://username.github.io/heungbu-edulab/og-image.png" />
 
   <!-- Noto Sans KR Webfont (본문용) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -157,6 +173,16 @@
     ::-webkit-scrollbar-thumb:hover {
       background: rgba(196, 178, 224, 0.7);
     }
+
+    /* 비밀번호 오류 시 흔들림 애니메이션 */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
   </style>
 </head>
 <body class="bg-cotton-bg text-cotton-plum dark:bg-cotton-darkBg dark:text-[#F3EFFA] transition-colors duration-300 min-h-screen flex flex-col relative overflow-x-hidden">
@@ -206,24 +232,14 @@
           <span id="theme-icon-dark">🌙</span>
         </button>
 
-        <!-- Manage Mode Toggle -->
+        <!-- Discreet Admin Mode Button -->
         <button
           id="btn-manage-toggle"
           type="button"
-          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[#ECE2F5] dark:border-white/10 bg-white/80 dark:bg-white/5 text-cotton-plum dark:text-[#E7E0F5] hover:bg-[#F7F1FC] dark:hover:bg-white/10 transition-all flex items-center gap-1.5"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[#ECE2F5] dark:border-white/10 bg-white/80 dark:bg-white/5 text-cotton-muted dark:text-[#D5CBE8] hover:bg-[#F7F1FC] dark:hover:bg-white/10 hover:text-cotton-plum dark:hover:text-white transition-all flex items-center gap-1.5"
         >
-          <span>⚙️</span>
-          <span class="hidden sm:inline">관리 모드</span>
-        </button>
-
-        <!-- Add App Button -->
-        <button
-          id="btn-add-app"
-          type="button"
-          class="btn-cotton px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold active:scale-95 transition-all flex items-center gap-1"
-        >
-          <span>+</span>
-          <span>앱 추가</span>
+          <span id="manage-lock-icon">🔒</span>
+          <span id="manage-lock-label">관리자</span>
         </button>
       </div>
     </div>
@@ -236,20 +252,51 @@
     </div>
   </header>
 
-  <!-- Manage Mode Banner -->
-  <div id="manage-banner" class="hidden bg-[#FDF2F8]/90 dark:bg-[#2F2138]/90 border-b border-[#FBCFE8] dark:border-[#6B3B5E]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-[#83395F] dark:text-[#F7C6DF]">
+  <!-- Admin Control Bar (Visible only when unlocked) -->
+  <div id="manage-banner" class="hidden bg-[#FDF2F8]/95 dark:bg-[#2B2038]/95 border-b border-[#FBCFE8] dark:border-[#6B3B5E] backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-[#83395F] dark:text-[#F7C6DF]">
       <div class="flex items-center gap-2">
-        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#FCE7F3] dark:bg-[#522D48] text-[#9D4E76] dark:text-[#F9D5E8] text-xs font-bold">✦</span>
-        <span><strong>관리 모드</strong>가 켜져 있습니다. 앱 카드를 수정·삭제하거나 사이트/프로필 정보를 편집할 수 있어요.</span>
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#FCE7F3] dark:bg-[#522D48] text-[#9D4E76] dark:text-[#F9D5E8] text-xs font-bold">🔓</span>
+        <span><strong>관리자 모드</strong> 활성화됨</span>
       </div>
-      <button
-        id="btn-edit-profile-banner"
-        type="button"
-        class="px-3 py-1.5 rounded-xl bg-white dark:bg-[#3F2A4D] border border-[#F5C2DC] dark:border-[#7B4B6E] text-[#83395F] dark:text-[#FCE7F3] hover:bg-[#FCE7F3] dark:hover:bg-[#4F3561] font-semibold text-xs transition-colors"
-      >
-        ✏️ 사이트/프로필 편집
-      </button>
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="btn-add-app"
+          type="button"
+          class="btn-cotton px-3.5 py-1.5 rounded-xl font-bold text-xs active:scale-95 transition-all flex items-center gap-1"
+        >
+          <span>+</span>
+          <span>새 앱 추가</span>
+        </button>
+        <button
+          id="btn-edit-profile-banner"
+          type="button"
+          class="px-3 py-1.5 rounded-xl bg-white/90 dark:bg-[#3F2A4D] border border-[#F5C2DC] dark:border-[#7B4B6E] text-[#83395F] dark:text-[#FCE7F3] hover:bg-[#FCE7F3] dark:hover:bg-[#4F3561] font-semibold text-xs transition-colors"
+        >
+          ✏️ 소개 편집
+        </button>
+        <button
+          id="btn-change-password"
+          type="button"
+          class="px-3 py-1.5 rounded-xl bg-white/90 dark:bg-[#3F2A4D] border border-[#F5C2DC] dark:border-[#7B4B6E] text-[#83395F] dark:text-[#FCE7F3] hover:bg-[#FCE7F3] dark:hover:bg-[#4F3561] font-semibold text-xs transition-colors"
+        >
+          🔑 비밀번호 변경
+        </button>
+        <button
+          id="btn-export-html-bar"
+          type="button"
+          class="px-3 py-1.5 rounded-xl bg-[#E0F2FE] dark:bg-[#1E3A52] border border-[#BAE6FD] dark:border-[#356C91] text-[#285E82] dark:text-[#A5D8FF] hover:brightness-95 font-bold text-xs transition-all"
+        >
+          📥 GitHub Pages용 index.html 다운로드
+        </button>
+        <button
+          id="btn-lock-admin"
+          type="button"
+          class="px-3 py-1.5 rounded-xl bg-[#2E2836]/10 dark:bg-white/10 hover:bg-[#2E2836]/20 dark:hover:bg-white/20 text-[#2E2836] dark:text-[#F3EFFA] font-semibold text-xs transition-colors"
+        >
+          🔓 관리자 종료
+        </button>
+      </div>
     </div>
   </div>
 
@@ -282,14 +329,6 @@
             <span>✨</span>
             <span>앱 둘러보기</span>
           </a>
-          <button
-            id="btn-hero-add-app"
-            type="button"
-            class="px-6 py-3 rounded-2xl text-sm sm:text-base font-bold bg-white/85 dark:bg-white/10 border border-[#E9DCF5] dark:border-white/15 text-cotton-plum dark:text-[#F3EFFA] hover:bg-[#F7F1FC] dark:hover:bg-white/15 shadow-sm transition-all inline-flex items-center gap-1.5"
-          >
-            <span>+</span>
-            <span>새 앱 등록</span>
-          </button>
         </div>
 
         <!-- Live Search Bar -->
@@ -368,9 +407,9 @@
     <!-- 3. About & GitHub Pages Export Section (#about) -->
     <section id="about" class="py-12 sm:py-16 border-t border-[#F0E6F8] dark:border-white/10">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 sm:gap-8">
+        <div id="about-grid" class="grid grid-cols-1 lg:grid-cols-5 gap-6 sm:gap-8">
           <!-- Creator Intro Card -->
-          <div class="lg:col-span-3 pastel-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div id="about-profile-card" class="lg:col-span-5 pastel-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-all">
             <div>
               <div class="flex items-start justify-between gap-4">
                 <div class="flex items-center gap-4">
@@ -393,8 +432,8 @@
                 </button>
               </div>
 
-              <p id="about-creator-bio" class="mt-5 text-sm sm:text-base text-cotton-muted dark:text-[#C5BCD6] leading-relaxed">
-                아이들과 함께 웃고 배우는 교실을 꿈꾸며, 수업과 학급 운영에 꼭 필요한 작은 웹앱들을 직접 만들고 있습니다. 교육연극, 학급 활동, 간편한 수업 도구를 이곳에 차곡차곡 기록해 나갑니다.
+              <p id="about-creator-bio" class="mt-4 text-sm sm:text-base text-cotton-muted dark:text-[#C5BCD6] leading-relaxed">
+                아이들과 함께 웃고 배우는 교실을 꿈꾸며, 수업과 학급 운영에 꼭 필요한 작은 웹앱들을 직접 만들고 있습니다.
               </p>
             </div>
 
@@ -404,15 +443,15 @@
                 href="https://github.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#F5EEFB] dark:bg-white/10 text-cotton-plum dark:text-[#F3EFFA] text-sm font-semibold hover:bg-[#EBE0F8] dark:hover:bg-white/15 transition-colors"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/85 dark:bg-white/5 border border-[#EAE0F5] dark:border-white/15 text-xs sm:text-sm font-semibold text-cotton-plum dark:text-[#EAE2F8] hover:bg-[#F7F1FC] dark:hover:bg-white/10 transition-colors"
               >
-                <span>🐙</span>
+                <span>💻</span>
                 <span>GitHub 방문하기</span>
               </a>
               <a
                 id="about-email-link"
                 href="mailto:heungbu.lab@example.com"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#EBE0F6] dark:border-white/15 bg-white/80 dark:bg-white/5 text-cotton-muted dark:text-[#D5CBE8] text-sm font-medium hover:bg-[#F8F3FD] dark:hover:bg-white/10 transition-colors"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/85 dark:bg-white/5 border border-[#EAE0F5] dark:border-white/15 text-xs sm:text-sm font-semibold text-cotton-plum dark:text-[#EAE2F8] hover:bg-[#F7F1FC] dark:hover:bg-white/10 transition-colors"
               >
                 <span>✉️</span>
                 <span id="about-email-text">heungbu.lab@example.com</span>
@@ -420,8 +459,8 @@
             </div>
           </div>
 
-          <!-- GitHub Pages Export & Data Management Card -->
-          <div class="lg:col-span-2 pastel-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-[#FFF7FB]/90 via-[#FAF6FF]/90 to-[#F2F9FF]/90 dark:from-[#2A2238]/90 dark:via-[#241F34]/90 dark:to-[#1F293B]/90">
+          <!-- GitHub Pages Export & Data Management Card (Admin Mode Only) -->
+          <div id="admin-export-card" class="hidden lg:col-span-2 pastel-card rounded-3xl p-6 sm:p-8 flex-col justify-between bg-gradient-to-br from-[#FFF7FB]/90 via-[#FAF6FF]/90 to-[#F2F9FF]/90 dark:from-[#2A2238]/90 dark:via-[#241F34]/90 dark:to-[#1F293B]/90">
             <div>
               <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E0F2FE] dark:bg-[#1E3A52] text-[#356C91] dark:text-[#A5D8FF] text-xs font-bold mb-3">
                 <span>🌐</span>
@@ -431,7 +470,7 @@
                 내 교육LAB 내보내기
               </h3>
               <p class="mt-2 text-sm text-cotton-muted dark:text-[#C0B7D1] leading-relaxed">
-                현재 브라우저에 저장된 앱 목록과 수정된 프로필이 기본값으로 담긴 완성형 <code class="px-1.5 py-0.5 rounded-md bg-white/90 dark:bg-white/10 text-[#8B5AA8] dark:text-[#DFC2FF] text-xs font-mono">index.html</code> 파일을 내려받습니다. GitHub 저장소에 그대로 올리면 바로 배포됩니다.
+                현재 저장된 앱 목록, 프로필, 그리고 변경된 관리자 비밀번호까지 모두 담긴 완성형 <code class="px-1.5 py-0.5 rounded-md bg-white/90 dark:bg-white/10 text-[#8B5AA8] dark:text-[#DFC2FF] text-xs font-mono">index.html</code> 파일을 내려받습니다.
               </p>
             </div>
 
@@ -441,7 +480,7 @@
                 type="button"
                 class="btn-cotton w-full px-4 py-3 rounded-xl font-bold text-sm active:scale-[0.99] transition-all flex items-center justify-center gap-2"
               >
-                <span>⬇️</span>
+                <span>📥</span>
                 <span>GitHub Pages용 index.html 다운로드</span>
               </button>
               <button
@@ -678,6 +717,101 @@
     </div>
   </div>
 
+  <!-- ========================================================= -->
+  <!-- Modal 4: Admin Password Unlock Modal                      -->
+  <!-- ========================================================= -->
+  <div id="password-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2E2836]/45 dark:bg-black/65 backdrop-blur-sm">
+    <div id="password-modal-card" class="w-full max-w-sm rounded-3xl bg-[#FDFBFF] dark:bg-[#231F30] border border-[#EBDFF6] dark:border-white/15 shadow-2xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-2xl bg-[#FCE7F3] dark:bg-[#42283C] text-[#9D4E76] dark:text-[#F8B8D8] flex items-center justify-center text-lg">🔒</span>
+          <h3 class="text-lg font-extrabold text-cotton-plum dark:text-white">관리자 로그인</h3>
+        </div>
+        <button id="btn-close-password-modal" type="button" class="p-1.5 rounded-xl text-cotton-muted hover:text-cotton-plum dark:hover:text-white hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-cotton-muted dark:text-[#C0B7D1] mb-4">
+        웹앱을 추가·수정하거나 사이트를 관리하려면 관리자 비밀번호를 입력해 주세요.
+      </p>
+
+      <form id="password-form" class="space-y-3">
+        <div>
+          <input
+            id="admin-password-input"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="비밀번호 입력"
+            class="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]"
+          />
+          <p id="password-error-msg" class="hidden mt-1.5 text-xs font-semibold text-[#C84B7B] dark:text-[#F8A5C2]">
+            비밀번호가 올바르지 않습니다. 다시 확인해 주세요.
+          </p>
+        </div>
+
+        <div class="pt-2 flex items-center gap-2">
+          <button
+            id="btn-cancel-password-modal"
+            type="button"
+            class="flex-1 py-2.5 rounded-xl border border-[#E8DCF4] dark:border-white/15 text-sm font-semibold text-cotton-muted dark:text-[#D5CBE8] hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors"
+          >
+            취소
+          </button>
+          <button
+            type="submit"
+            class="btn-cotton flex-1 py-2.5 rounded-xl text-sm font-bold transition-all"
+          >
+            잠금 해제
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- Modal 5: Change Admin Password Modal                      -->
+  <!-- ========================================================= -->
+  <div id="change-password-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2E2836]/45 dark:bg-black/65 backdrop-blur-sm">
+    <div id="change-password-card" class="w-full max-w-sm rounded-3xl bg-[#FDFBFF] dark:bg-[#231F30] border border-[#EBDFF6] dark:border-white/15 shadow-2xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-2xl bg-[#EDE9FE] dark:bg-[#342A4F] text-[#6B4EA1] dark:text-[#D4BFFF] flex items-center justify-center text-lg">🔑</span>
+          <h3 class="text-lg font-extrabold text-cotton-plum dark:text-white">비밀번호 변경</h3>
+        </div>
+        <button id="btn-close-change-pw" type="button" class="p-1.5 rounded-xl text-cotton-muted hover:text-cotton-plum dark:hover:text-white hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <form id="change-password-form" class="space-y-3">
+        <div>
+          <label for="pw-current" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1">현재 비밀번호</label>
+          <input id="pw-current" type="password" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]" />
+        </div>
+        <div>
+          <label for="pw-new" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1">새 비밀번호 (4자 이상)</label>
+          <input id="pw-new" type="password" required minlength="4" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]" />
+        </div>
+        <div>
+          <label for="pw-confirm" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1">새 비밀번호 확인</label>
+          <input id="pw-confirm" type="password" required minlength="4" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]" />
+        </div>
+        <p id="change-pw-error" class="hidden text-xs font-semibold text-[#C84B7B] dark:text-[#F8A5C2]"></p>
+
+        <div class="pt-2 flex items-center gap-2">
+          <button id="btn-cancel-change-pw" type="button" class="flex-1 py-2.5 rounded-xl border border-[#E8DCF4] dark:border-white/15 text-sm font-semibold text-cotton-muted dark:text-[#D5CBE8] hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors">
+            취소
+          </button>
+          <button type="submit" class="btn-cotton flex-1 py-2.5 rounded-xl text-sm font-bold transition-all">
+            변경하기
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-3 transition-all duration-300">
     <div class="px-5 py-3 rounded-2xl bg-[#2E2836] dark:bg-[#F5EEFB] text-white dark:text-[#2E2836] text-sm font-semibold shadow-xl flex items-center gap-2">
@@ -745,10 +879,12 @@
       // Default / Embedded Data (Replaced automatically on HTML export)
       /* __INITIAL_DATA_START__ */
       const INITIAL_DATA = {
+        // 기본 비밀번호 '1234'의 SHA-256 해시값
+        adminPasswordHash: '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4',
         profile: {
           siteTitle: '흥부쌤의 교육LAB',
           heroTitle: '흥부쌤의 교육LAB',
-          heroSubtitle: '수업과 일상을 즐겁게 만드는 작은 웹앱 실험실입니다. 필요한 도구를 직접 만들고 나누며, 오늘의 교실을 조금 더 따뜻하게 채워갑니다.',
+          heroSubtitle: '교실에서 바로 쓰는 교육용 웹앱 모음집입니다. 필요한 도구를 직접 만들고 나누며, 오늘의 교실을 조금 더 따뜻하게 채워갑니다.',
           creatorName: '흥부쌤',
           creatorBio: '아이들과 함께 웃고 배우는 교실을 꿈꾸며, 수업과 학급 운영에 꼭 필요한 작은 웹앱들을 직접 만들고 있습니다. 교육연극, 학급 활동, 간편한 수업 도구를 이곳에 차곡차곡 기록해 나갑니다.',
           githubUrl: 'https://github.com',
@@ -758,7 +894,7 @@
           {
             id: 'app-1',
             title: '교육연극 활동 모음',
-            description: '교실에서 바로 활용할 수 있는 몸풀기, 정지장면, 즉흥극 등 교육연극 기법과 활동 카드를 한눈에 살펴봅니다.',
+            description: '수업에 바로 적용할 수 있는 100여 가지 교육연극 활동과 성찰 기록을 돕는 웹앱입니다.',
             url: 'https://example.com/edu-drama',
             category: '교육연극',
             icon: '🎭',
@@ -768,47 +904,47 @@
           },
           {
             id: 'app-2',
-            title: '우리 반 1년 기억 뉴스',
-            description: '한 해 동안 우리 반의 소중한 추억과 사건들을 신문·뉴스 카드 형태로 모아보고 함께 회고하는 학급 아카이브입니다.',
+            title: '우리 반 1년 신문 기사 만들기',
+            description: '교실에서 사진으로 1년을 돌아보고 표와 그래프로 정리해 우리 반만의 신문 기사로 만드는 웹앱입니다.',
             url: 'https://example.com/class-news',
             category: '수업/학급',
             icon: '📰',
             color: 'sky',
             badge: '인기',
-            tags: ['학급경영', '추억기록', '학급뉴스'],
+            tags: ['학급신문', '1년회고', '표와그래프'],
           },
           {
             id: 'app-3',
-            title: '두근두근 모둠 뽑기 & 타이머',
-            description: '공정하고 재미있는 랜덤 모둠 편성과 발표·활동 시간을 알려주는 대형 화면 타이머를 하나로 담았습니다.',
-            url: 'https://example.com/group-timer',
-            category: '수업/학급',
+            title: '학급 타이머 & 배경음악',
+            description: '활동 시간 안내와 잔잔한 배경음을 함께 제공해 수업 집중도를 높여주는 교실용 타이머입니다.',
+            url: 'https://example.com/class-timer',
+            category: '유틸리티',
             icon: '⏱️',
-            color: 'lavender',
+            color: 'mint',
             badge: '인기',
-            tags: ['모둠뽑기', '수업타이머', '발표자'],
+            tags: ['수업타이머', '배경음악', '시간관리'],
           },
           {
             id: 'app-4',
-            title: '쉬는 시간 미니 게임',
-            description: '쉬는 시간이나 자투리 시간에 아이들과 함께 가볍게 즐길 수 있는 초성 퀴즈·두뇌 퍼즐 미니 게임 모음입니다.',
-            url: 'https://example.com/break-game',
+            title: '모둠 & 발표자 뽑기',
+            description: '공정하고 재미있게 모둠을 구성하고 발표자를 선정할 수 있는 인터랙티브 뽑기 도구입니다.',
+            url: 'https://example.com/group-picker',
             category: '게임/활동',
-            icon: '🎮',
+            icon: '🎲',
             color: 'peach',
             badge: 'NEW',
-            tags: ['쉬는시간', '아이스브레이킹', '미니게임'],
+            tags: ['모둠뽑기', '발표자선정', '아이스브레이킹'],
           },
           {
             id: 'app-5',
-            title: '수업용 체크리스트 & 메모',
-            description: '오늘의 알림장, 준비물, 수업 진행 단계를 칠판 화면에 깔끔하게 띄워두고 체크할 수 있는 간편 메모 도구입니다.',
-            url: 'https://example.com/class-memo',
-            category: '유틸리티',
-            icon: '📝',
-            color: 'mint',
+            title: '오늘의 마음 날씨',
+            description: '아침 활동 시간에 아이들의 감정을 날씨로 표현하고 서로 소통하는 사회정서학습 도구입니다.',
+            url: 'https://example.com/mind-weather',
+            category: '수업/학급',
+            icon: '☁️',
+            color: 'lavender',
             badge: '',
-            tags: ['체크리스트', '알림장', '칠판메모'],
+            tags: ['사회정서학습', '아침활동', '감정나누기'],
           },
         ],
       };
@@ -816,6 +952,7 @@
 
       // Application State
       let state = {
+        adminPasswordHash: INITIAL_DATA.adminPasswordHash,
         profile: { ...INITIAL_DATA.profile },
         apps: JSON.parse(JSON.stringify(INITIAL_DATA.apps)),
         selectedCategory: '전체',
@@ -853,13 +990,38 @@
         themeIconLight: document.getElementById('theme-icon-light'),
         themeIconDark: document.getElementById('theme-icon-dark'),
         btnManageToggle: document.getElementById('btn-manage-toggle'),
+        manageLockIcon: document.getElementById('manage-lock-icon'),
+        manageLockLabel: document.getElementById('manage-lock-label'),
         manageBanner: document.getElementById('manage-banner'),
         btnEditProfileBanner: document.getElementById('btn-edit-profile-banner'),
         btnEditProfileCard: document.getElementById('btn-edit-profile-card'),
         btnAddApp: document.getElementById('btn-add-app'),
-        btnHeroAddApp: document.getElementById('btn-hero-add-app'),
+        btnChangePassword: document.getElementById('btn-change-password'),
+        btnExportHtmlBar: document.getElementById('btn-export-html-bar'),
+        btnLockAdmin: document.getElementById('btn-lock-admin'),
         btnExportHtml: document.getElementById('btn-export-html'),
         btnResetSample: document.getElementById('btn-reset-sample'),
+        aboutProfileCard: document.getElementById('about-profile-card'),
+        adminExportCard: document.getElementById('admin-export-card'),
+
+        // Password Modals
+        passwordModal: document.getElementById('password-modal'),
+        passwordModalCard: document.getElementById('password-modal-card'),
+        passwordForm: document.getElementById('password-form'),
+        adminPasswordInput: document.getElementById('admin-password-input'),
+        passwordErrorMsg: document.getElementById('password-error-msg'),
+        btnClosePasswordModal: document.getElementById('btn-close-password-modal'),
+        btnCancelPasswordModal: document.getElementById('btn-cancel-password-modal'),
+
+        changePasswordModal: document.getElementById('change-password-modal'),
+        changePasswordCard: document.getElementById('change-password-card'),
+        changePasswordForm: document.getElementById('change-password-form'),
+        pwCurrent: document.getElementById('pw-current'),
+        pwNew: document.getElementById('pw-new'),
+        pwConfirm: document.getElementById('pw-confirm'),
+        changePwError: document.getElementById('change-pw-error'),
+        btnCloseChangePw: document.getElementById('btn-close-change-pw'),
+        btnCancelChangePw: document.getElementById('btn-cancel-change-pw'),
 
         // App Modal
         appModal: document.getElementById('app-modal'),
@@ -905,15 +1067,113 @@
       };
 
       // =========================================================
-      // Utilities
+      // Utilities (Escape, SHA-256 Hash, Shake, Toast, Confirm)
       // =========================================================
       function escapeHtml(str) {
-        return String(str || '')
+        return String(str ?? '')
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
+      }
+
+      // Pure JS SHA-256 fallback for non-HTTPS/file:// environments
+      function sha256Fallback(ascii) {
+        function rightRotate(value, amount) {
+          return (value >>> amount) | (value << (32 - amount));
+        }
+        const maxWord = Math.pow(2, 32);
+        const words = [];
+        const utf8 = unescape(encodeURIComponent(ascii));
+        const asciiBitLength = utf8.length * 8;
+
+        const hash = [];
+        const k = [];
+        let primeCounter = 0;
+        const isComposite = {};
+        for (let candidate = 2; primeCounter < 64; candidate++) {
+          if (!isComposite[candidate]) {
+            for (let i = 0; i < 313; i += candidate) {
+              isComposite[i] = candidate;
+            }
+            hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+            k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+          }
+        }
+
+        let msg = utf8 + '\x80';
+        while ((msg.length % 64) - 56) msg += '\x00';
+        for (let i = 0; i < msg.length; i++) {
+          const j = msg.charCodeAt(i);
+          words[i >> 2] |= j << (((3 - i) % 4) * 8);
+        }
+        words[words.length] = (asciiBitLength / maxWord) | 0;
+        words[words.length] = asciiBitLength;
+
+        for (let j = 0; j < words.length; ) {
+          const w = words.slice(j, (j += 16));
+          const oldHash = hash.slice(0);
+          for (let i = 0; i < 64; i++) {
+            const w15 = w[i - 15];
+            const w2 = w[i - 2];
+            const a = hash[0];
+            const e = hash[4];
+            const temp1 =
+              hash[7] +
+              (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+              ((e & hash[5]) ^ (~e & hash[6])) +
+              k[i] +
+              (w[i] =
+                i < 16
+                  ? w[i]
+                  : (w[i - 16] +
+                      (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                      w[i - 7] +
+                      (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+                    0);
+            const temp2 =
+              (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+              ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+            hash.unshift((temp1 + temp2) | 0);
+            hash[4] = (hash[4] + temp1) | 0;
+            hash.pop();
+          }
+          for (let i = 0; i < 8; i++) {
+            hash[i] = (hash[i] + oldHash[i]) | 0;
+          }
+        }
+
+        let result = '';
+        for (let i = 0; i < 8; i++) {
+          for (let j = 3; j + 1; j--) {
+            const b = (hash[i] >> (j * 8)) & 255;
+            result += (b < 16 ? '0' : '') + b.toString(16);
+          }
+        }
+        return result;
+      }
+
+      async function hashPassword(password) {
+        try {
+          if (window.crypto && window.crypto.subtle) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(password);
+            const hashBuffer = await window.crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+          }
+        } catch (err) {
+          console.warn('Web Crypto unavailable, using fallback:', err);
+        }
+        return sha256Fallback(password);
+      }
+
+      function triggerShake(el) {
+        if (!el) return;
+        el.classList.remove('animate-shake');
+        void el.offsetWidth;
+        el.classList.add('animate-shake');
       }
 
       function showToast(message, icon = '✨') {
@@ -922,7 +1182,7 @@
         els.toast.classList.remove('opacity-0', 'translate-y-3');
         els.toast.classList.add('opacity-100', 'translate-y-0');
 
-        if (toastTimer) clearTimeout(toastTimer);
+        clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
           els.toast.classList.remove('opacity-100', 'translate-y-0');
           els.toast.classList.add('opacity-0', 'translate-y-3');
@@ -942,64 +1202,77 @@
       }
 
       // =========================================================
-      // Persistence (localStorage)
+      // Theme Management
+      // =========================================================
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        els.themeIconLight.classList.toggle('hidden', !isDark);
+        els.themeIconDark.classList.toggle('hidden', isDark);
+        try {
+          localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+        } catch (err) {
+          console.warn('Theme storage unavailable:', err);
+        }
+      }
+
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(THEME_KEY);
+        } catch (err) {
+          // Ignore storage error
+        }
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(saved ? saved === 'dark' : prefersDark);
+      }
+
+      // =========================================================
+      // Data Persistence (localStorage)
       // =========================================================
       function loadData() {
         try {
-          const saved = localStorage.getItem(STORAGE_KEY);
-          if (saved) {
-            const parsed = JSON.parse(saved);
-            if (parsed && Array.isArray(parsed.apps) && parsed.profile) {
-              state.profile = { ...INITIAL_DATA.profile, ...parsed.profile };
-              state.apps = parsed.apps;
-            }
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed.adminPasswordHash) {
+            state.adminPasswordHash = parsed.adminPasswordHash;
+          }
+          if (parsed.profile) {
+            state.profile = { ...INITIAL_DATA.profile, ...parsed.profile };
+          }
+          if (Array.isArray(parsed.apps)) {
+            state.apps = parsed.apps;
           }
         } catch (err) {
-          console.error('Failed to load from localStorage:', err);
+          console.error('Failed to load data from localStorage:', err);
         }
       }
 
       function saveData() {
         try {
-          localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify({
-              profile: state.profile,
-              apps: state.apps,
-            })
-          );
+          const payload = {
+            adminPasswordHash: state.adminPasswordHash,
+            profile: state.profile,
+            apps: state.apps,
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
         } catch (err) {
-          console.error('Failed to save to localStorage:', err);
+          console.error('Failed to save data to localStorage:', err);
+          showToast('브라우저 저장 공간에 저장하지 못했습니다.', '⚠️');
         }
       }
 
       // =========================================================
-      // Theme Management (Light mode default for cotton-candy pastel)
-      // =========================================================
-      function initTheme() {
-        const savedTheme = localStorage.getItem(THEME_KEY);
-        const isDark = savedTheme === 'dark';
-        applyTheme(isDark);
-      }
-
-      function applyTheme(isDark) {
-        document.documentElement.classList.toggle('dark', isDark);
-        els.themeIconLight.classList.toggle('hidden', !isDark);
-        els.themeIconDark.classList.toggle('hidden', isDark);
-        localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
-      }
-
-      // =========================================================
-      // Rendering
+      // Render Functions
       // =========================================================
       function renderProfile() {
         const p = state.profile;
-        document.title = p.siteTitle;
-        els.navSiteTitle.textContent = p.siteTitle;
-        els.heroTitle.textContent = p.heroTitle;
-        els.heroSubtitle.textContent = p.heroSubtitle;
-        els.aboutCreatorName.textContent = p.creatorName;
-        els.aboutCreatorBio.textContent = p.creatorBio;
+        document.title = p.siteTitle || '흥부쌤의 교육LAB';
+        els.navSiteTitle.textContent = p.siteTitle || '흥부쌤의 교육LAB';
+        els.heroTitle.textContent = p.heroTitle || p.siteTitle || '흥부쌤의 교육LAB';
+        els.heroSubtitle.textContent = p.heroSubtitle || '';
+        els.aboutCreatorName.textContent = p.creatorName || '흥부쌤';
+        els.aboutCreatorBio.textContent = p.creatorBio || '';
 
         if (p.githubUrl) {
           els.aboutGithubLink.href = p.githubUrl;
@@ -1009,63 +1282,64 @@
         }
 
         if (p.email) {
-          els.aboutEmailLink.href = 'mailto:' + p.email;
+          els.aboutEmailLink.href = `mailto:${p.email}`;
           els.aboutEmailText.textContent = p.email;
           els.aboutEmailLink.classList.remove('hidden');
         } else {
           els.aboutEmailLink.classList.add('hidden');
         }
 
-        els.footerText.textContent = `© ${new Date().getFullYear()} ${p.siteTitle}. All rights reserved.`;
+        const year = new Date().getFullYear();
+        els.footerText.textContent = `© ${year} ${p.siteTitle || '흥부쌤의 교육LAB'}. All rights reserved.`;
       }
 
       function renderStats() {
+        const usedCategories = new Set(state.apps.map((a) => a.category).filter(Boolean));
         els.statTotalApps.textContent = `${state.apps.length}개`;
-        const uniqueCategories = new Set(state.apps.map((a) => a.category));
-        els.statTotalCategories.textContent = `${uniqueCategories.size}개`;
+        els.statTotalCategories.textContent = `${usedCategories.size}개`;
       }
 
       function renderCategoryFilters() {
         els.categoryFilters.innerHTML = CATEGORIES.map((cat) => {
           const isActive = state.selectedCategory === cat;
-          const count = cat === '전체' ? state.apps.length : state.apps.filter((a) => a.category === cat).length;
-          const activeClasses = isActive
-            ? 'btn-cotton border-transparent font-bold'
-            : 'bg-white/80 dark:bg-white/5 text-cotton-muted dark:text-[#C5BCD6] border-[#EAE0F5] dark:border-white/10 hover:bg-[#F7F1FC] dark:hover:bg-white/10';
+          const count =
+            cat === '전체'
+              ? state.apps.length
+              : state.apps.filter((a) => a.category === cat).length;
+
           return `
             <button
               type="button"
               data-category="${escapeHtml(cat)}"
-              class="category-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all flex items-center gap-1.5 ${activeClasses}"
+              class="category-pill px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 ${
+                isActive
+                  ? 'btn-cotton shadow-sm'
+                  : 'bg-white/80 dark:bg-white/5 border border-[#ECE2F5] dark:border-white/10 text-cotton-muted dark:text-[#C5BCD6] hover:bg-[#F7F1FC] dark:hover:bg-white/10'
+              }"
             >
               <span>${escapeHtml(cat)}</span>
-              <span class="text-[11px] opacity-75">${count}</span>
+              <span class="text-[11px] opacity-75">(${count})</span>
             </button>
           `;
         }).join('');
       }
 
-      function getBadgeHtml(badge) {
-        if (!badge) return '';
-        const styles = {
-          NEW: 'bg-[#DCFCE7] dark:bg-[#1F3A32] text-[#2F755A] dark:text-[#9CE5C4]',
-          인기: 'bg-[#FCE7F3] dark:bg-[#42283C] text-[#9D4E76] dark:text-[#F8B8D8]',
-          추천: 'bg-[#FFEDD5] dark:bg-[#443023] text-[#9C5B2E] dark:text-[#FBC99F]',
-        };
-        const cls = styles[badge] || 'bg-[#EDE9FE] dark:bg-[#342A4F] text-[#6B4EA1] dark:text-[#D4BFFF]';
-        return `<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold ${cls}">${escapeHtml(badge)}</span>`;
-      }
-
       function renderApps() {
         const query = state.searchQuery.trim().toLowerCase();
         const filtered = state.apps.filter((app) => {
-          const matchCat = state.selectedCategory === '전체' || app.category === state.selectedCategory;
-          if (!matchCat) return false;
+          const matchCategory =
+            state.selectedCategory === '전체' || app.category === state.selectedCategory;
+          if (!matchCategory) return false;
           if (!query) return true;
-          const inTitle = (app.title || '').toLowerCase().includes(query);
-          const inDesc = (app.description || '').toLowerCase().includes(query);
-          const inTags = (app.tags || []).some((t) => t.toLowerCase().includes(query));
-          return inTitle || inDesc || inTags;
+          const haystack = [
+            app.title,
+            app.description,
+            app.category,
+            ...(app.tags || []),
+          ]
+            .join(' ')
+            .toLowerCase();
+          return haystack.includes(query);
         });
 
         if (filtered.length === 0) {
@@ -1077,26 +1351,26 @@
         els.emptyState.classList.add('hidden');
         els.appGrid.innerHTML = filtered
           .map((app) => {
-            const preset = COLOR_PRESETS[app.color] || COLOR_PRESETS.pink;
-            const catColorKey = CATEGORY_COLOR_MAP[app.category] || 'lavender';
-            const catPreset = COLOR_PRESETS[catColorKey] || COLOR_PRESETS.lavender;
-
+            const colorKey = app.color || CATEGORY_COLOR_MAP[app.category] || 'pink';
+            const preset = COLOR_PRESETS[colorKey] || COLOR_PRESETS.pink;
+            const badgeHtml = app.badge
+              ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FCE7F3] dark:bg-[#42283C] text-[#9D4E76] dark:text-[#F8B8D8]">${escapeHtml(app.badge)}</span>`
+              : '';
             const tagsHtml = (app.tags || [])
-              .slice(0, 4)
               .map(
                 (tag) =>
-                  `<span class="px-2 py-0.5 rounded-lg bg-[#F6F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#BFB5D4] text-[11px] font-medium">#${escapeHtml(tag)}</span>`
+                  `<span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F6F0FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#${escapeHtml(tag)}</span>`
               )
               .join('');
 
             const manageControls = state.manageMode
               ? `
-                <div class="mt-3 pt-3 border-t border-[#F2EBF9] dark:border-white/10 flex items-center gap-2">
+                <div class="mt-2.5 pt-2.5 border-t border-[#F2EBF9] dark:border-white/10 flex items-center gap-2">
                   <button
                     type="button"
                     data-action="edit"
                     data-id="${escapeHtml(app.id)}"
-                    class="flex-1 py-2 rounded-xl bg-[#F5EEFB] dark:bg-white/10 hover:bg-[#ECE0F8] dark:hover:bg-white/15 text-cotton-plum dark:text-[#F3EFFA] text-xs font-semibold transition-colors"
+                    class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#F5EEFB] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 transition-colors"
                   >
                     ✏️ 수정
                   </button>
@@ -1104,7 +1378,7 @@
                     type="button"
                     data-action="delete"
                     data-id="${escapeHtml(app.id)}"
-                    class="flex-1 py-2 rounded-xl bg-[#FCE7F3] dark:bg-[#42283C] hover:bg-[#F9D5E8] dark:hover:bg-[#52304B] text-[#9D4E76] dark:text-[#F8B8D8] text-xs font-semibold transition-colors"
+                    class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#FCE7F3] dark:bg-[#42283C] text-[#9D4E76] dark:text-[#F8B8D8] hover:brightness-95 transition-all"
                   >
                     🗑️ 삭제
                   </button>
@@ -1113,18 +1387,18 @@
               : '';
 
             return `
-              <article class="pastel-card group rounded-3xl p-5 sm:p-6 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+              <article class="pastel-card group rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
                 <div>
-                  <!-- Card Top: Icon + Category & Status Badge -->
+                  <!-- Card Top: Icon, Category & Badge -->
                   <div class="flex items-start justify-between gap-3">
-                    <div class="w-12 h-12 rounded-2xl ${preset.iconBg} flex items-center justify-center text-2xl shadow-sm group-hover:scale-105 transition-transform shrink-0">
+                    <div class="w-12 h-12 rounded-2xl ${preset.iconBg} flex items-center justify-center text-2xl shadow-sm shrink-0">
                       ${escapeHtml(app.icon || '✨')}
                     </div>
                     <div class="flex flex-wrap items-center justify-end gap-1.5">
-                      <span class="px-2.5 py-0.5 rounded-full ${catPreset.catBg} text-[11px] font-bold">
-                        ${escapeHtml(app.category)}
+                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${preset.catBg}">
+                        ${escapeHtml(app.category || '기타')}
                       </span>
-                      ${getBadgeHtml(app.badge)}
+                      ${badgeHtml}
                     </div>
                   </div>
 
@@ -1137,20 +1411,18 @@
                   </p>
 
                   <!-- Tags -->
-                  <div class="mt-4 flex flex-wrap gap-1.5 min-h-[1.5rem]">
-                    ${tagsHtml}
-                  </div>
+                  ${tagsHtml ? `<div class="mt-3 flex flex-wrap gap-1.5">${tagsHtml}</div>` : ''}
                 </div>
 
-                <!-- Primary Action -->
+                <!-- Card Bottom: Launch Button & Admin Controls -->
                 <div class="mt-5">
                   <a
                     href="${escapeHtml(app.url)}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="w-full py-2.5 px-4 rounded-xl bg-[#F5EEFB] dark:bg-white/10 hover:bg-gradient-to-r hover:from-[#F4A7C8] hover:via-[#C6A9F5] hover:to-[#97CCF8] text-cotton-plum dark:text-[#F3EFFA] hover:text-[#2E2836] dark:hover:text-[#1A1723] text-sm font-bold transition-all flex items-center justify-center gap-1.5"
+                    class="btn-cotton w-full py-2.5 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition-all"
                   >
-                    <span>열어보기</span>
+                    <span>실행하기</span>
                     <span class="text-xs">↗</span>
                   </a>
                   ${manageControls}
@@ -1165,10 +1437,25 @@
         els.manageBanner.classList.toggle('hidden', !state.manageMode);
         els.btnEditProfileCard.classList.toggle('hidden', !state.manageMode);
 
+        // About section layout: full-width for visitors, split with export card for admins
         if (state.manageMode) {
+          els.aboutProfileCard.classList.remove('lg:col-span-5');
+          els.aboutProfileCard.classList.add('lg:col-span-3');
+          els.adminExportCard.classList.remove('hidden');
+          els.adminExportCard.classList.add('flex');
+
+          els.manageLockIcon.textContent = '🔓';
+          els.manageLockLabel.textContent = '관리자 중';
           els.btnManageToggle.classList.add('border-[#F2B5D4]', 'bg-[#FCE7F3]', 'dark:bg-[#42283C]', 'text-[#8D3E66]', 'dark:text-[#F8B8D8]');
           els.btnManageToggle.classList.remove('border-[#ECE2F5]', 'dark:border-white/10', 'bg-white/80', 'dark:bg-white/5');
         } else {
+          els.aboutProfileCard.classList.remove('lg:col-span-3');
+          els.aboutProfileCard.classList.add('lg:col-span-5');
+          els.adminExportCard.classList.add('hidden');
+          els.adminExportCard.classList.remove('flex');
+
+          els.manageLockIcon.textContent = '🔒';
+          els.manageLockLabel.textContent = '관리자';
           els.btnManageToggle.classList.remove('border-[#F2B5D4]', 'bg-[#FCE7F3]', 'dark:bg-[#42283C]', 'text-[#8D3E66]', 'dark:text-[#F8B8D8]');
           els.btnManageToggle.classList.add('border-[#ECE2F5]', 'dark:border-white/10', 'bg-white/80', 'dark:bg-white/5');
         }
@@ -1183,69 +1470,92 @@
       }
 
       // =========================================================
-      // App Modal (Add / Edit)
+      // Password Modals (Admin Login & Change Password)
+      // =========================================================
+      function openPasswordModal() {
+        els.passwordForm.reset();
+        els.passwordErrorMsg.classList.add('hidden');
+        els.passwordModal.classList.remove('hidden');
+        setTimeout(() => els.adminPasswordInput.focus(), 50);
+      }
+
+      function closePasswordModal() {
+        els.passwordModal.classList.add('hidden');
+      }
+
+      function openChangePasswordModal() {
+        els.changePasswordForm.reset();
+        els.changePwError.classList.add('hidden');
+        els.changePasswordModal.classList.remove('hidden');
+        setTimeout(() => els.pwCurrent.focus(), 50);
+      }
+
+      function closeChangePasswordModal() {
+        els.changePasswordModal.classList.add('hidden');
+      }
+
+      // =========================================================
+      // App & Profile Modals
       // =========================================================
       function renderColorPicker(selectedColor) {
         els.colorPicker.innerHTML = Object.entries(COLOR_PRESETS)
           .map(([key, preset]) => {
-            const isSelected = key === selectedColor;
-            const ringCls = isSelected
-              ? `ring-2 ring-offset-2 dark:ring-offset-[#231F30] ${preset.ring} scale-110`
-              : 'opacity-85 hover:opacity-100';
+            const isSelected = selectedColor === key;
             return `
               <button
                 type="button"
                 data-color="${key}"
                 title="${preset.label}"
-                class="color-dot w-8 h-8 rounded-full ${preset.dot} ${ringCls} border border-white/80 dark:border-white/20 shadow-sm transition-all"
+                class="color-dot w-8 h-8 rounded-full ${preset.dot} border border-black/5 transition-transform ${
+                  isSelected ? `ring-2 ring-offset-2 dark:ring-offset-[#231F30] ${preset.ring} scale-110` : 'hover:scale-105'
+                }"
               ></button>
             `;
           })
           .join('');
       }
 
-      function openAppModal(app = null) {
+      function openAppModal(app) {
+        els.appForm.reset();
         if (app) {
           els.appModalTitle.textContent = '웹앱 수정';
           els.appId.value = app.id;
-          els.appTitle.value = app.title;
+          els.appTitle.value = app.title || '';
           els.appIcon.value = app.icon || '✨';
-          els.appDesc.value = app.description;
-          els.appUrl.value = app.url;
-          els.appCategory.value = app.category;
+          els.appDesc.value = app.description || '';
+          els.appUrl.value = app.url || '';
+          els.appCategory.value = app.category || '수업/학급';
           els.appBadge.value = app.badge || '';
           els.appTags.value = (app.tags || []).join(', ');
           els.appColor.value = app.color || 'pink';
-          renderColorPicker(app.color || 'pink');
         } else {
           els.appModalTitle.textContent = '새 웹앱 등록';
-          els.appForm.reset();
           els.appId.value = '';
           els.appIcon.value = '✨';
+          els.appCategory.value = '수업/학급';
+          els.appBadge.value = '';
           els.appColor.value = 'pink';
-          renderColorPicker('pink');
         }
+        renderColorPicker(els.appColor.value);
         els.appModal.classList.remove('hidden');
-        els.appTitle.focus();
+        setTimeout(() => els.appTitle.focus(), 50);
       }
 
       function closeAppModal() {
         els.appModal.classList.add('hidden');
       }
 
-      // =========================================================
-      // Profile Modal
-      // =========================================================
       function openProfileModal() {
         const p = state.profile;
-        els.profSiteTitle.value = p.siteTitle;
-        els.profHeroTitle.value = p.heroTitle;
-        els.profHeroSubtitle.value = p.heroSubtitle;
-        els.profCreatorName.value = p.creatorName;
-        els.profCreatorBio.value = p.creatorBio;
+        els.profSiteTitle.value = p.siteTitle || '';
+        els.profHeroTitle.value = p.heroTitle || '';
+        els.profHeroSubtitle.value = p.heroSubtitle || '';
+        els.profCreatorName.value = p.creatorName || '';
+        els.profCreatorBio.value = p.creatorBio || '';
         els.profGithub.value = p.githubUrl || '';
         els.profEmail.value = p.email || '';
         els.profileModal.classList.remove('hidden');
+        setTimeout(() => els.profSiteTitle.focus(), 50);
       }
 
       function closeProfileModal() {
@@ -1258,16 +1568,28 @@
       function exportStandaloneHtml() {
         try {
           const exportData = {
+            adminPasswordHash: state.adminPasswordHash,
             profile: state.profile,
             apps: state.apps,
           };
 
           const docClone = document.documentElement.cloneNode(true);
 
-          // Reset transient UI states on the cloned document
-          ['#app-modal', '#profile-modal', '#confirm-modal', '#manage-banner'].forEach((sel) => {
+          // Reset transient UI states on the cloned document (always export locked visitor view)
+          [
+            '#app-modal',
+            '#profile-modal',
+            '#confirm-modal',
+            '#password-modal',
+            '#change-password-modal',
+            '#manage-banner',
+            '#admin-export-card',
+          ].forEach((sel) => {
             const node = docClone.querySelector(sel);
-            if (node) node.classList.add('hidden');
+            if (node) {
+              node.classList.add('hidden');
+              node.classList.remove('flex');
+            }
           });
 
           let htmlString = '<!DOCTYPE html>\n' + docClone.outerHTML;
@@ -1312,14 +1634,78 @@
       });
 
       els.btnManageToggle.addEventListener('click', () => {
-        state.manageMode = !state.manageMode;
+        if (state.manageMode) {
+          state.manageMode = false;
+          renderManageModeUI();
+          renderApps();
+          showToast('관리자 모드가 잠겼습니다.', '🔒');
+        } else {
+          openPasswordModal();
+        }
+      });
+
+      els.btnLockAdmin.addEventListener('click', () => {
+        state.manageMode = false;
         renderManageModeUI();
         renderApps();
-        showToast(state.manageMode ? '관리 모드가 켜졌습니다.' : '관리 모드가 꺼졌습니다.', '⚙️');
+        showToast('관리자 모드가 종료되었습니다.', '🔒');
+      });
+
+      // Admin Password Login Submit
+      els.passwordForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const inputVal = els.adminPasswordInput.value;
+        const inputHash = await hashPassword(inputVal);
+        if (inputHash === state.adminPasswordHash) {
+          state.manageMode = true;
+          closePasswordModal();
+          renderManageModeUI();
+          renderApps();
+          showToast('관리자 모드가 열렸습니다.', '🔓');
+        } else {
+          els.passwordErrorMsg.classList.remove('hidden');
+          triggerShake(els.passwordModalCard);
+          els.adminPasswordInput.select();
+        }
+      });
+
+      els.btnClosePasswordModal.addEventListener('click', closePasswordModal);
+      els.btnCancelPasswordModal.addEventListener('click', closePasswordModal);
+
+      // Change Password Modal
+      els.btnChangePassword.addEventListener('click', openChangePasswordModal);
+      els.btnCloseChangePw.addEventListener('click', closeChangePasswordModal);
+      els.btnCancelChangePw.addEventListener('click', closeChangePasswordModal);
+
+      els.changePasswordForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const curHash = await hashPassword(els.pwCurrent.value);
+        if (curHash !== state.adminPasswordHash) {
+          els.changePwError.textContent = '현재 비밀번호가 일치하지 않습니다.';
+          els.changePwError.classList.remove('hidden');
+          triggerShake(els.changePasswordCard);
+          return;
+        }
+        if (els.pwNew.value.length < 4) {
+          els.changePwError.textContent = '새 비밀번호는 4자 이상 입력해 주세요.';
+          els.changePwError.classList.remove('hidden');
+          triggerShake(els.changePasswordCard);
+          return;
+        }
+        if (els.pwNew.value !== els.pwConfirm.value) {
+          els.changePwError.textContent = '새 비밀번호 확인이 일치하지 않습니다.';
+          els.changePwError.classList.remove('hidden');
+          triggerShake(els.changePasswordCard);
+          return;
+        }
+
+        state.adminPasswordHash = await hashPassword(els.pwNew.value);
+        saveData();
+        closeChangePasswordModal();
+        showToast('관리자 비밀번호가 변경되었습니다.', '🔑');
       });
 
       els.btnAddApp.addEventListener('click', () => openAppModal(null));
-      els.btnHeroAddApp.addEventListener('click', () => openAppModal(null));
       els.btnCloseAppModal.addEventListener('click', closeAppModal);
       els.btnCancelAppModal.addEventListener('click', closeAppModal);
 
@@ -1448,7 +1834,7 @@
 
       // Export & Reset
       els.btnExportHtml.addEventListener('click', exportStandaloneHtml);
-
+      els.btnExportHtmlBar.addEventListener('click', exportStandaloneHtml);
       els.btnResetSample.addEventListener('click', () => {
         openConfirm(
           '기본 샘플 데이터로 초기화할까요?',
@@ -1477,7 +1863,7 @@
       });
 
       // Close modals on backdrop click or Escape key
-      [els.appModal, els.profileModal, els.confirmModal].forEach((modal) => {
+      [els.appModal, els.profileModal, els.confirmModal, els.passwordModal, els.changePasswordModal].forEach((modal) => {
         modal.addEventListener('click', (e) => {
           if (e.target === modal) {
             modal.classList.add('hidden');
@@ -1490,6 +1876,8 @@
           closeAppModal();
           closeProfileModal();
           closeConfirm();
+          closePasswordModal();
+          closeChangePasswordModal();
         }
       });
 
