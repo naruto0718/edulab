@@ -1,49 +1,55 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>흥부쌤의 우리 반 1년 기억 뉴스</title>
-   <!-- Open Graph (카카오톡, 페이스북, 블로그 등 공유 미리보기) -->
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="흥부쌤의 교육LAB" />
-<meta property="og:title" content="흥부쌤의 교육LAB | 교실에서 바로 쓰는 교육용 웹앱 모음" />
-<meta property="og:description" content="교육연극 활동 모음, 우리 반 1년 신문 기사 만들기 등 수업과 학급 운영에 바로 활용하는 웹앱 허브입니다." />
-<meta property="og:url" content="https://edulab-rust.vercel.app/" />
-<meta property="og:image" content="https://edulab-rust.vercel.app/og-image.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>흥부쌤의 교육LAB</title>
 
-<!-- Twitter / X 공유 미리보기 -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="흥부쌤의 교육LAB | 교실에서 바로 쓰는 교육용 웹앱 모음" />
-<meta name="twitter:description" content="교육연극 활동 모음, 우리 반 1년 신문 기사 만들기 등 수업과 학급 운영에 바로 활용하는 웹앱 허브입니다." />
-<meta name="twitter:image" content="https://edulab-rust.vercel.app/og-image.png" />
-  <meta name="description" content="교실에서 사진으로 돌아보고 표와 그래프로 정리하는 우리 반 통합·수학·국어 프로젝트 웹앱" />
-
-  <!-- Open Graph 메타 태그 -->
+  <!-- Open Graph (카카오톡, 페이스북, 블로그 등 공유 미리보기) -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hbclass-news.vercel.app/" />
-  <meta property="og:title" content="흥부쌤의 우리 반 1년 기억 뉴스" />
-  <meta property="og:description" content="교실에서 사진으로 돌아보고 표와 그래프로 정리하는 우리 반! 사진 퀴즈·사계절 추억·표와 그래프·생생 뉴스" />
-  <meta property="og:image" content="https://hbclass-news.vercel.app/og-image.png" />
+  <meta property="og:site_name" content="흥부쌤의 교육LAB" />
+  <meta property="og:title" content="흥부쌤의 교육LAB | 교실에서 바로 쓰는 교육용 웹앱 모음" />
+  <meta property="og:description" content="교육연극 활동 모음, 우리 반 1년 신문 기사 만들기 등 수업과 학급 운영에 바로 활용하는 웹앱 허브입니다." />
+  <meta property="og:url" content="https://username.github.io/heungbu-edulab/" />
+  <meta property="og:image" content="https://username.github.io/heungbu-edulab/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
-  <!-- Twitter / X 카드 -->
+  <!-- Twitter / X 공유 미리보기 -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="흥부쌤의 우리 반 1년 기억 뉴스" />
-  <meta name="twitter:description" content="교실에서 사진으로 돌아보고 표와 그래프로 정리하는 우리 반 프로젝트 웹앱" />
-  <meta name="twitter:image" content="https://hbclass-news.vercel.app/og-image.png" />
+  <meta name="twitter:title" content="흥부쌤의 교육LAB | 교실에서 바로 쓰는 교육용 웹앱 모음" />
+  <meta name="twitter:description" content="교육연극 활동 모음, 우리 반 1년 신문 기사 만들기 등 수업과 학급 운영에 바로 활용하는 웹앱 허브입니다." />
+  <meta name="twitter:image" content="https://username.github.io/heungbu-edulab/og-image.png" />
+
+  <!-- Noto Sans KR Webfont (본문용) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Noto Sans KR (본문) & Jua (제목 fallback) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'system-ui', '-apple-system', 'sans-serif'],
+            title: ['"HakgyoansimDunggeunmiso"', '"Noto Sans KR"', 'sans-serif'],
+          },
+          colors: {
+            cotton: {
+              plum: '#2E2836',
+              muted: '#645A73',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
   <style>
-    /* 제목용 폰트: 학교안심 둥근미소 (눈누 CDN) */
+    /* 제목 폰트: 학교안심 둥근미소 (눈누 CDN) */
     @font-face {
       font-family: 'HakgyoansimDunggeunmiso';
       src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimDunggeunmisoTTF-R.woff2') format('woff2');
@@ -59,1970 +65,2108 @@
       font-display: swap;
     }
 
-    :root {
-      --font-display: 'HakgyoansimDunggeunmiso', 'Jua', sans-serif;
-      --font-body: 'Noto Sans KR', sans-serif;
-    }
-
     body {
-      font-family: var(--font-body);
-      background: linear-gradient(135deg, #FFEBF3 0%, #FFF9EB 48%, #ECF5FF 100%);
+      font-family: 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+      color: #2E2836;
+      background: linear-gradient(135deg, #FCE7F3 0%, #FFF8EE 38%, #EFE9FE 72%, #E0F2FE 100%);
       background-attachment: fixed;
-      color: #334155;
-      -webkit-tap-highlight-color: transparent;
-      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-title {
+      font-family: 'HakgyoansimDunggeunmiso', 'Noto Sans KR', sans-serif;
+    }
+    html.dark body {
+      color: #F3EFFA;
+      background: linear-gradient(135deg, #21192D 0%, #1B1829 45%, #1A2236 100%);
+      background-attachment: fixed;
     }
 
-    .font-display {
-      font-family: var(--font-display);
-      letter-spacing: -0.01em;
+    /* 스티커 감성의 입체 파스텔 로고 타이틀 */
+    .sticker-title-blue {
+      color: #5DA9E9;
+      text-shadow:
+        -2px -2px 0 #FFFFFF,
+         2px -2px 0 #FFFFFF,
+        -2px  2px 0 #FFFFFF,
+         2px  2px 0 #FFFFFF,
+         0px  4px 10px rgba(138, 169, 214, 0.35);
+    }
+    .sticker-title-pink {
+      color: #F28BB2;
+      text-shadow:
+        -2px -2px 0 #FFFFFF,
+         2px -2px 0 #FFFFFF,
+        -2px  2px 0 #FFFFFF,
+         2px  2px 0 #FFFFFF,
+         0px  4px 10px rgba(224, 142, 177, 0.35);
+    }
+    html.dark .sticker-title-blue {
+      color: #8ECAFF;
+      text-shadow:
+        -1.5px -1.5px 0 #261F36,
+         1.5px -1.5px 0 #261F36,
+        -1.5px  1.5px 0 #261F36,
+         1.5px  1.5px 0 #261F36,
+         0px    4px 14px rgba(110, 175, 245, 0.35);
+    }
+    html.dark .sticker-title-pink {
+      color: #FFACC9;
+      text-shadow:
+        -1.5px -1.5px 0 #261F36,
+         1.5px -1.5px 0 #261F36,
+        -1.5px  1.5px 0 #261F36,
+         1.5px  1.5px 0 #261F36,
+         0px    4px 14px rgba(244, 143, 182, 0.35);
     }
 
-    /* OG 감성 통통한 그라데이션 타이틀 */
-    .og-title-gradient {
-      background: linear-gradient(180deg, #FF9E6D 0%, #FF6B8B 55%, #56A8FF 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.95));
+    /* 원본 이미지 속 흥부쌤 얼굴·가디건 아바타 크롭 */
+    .teacher-avatar-crop {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 74.5% 47%;
+      transform: scale(3.3);
+      transform-origin: 74.5% 47%;
     }
 
-    /* 배경 파스텔 비눗방울 & 반짝이 (장식용) */
-    .pastel-bubble {
-      position: fixed;
+    /* 원본 이미지 속 흥부쌤 & 아이들 배경 크롭 + 부드러운 외곽 페더링 */
+    .bg-characters-mask {
+      -webkit-mask-image: radial-gradient(ellipse 76% 74% at 53% 56%, #000000 56%, rgba(0, 0, 0, 0.65) 76%, transparent 96%);
+      mask-image: radial-gradient(ellipse 76% 74% at 53% 56%, #000000 56%, rgba(0, 0, 0, 0.65) 76%, transparent 96%);
+    }
+    .bg-characters-crop {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 77% 65%;
+      transform: scale(1.68);
+      transform-origin: 77% 65%;
+    }
+
+    /* 몰입형 배경 위 반투명 글래스 카드 (파스텔 브라우저 창 스타일) */
+    .browser-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 12px 28px -10px rgba(148, 122, 184, 0.18),
+        0 4px 12px -4px rgba(244, 175, 208, 0.14);
+    }
+    .browser-card:hover {
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 20px 38px -12px rgba(148, 122, 184, 0.28),
+        0 8px 18px -6px rgba(167, 212, 255, 0.24);
+      border-color: #FFFFFF;
+    }
+    html.dark .browser-card {
+      background: rgba(34, 29, 49, 0.80);
+      border: 1.5px solid rgba(186, 164, 232, 0.18);
+      box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.5);
+    }
+    html.dark .browser-card:hover {
+      background: rgba(41, 35, 58, 0.9);
+      border-color: rgba(244, 179, 213, 0.35);
+    }
+
+    /* 은은한 솜사탕 그라데이션 버튼 */
+    .btn-cotton {
+      background: linear-gradient(135deg, #F5A3C7 0%, #C7A8F6 52%, #92C9F9 100%);
+      color: #2E2836;
+      box-shadow: 0 6px 16px -6px rgba(176, 142, 224, 0.6);
+    }
+    .btn-cotton:hover {
+      filter: brightness(0.98) saturate(1.06);
+      box-shadow: 0 10px 22px -6px rgba(176, 142, 224, 0.78);
+    }
+    html.dark .btn-cotton {
+      background: linear-gradient(135deg, #E896BA 0%, #B393E8 52%, #80BBE8 100%);
+      color: #1A1723;
+    }
+
+    /* 둥실둥실 부유 애니메이션 (비눗방울 & 장식) */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(8px) rotate(-3deg); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+    .animate-float-reverse {
+      animation: floatReverse 7.5s ease-in-out infinite;
+    }
+
+    /* 비밀번호 오류 시 흔들림 애니메이션 */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* 부드러운 스크롤바 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(186, 166, 218, 0.5);
       border-radius: 9999px;
-      pointer-events: none;
-      z-index: 0;
-      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.92), rgba(255,204,229,0.32) 48%, rgba(168,218,255,0.28) 80%, rgba(255,255,255,0.12));
-      box-shadow: inset -6px -6px 14px rgba(186, 230, 253, 0.35), inset 6px 6px 14px rgba(255, 255, 255, 0.8), 0 8px 24px rgba(244, 114, 182, 0.08);
-      animation: floatBubble 9s ease-in-out infinite;
     }
-    .pastel-sparkle {
-      position: fixed;
-      pointer-events: none;
-      z-index: 0;
-      animation: twinkle 3.6s ease-in-out infinite;
-    }
-    @keyframes floatBubble {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-14px) scale(1.03); }
-    }
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.45; transform: scale(0.9) rotate(0deg); }
-      50% { opacity: 0.95; transform: scale(1.15) rotate(12deg); }
-    }
-
-    /* 입체감 있는 토이 버튼 */
-    .btn-toy {
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
-    }
-    .btn-toy:active {
-      transform: translateY(3px);
-    }
-
-    /* 스크롤바 숨김 (네비게이션 등) */
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* 숫자 튕김 애니메이션 (아이스크림 점수판) */
-    @keyframes popBounce {
-      0% { transform: scale(1); }
-      40% { transform: scale(1.38) rotate(-4deg); }
-      70% { transform: scale(0.92) rotate(2deg); }
-      100% { transform: scale(1) rotate(0); }
-    }
-    .animate-pop {
-      animation: popBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    /* 도장 찍기 애니메이션 */
-    @keyframes stampSlam {
-      0% { transform: scale(2.4) rotate(-25deg); opacity: 0; }
-      60% { transform: scale(0.9) rotate(-8deg); opacity: 1; }
-      100% { transform: scale(1) rotate(-12deg); opacity: 1; }
-    }
-    .animate-stamp {
-      animation: stampSlam 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    /* 뉴스 자막 티커 애니메이션 */
-    @keyframes tickerMove {
-      0% { transform: translateX(100%); }
-      100% { transform: translateX(-100%); }
-    }
-    .news-ticker {
-      display: inline-block;
-      white-space: nowrap;
-      animation: tickerMove 22s linear infinite;
-    }
-
-    /* 파스텔 자석 칠판 / 책상 보드 */
-    .desk-board {
-      background-color: rgba(255, 253, 248, 0.92);
-      background-image:
-        linear-gradient(to right, rgba(147, 197, 253, 0.25) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(249, 168, 212, 0.25) 1px, transparent 1px);
-      background-size: 28px 28px;
-      border: 4px solid #FBCFE8;
-      box-shadow: inset 0 2px 12px rgba(244, 114, 182, 0.08), 0 12px 32px rgba(147, 197, 253, 0.18);
-    }
-
-    /* 드래그 오버 하이라이트 */
-    .drop-active {
-      transform: scale(1.03);
-      box-shadow: 0 0 0 4px #F472B6;
-    }
-
-    /* 사진 관리 드롭존 활성화 효과 */
-    .dropzone-active {
-      border-color: #EC4899 !important;
-      background: linear-gradient(135deg, #FCE7F3 0%, #FFFBEB 50%, #E0F2FE 100%) !important;
-      transform: scale(1.02);
-      box-shadow: 0 0 0 5px rgba(244, 114, 182, 0.28), 0 12px 28px rgba(236, 72, 153, 0.18);
-    }
-
-    /* 인쇄용 스타일 */
-    @media print {
-      body { background: white !important; }
-      .no-print, .pastel-bubble, .pastel-sparkle { display: none !important; }
-      .print-only { display: block !important; }
-      #news-overlay {
-        position: static !important;
-        overflow: visible !important;
-        height: auto !important;
-        background: white !important;
-        color: black !important;
-      }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(186, 166, 218, 0.75);
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col relative">
+<body class="text-cotton-plum dark:text-[#F3EFFA] transition-colors duration-300 min-h-screen flex flex-col relative overflow-x-hidden">
 
-  <!-- ==================== 배경 파스텔 비눗방울 & 반짝이 장식 ==================== -->
-  <div class="pastel-bubble w-28 h-28 top-24 left-6 opacity-70" style="animation-delay: 0s;"></div>
-  <div class="pastel-bubble w-16 h-16 top-44 right-10 opacity-65" style="animation-delay: 2.2s;"></div>
-  <div class="pastel-bubble w-24 h-24 bottom-16 left-12 opacity-60" style="animation-delay: 4.1s;"></div>
-  <div class="pastel-bubble w-20 h-20 bottom-24 right-16 opacity-65" style="animation-delay: 1.5s;"></div>
-  <div class="pastel-sparkle top-28 right-1/4 text-amber-300 text-2xl">✦</div>
-  <div class="pastel-sparkle bottom-32 left-1/3 text-pink-300 text-xl" style="animation-delay: 1.2s;">✦</div>
-  <div class="pastel-sparkle top-1/2 right-8 text-sky-300 text-2xl" style="animation-delay: 2.1s;">✧</div>
+  <!-- ========================================================= -->
+  <!-- 몰입형 솜사탕 파스텔 배경 레이어 (비눗방울 · 구름 · 일러스트) -->
+  <!-- ========================================================= -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden select-none" aria-hidden="true">
+    <!-- 은은한 빛 번짐 오브 -->
+    <div class="absolute -top-24 -left-24 w-[26rem] h-[26rem] rounded-full bg-[#FBCFE8]/45 dark:bg-[#F472B6]/10 blur-3xl"></div>
+    <div class="absolute top-1/4 -right-24 w-[28rem] h-[28rem] rounded-full bg-[#BAE6FD]/45 dark:bg-[#38BDF8]/10 blur-3xl"></div>
+    <div class="absolute bottom-10 left-1/4 w-[32rem] h-[24rem] rounded-full bg-[#DDD6FE]/45 dark:bg-[#A78BFA]/10 blur-3xl"></div>
 
-  <!-- ==================== 상단 헤더 ==================== -->
-  <header class="no-print sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b-2 border-pink-100 shadow-sm">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-3 cursor-pointer" onclick="goToStep(1)">
-        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-pink-400 via-rose-400 to-amber-300 flex items-center justify-center text-2xl shadow-md border-2 border-white">
-          📸
-        </div>
-        <div>
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-sky-400 to-blue-400 text-white font-display text-xs sm:text-sm shadow-sm">흥부쌤의</span>
-            <h1 class="font-display font-bold text-xl sm:text-2xl og-title-gradient leading-tight">우리 반 1년 기억 뉴스</h1>
-          </div>
-          <div class="hidden sm:inline-flex items-center gap-1 mt-1 px-3 py-0.5 rounded-full bg-gradient-to-r from-rose-100 via-orange-100 to-amber-100 text-rose-700 text-[11px] font-bold border border-rose-200/70">
-            <span>통합(기억) · 수학(표와 그래프) · 국어(매체) IB 프로젝트 ✨</span>
-          </div>
-        </div>
-      </div>
+    <!-- 무지개빛 파스텔 비눗방울 (좌상단 · 우상단 · 좌하단) -->
+    <svg class="animate-float-slow absolute top-20 left-[4%] w-16 h-16 sm:w-20 sm:h-20 opacity-75 dark:opacity-35" viewBox="0 0 100 100">
+      <defs>
+        <radialGradient id="bubbleGrad1" cx="32%" cy="30%" r="68%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+          <stop offset="45%" stop-color="#FCE7F3" stop-opacity="0.45" />
+          <stop offset="78%" stop-color="#BAE6FD" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#DDD6FE" stop-opacity="0.8" />
+        </radialGradient>
+      </defs>
+      <circle cx="50" cy="50" r="44" fill="url(#bubbleGrad1)" stroke="#FFFFFF" stroke-width="2" />
+      <ellipse cx="34" cy="30" rx="11" ry="6" transform="rotate(-32 34 30)" fill="#FFFFFF" opacity="0.85" />
+      <circle cx="25" cy="44" r="3.5" fill="#FFFFFF" opacity="0.7" />
+    </svg>
 
-      <div class="flex items-center gap-2">
-        <!-- 사진 관리(업로드) 버튼 -->
-        <button onclick="openPhotoManager()" class="btn-toy flex items-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-sky-400 to-indigo-400 hover:from-sky-500 hover:to-indigo-500 text-white font-display text-sm sm:text-base shadow-md border-b-4 border-indigo-600/40 active:border-b-0">
-          <span>📷</span>
-          <span>사진 관리</span>
-          <span id="header-photo-count" class="ml-0.5 px-2 py-0.5 text-xs rounded-full bg-white/30 font-sans font-bold">0</span>
+    <svg class="animate-float-reverse absolute top-28 right-[6%] w-12 h-12 sm:w-16 sm:h-16 opacity-70 dark:opacity-30" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="44" fill="url(#bubbleGrad1)" stroke="#FFFFFF" stroke-width="2" />
+      <ellipse cx="34" cy="30" rx="10" ry="5.5" transform="rotate(-32 34 30)" fill="#FFFFFF" opacity="0.85" />
+    </svg>
+
+    <svg class="animate-float-slow absolute bottom-28 left-[5%] w-14 h-14 sm:w-20 sm:h-20 opacity-65 dark:opacity-25" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="44" fill="url(#bubbleGrad1)" stroke="#FFFFFF" stroke-width="2" />
+      <ellipse cx="34" cy="30" rx="11" ry="6" transform="rotate(-32 34 30)" fill="#FFFFFF" opacity="0.85" />
+    </svg>
+
+    <!-- 반짝이는 별 & 색종이 리본 장식 -->
+    <svg class="absolute inset-0 w-full h-full opacity-70 dark:opacity-30" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <path d="M190 140 L195 153 L208 158 L195 163 L190 176 L185 163 L172 158 L185 153 Z" fill="#FDE047" />
+      <path d="M1240 165 L1244 175 L1254 179 L1244 183 L1240 193 L1236 183 L1226 179 L1236 175 Z" fill="#F9A8D4" />
+      <path d="M740 110 L743 118 L751 121 L743 124 L740 132 L737 124 L729 121 L737 118 Z" fill="#93C5FD" />
+      <path d="M140 620 L144 630 L154 634 L144 638 L140 648 L136 638 L126 634 L136 630 Z" fill="#C4B5FD" />
+      <rect x="290" y="95" width="14" height="8" rx="3" transform="rotate(24 290 95)" fill="#F9A8D4" />
+      <rect x="1120" y="120" width="14" height="8" rx="3" transform="rotate(-18 1120 120)" fill="#93C5FD" />
+      <rect x="940" y="210" width="12" height="7" rx="3" transform="rotate(35 940 210)" fill="#FDE047" />
+    </svg>
+
+    <!-- 하단 몽글몽글 파스텔 구름 실루엣 -->
+    <svg class="absolute bottom-0 left-0 w-full h-36 sm:h-48 opacity-85 dark:opacity-20" viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <path d="M0,160 Q90,115 190,150 Q290,95 410,145 Q530,105 650,150 Q780,100 910,148 Q1040,95 1170,145 Q1310,105 1440,150 L1440,220 L0,220 Z" fill="#FFFFFF" fill-opacity="0.7" />
+      <path d="M0,185 Q140,145 280,180 Q440,135 600,182 Q760,140 930,182 Q1120,138 1280,180 Q1370,155 1440,175 L1440,220 L0,220 Z" fill="#FFFFFF" fill-opacity="0.9" />
+    </svg>
+
+    <!-- 우측 하단 몰입형 캐릭터: 원본 이미지 속 흥부쌤과 아이들 그대로 반영 -->
+    <div
+      id="bg-characters-wrap"
+      class="bg-characters-mask hidden sm:block absolute bottom-0 right-0 sm:right-2 lg:right-6 w-[21rem] sm:w-[25rem] lg:w-[30rem] xl:w-[33rem] aspect-[1.22/1] overflow-hidden opacity-95 dark:opacity-40"
+    >
+      <img
+        id="bg-characters-img"
+        src="./og-image.png"
+        alt="흥부쌤과 아이들"
+        class="bg-characters-crop"
+        onerror="this.parentElement.style.display='none'"
+      />
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- Sticky Top Navigation Bar                                 -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/65 dark:bg-[#1D182B]/75 border-b border-white/70 dark:border-white/10 transition-colors">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
+      <!-- Mini Brand Link -->
+      <a href="#home" class="flex items-center gap-2 group min-w-0">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#FCE7F3] via-[#EDE9FE] to-[#E0F2FE] dark:from-[#3B2B4A] dark:to-[#24374F] border border-white dark:border-white/15 flex items-center justify-center text-base shadow-sm group-hover:scale-105 transition-transform shrink-0">
+          🧪
+        </span>
+        <span id="nav-site-title" class="font-title font-bold text-sm sm:text-base tracking-tight text-cotton-plum dark:text-[#F8F5FF] truncate">
+          흥부쌤의 교육LAB
+        </span>
+      </a>
+
+      <!-- Anchor Navigation Links -->
+      <nav class="hidden md:flex items-center gap-1 text-xs sm:text-sm font-semibold text-cotton-muted dark:text-[#BEB5CF]">
+        <a href="#home" class="px-3.5 py-1.5 rounded-xl hover:bg-white/70 dark:hover:bg-white/10 hover:text-cotton-plum dark:hover:text-white transition-colors">홈</a>
+        <a href="#apps" class="px-3.5 py-1.5 rounded-xl hover:bg-white/70 dark:hover:bg-white/10 hover:text-cotton-plum dark:hover:text-white transition-colors">웹앱 모음</a>
+        <a href="#about" class="px-3.5 py-1.5 rounded-xl hover:bg-white/70 dark:hover:bg-white/10 hover:text-cotton-plum dark:hover:text-white transition-colors">소개</a>
+      </nav>
+
+      <!-- Theme & Admin Buttons -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="btn-theme-toggle"
+          type="button"
+          title="라이트/다크 모드 전환"
+          class="p-2 rounded-xl border border-white/80 dark:border-white/10 bg-white/75 dark:bg-white/5 text-cotton-muted dark:text-[#D5CBE8] hover:bg-white dark:hover:bg-white/10 transition-colors shadow-sm"
+        >
+          <span id="theme-icon-light" class="hidden">☀️</span>
+          <span id="theme-icon-dark">🌙</span>
         </button>
 
-        <!-- 음소거 토글 버튼 -->
-        <button id="mute-btn" onclick="toggleMute()" title="효과음 켜기/끄기" class="btn-toy w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-b from-amber-100 to-orange-100 hover:from-amber-200 hover:to-orange-200 border-b-4 border-amber-300/70 active:border-b-0 flex items-center justify-center text-xl shadow-sm">
-          🔊
+        <button
+          id="btn-manage-toggle"
+          type="button"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-white/80 dark:border-white/10 bg-white/75 dark:bg-white/5 text-cotton-muted dark:text-[#D5CBE8] hover:bg-white dark:hover:bg-white/10 hover:text-cotton-plum dark:hover:text-white transition-all flex items-center gap-1.5 shadow-sm"
+        >
+          <span id="manage-lock-icon">🔒</span>
+          <span id="manage-lock-label">관리자</span>
         </button>
       </div>
     </div>
-
-    <!-- 6단계 스텝 네비게이션 바 (OG 알약 배지 스타일) -->
-    <nav class="bg-gradient-to-r from-pink-50/80 via-amber-50/70 to-sky-50/80 border-t border-pink-100/80">
-      <div id="step-nav" class="max-w-7xl mx-auto px-2 sm:px-4 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <!-- JS로 동적 렌더링 -->
-      </div>
-    </nav>
   </header>
 
-  <!-- ==================== 메인 컨텐츠 영역 ==================== -->
-  <main id="stage-container" class="no-print relative z-10 flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7">
-    <!-- 현재 단계 UI가 여기에 렌더링됩니다 -->
+  <!-- Admin Control Bar (Visible only when unlocked) -->
+  <div id="manage-banner" class="hidden bg-[#FDF2F8]/95 dark:bg-[#2B2038]/95 border-b border-[#FBCFE8] dark:border-[#6B3B5E] backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-[#83395F] dark:text-[#F7C6DF]">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#FCE7F3] dark:bg-[#522D48] text-[#9D4E76] dark:text-[#F9D5E8] text-xs font-bold">🔓</span>
+        <span><strong>관리자 모드</strong> 활성화됨</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="btn-add-app"
+          type="button"
+          class="btn-cotton px-3.5 py-1.5 rounded-xl font-bold text-xs active:scale-95 transition-all flex items-center gap-1"
+        >
+          <span>+</span>
+          <span>새 앱 추가</span>
+        </button>
+        <button
+          id="btn-edit-profile-banner"
+          type="button"
+          class="px-3 py-1.5 rounded-xl bg-white/90 dark:bg-[#3F2A4D] border border-[#F5C2DC] dark:border-[#7B4B6E] text-[#83395F] dark:text-[#FCE7F3] hover:bg-[#FCE7F3] dark:hover:bg-[#4F3561] font-semibold text-xs transition-colors"
+        >
+          ✏️ 소개 편집
+        </button>
+        <button
+          id="btn-change-password"
+          type="button"
+          class="px-3 py-1.5 rounded-xl bg-white/90 dark:bg-[#3F2A4D] border border-[#F5C2DC] dark:border-[#7B4B6E] text-[#83395F] dark:text-[#FCE7F3] hover:bg-[#FCE7F3] dark:hover:bg-[#4F3561] font-semibold text-xs transition-colors"
+        >
+          🔑 비밀번호 변경
+        </button>
+        <button
+          id="btn-export-html-bar"
+          type="button"
+          class="px-3 py-1.5 rounded-xl bg-[#E0F2FE] dark:bg-[#1E3A52] border border-[#BAE6FD] dark:border-[#356C91] text-[#285E82] dark:text-[#A5D8FF] hover:brightness-95 font-bold text-xs transition-all"
+        >
+          📥 GitHub Pages용 index.html 다운로드
+        </button>
+        <button
+          id="btn-lock-admin"
+          type="button"
+          class="px-3 py-1.5 rounded-xl bg-[#FCE7F3] dark:bg-[#4F3561] text-[#83395F] dark:text-[#F7C6DF] hover:brightness-95 font-semibold text-xs transition-all"
+        >
+          🔒 잠금
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- Main Content                                              -->
+  <!-- ========================================================= -->
+  <main class="flex-1">
+
+    <!-- 1. Immersive Top Header & Integrated Search (#home) -->
+    <section id="home" class="pt-7 pb-5 sm:pt-10 sm:pb-6">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+          <!-- Left: Sticker Brand Title & Subtitle -->
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/85 dark:bg-white/10 border border-white dark:border-white/15 text-xs font-bold text-[#8E5BA8] dark:text-[#DFC2FF] shadow-xs mb-3">
+              <span>✨</span>
+              <span>교실 필수 웹앱 모음</span>
+              <span>✨</span>
+            </div>
+
+            <h1 id="hero-title" class="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight leading-tight">
+              <span class="sticker-title-blue">흥부쌤의</span><span class="sticker-title-pink">교육LAB</span>
+            </h1>
+
+            <p id="hero-subtitle" class="mt-2.5 text-sm sm:text-base text-cotton-muted dark:text-[#C5BCD6] leading-relaxed">
+              교실에서 바로 쓰는 교육용 웹앱 모음집 · 수업과 학급 운영을 즐겁게 만드는 작은 실험실입니다.
+            </p>
+          </div>
+
+          <!-- Right: Floating Creator & Stats Card (원본 이미지 속 흥부쌤 캐릭터 그대로 적용) -->
+          <div class="browser-card rounded-3xl p-4 sm:px-5 sm:py-4 flex items-center gap-3.5 self-start md:self-auto shrink-0">
+            <div class="w-12 h-12 rounded-2xl bg-[#FFF6ED] dark:bg-[#3D2B4C] border border-white dark:border-white/15 flex items-center justify-center shadow-sm shrink-0 overflow-hidden relative">
+              <img
+                id="card-avatar-img"
+                src="./og-image.png"
+                alt="흥부쌤 아바타"
+                class="teacher-avatar-crop"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <span class="hidden text-xl">🧪</span>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span id="card-creator-name" class="font-title font-bold text-base text-cotton-plum dark:text-white">흥부쌤</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FCE7F3] dark:bg-[#42283C] text-[#9D4E76] dark:text-[#F8B8D8]">
+                  WEB APP HUB
+                </span>
+              </div>
+              <div class="mt-1 flex items-center gap-2.5 text-xs text-cotton-muted dark:text-[#C0B7D1]">
+                <span>보유 웹앱 <strong id="stat-total-apps" class="text-[#8B5AA8] dark:text-[#D9B8FF]">0개</strong></span>
+                <span class="opacity-40">•</span>
+                <span>카테고리 <strong id="stat-total-categories" class="text-[#4E84A8] dark:text-[#A5D8FF]">0개</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Integrated Full-Width Pastel Search Bar -->
+        <div class="mt-6">
+          <div class="relative flex items-center">
+            <span class="absolute left-4 text-cotton-muted dark:text-[#AEA4C4] text-base pointer-events-none">🔍</span>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="웹앱 검색하기 (앱 이름, 수업 주제, 태그)..."
+              class="w-full pl-11 pr-11 py-3.5 rounded-2xl bg-white/85 dark:bg-[#231E33]/85 backdrop-blur-md border border-white dark:border-white/15 text-cotton-plum dark:text-white placeholder-[#968CA8] dark:placeholder-[#8D83A3] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#D3B6F5] dark:focus:ring-[#B393E8] transition-all text-sm sm:text-base"
+            />
+            <button
+              id="btn-clear-search"
+              type="button"
+              class="hidden absolute right-3.5 p-1.5 rounded-lg text-[#9C93AE] hover:text-cotton-plum dark:hover:text-white hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors text-xs font-bold"
+              title="검색어 지우기"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills Row -->
+        <div id="category-filters" class="mt-4 flex flex-wrap items-center gap-2">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Pastel Browser-Window Web App Grid (#apps) -->
+    <section id="apps" class="py-4 sm:py-6">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- App Cards Grid -->
+        <div id="app-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden text-center py-16 px-4 rounded-3xl border border-dashed border-white dark:border-white/15 bg-white/65 dark:bg-white/5 backdrop-blur-md">
+          <div class="text-4xl mb-3">☁️</div>
+          <h3 class="text-lg font-bold text-cotton-plum dark:text-[#F3EFFA]">조건에 맞는 웹앱이 없어요</h3>
+          <p class="mt-1 text-sm text-cotton-muted dark:text-[#B9AFCB]">검색어나 카테고리를 바꾸거나 새로운 웹앱을 등록해 보세요.</p>
+          <button
+            id="btn-reset-filters"
+            type="button"
+            class="mt-5 px-4 py-2 rounded-xl bg-white dark:bg-white/10 text-cotton-plum dark:text-white text-sm font-semibold shadow-sm hover:bg-[#F7F1FC] dark:hover:bg-white/20 transition-colors"
+          >
+            필터 초기화
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. About & GitHub Pages Export Section (#about) -->
+    <section id="about" class="py-10 sm:py-14">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="about-grid" class="grid grid-cols-1 lg:grid-cols-5 gap-6 sm:gap-8">
+          <!-- Creator Intro Card -->
+          <div id="about-profile-card" class="lg:col-span-5 browser-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-all">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex items-center gap-4">
+                  <div class="w-14 h-14 rounded-2xl bg-[#FFF6ED] dark:bg-[#3D2B4C] border border-white dark:border-white/10 flex items-center justify-center shadow-sm shrink-0 overflow-hidden relative">
+                    <img
+                      id="about-avatar-img"
+                      src="./og-image.png"
+                      alt="흥부쌤 프로필"
+                      class="teacher-avatar-crop"
+                      onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                    />
+                    <span class="hidden text-2xl">🧪</span>
+                  </div>
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#9D63B5] dark:text-[#D5B2F2]">About Lab</span>
+                    <h3 id="about-creator-name" class="text-xl font-bold text-cotton-plum dark:text-[#FAF7FF] mt-0.5">
+                      흥부쌤
+                    </h3>
+                  </div>
+                </div>
+                <button
+                  id="btn-edit-profile-card"
+                  type="button"
+                  class="hidden px-3 py-1.5 rounded-xl text-xs font-semibold border border-[#E8DCF4] dark:border-white/15 bg-white/90 dark:bg-white/5 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#F7F1FC] dark:hover:bg-white/10 transition-colors"
+                >
+                  ✏️ 프로필 수정
+                </button>
+              </div>
+
+              <p id="about-creator-bio" class="mt-4 text-sm sm:text-base text-cotton-muted dark:text-[#C5BCD6] leading-relaxed">
+                아이들과 함께 웃고 배우는 교실을 꿈꾸며, 수업과 학급 운영에 꼭 필요한 작은 웹앱들을 직접 만들고 있습니다.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-[#EFE5F8] dark:border-white/10 flex flex-wrap items-center gap-3">
+              <a
+                id="about-blog-link"
+                href="https://blog.naver.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/90 dark:bg-white/5 border border-[#EAE0F5] dark:border-white/15 text-xs sm:text-sm font-semibold text-cotton-plum dark:text-[#EAE2F8] hover:bg-[#F7F1FC] dark:hover:bg-white/10 transition-colors shadow-sm"
+              >
+                <span>📝</span>
+                <span>흥부쌤의 수업 기록 블로그 방문</span>
+              </a>
+              <a
+                id="about-email-link"
+                href="mailto:heungbu.lab@example.com"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/90 dark:bg-white/5 border border-[#EAE0F5] dark:border-white/15 text-xs sm:text-sm font-semibold text-cotton-plum dark:text-[#EAE2F8] hover:bg-[#F7F1FC] dark:hover:bg-white/10 transition-colors shadow-sm"
+              >
+                <span>✉️</span>
+                <span id="about-email-text">heungbu.lab@example.com</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- GitHub Pages Export & Data Management Card (Admin Mode Only) -->
+          <div id="admin-export-card" class="hidden lg:col-span-2 browser-card rounded-3xl p-6 sm:p-8 flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E0F2FE] dark:bg-[#1E3A52] text-[#356C91] dark:text-[#A5D8FF] text-xs font-bold mb-3">
+                <span>🌐</span>
+                <span>GitHub Pages 배포</span>
+              </div>
+              <h3 class="text-lg font-bold text-cotton-plum dark:text-[#FAF7FF]">
+                내 교육LAB 내보내기
+              </h3>
+              <p class="mt-2 text-sm text-cotton-muted dark:text-[#C0B7D1] leading-relaxed">
+                현재 저장된 앱 목록, 프로필, 그리고 변경된 관리자 비밀번호까지 모두 담긴 완성형 <code class="px-1.5 py-0.5 rounded-md bg-white/90 dark:bg-white/10 text-[#8B5AA8] dark:text-[#DFC2FF] text-xs font-mono">index.html</code> 파일을 내려받습니다.
+              </p>
+            </div>
+
+            <div class="mt-6 flex flex-col gap-2.5">
+              <button
+                id="btn-export-html"
+                type="button"
+                class="btn-cotton w-full px-4 py-3 rounded-xl font-bold text-sm active:scale-[0.99] transition-all flex items-center justify-center gap-2"
+              >
+                <span>📥</span>
+                <span>GitHub Pages용 index.html 다운로드</span>
+              </button>
+              <button
+                id="btn-reset-sample"
+                type="button"
+                class="w-full px-4 py-2.5 rounded-xl border border-[#EAE0F5] dark:border-white/15 bg-white/85 dark:bg-white/5 hover:bg-[#F7F1FC] dark:hover:bg-white/10 text-cotton-muted dark:text-[#C5BCD6] font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5"
+              >
+                <span>🔄</span>
+                <span>기본 샘플 데이터로 초기화</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- ==================== 토스트 알림 ==================== -->
-  <div id="toast-container" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <!-- ==================== 모달 1: 사진 관리 & 업로드 ==================== -->
-  <div id="photo-manager-modal" class="no-print fixed inset-0 z-40 bg-slate-900/45 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6">
-    <div class="bg-white/95 rounded-[2rem] shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden border-4 border-sky-100">
-      <div class="px-5 py-4 bg-gradient-to-r from-sky-50 via-pink-50 to-amber-50 border-b border-pink-100 flex items-center justify-between">
-        <div>
-          <h2 class="font-display font-bold text-2xl text-slate-800">📷 사진 관리 & 태블릿 자동 압축 업로드</h2>
-          <p class="text-xs sm:text-sm text-slate-500">긴 변 최대 800px, JPEG 0.75로 자동 압축되어 브라우저에 안전하게 저장됩니다.</p>
-        </div>
-        <button onclick="closePhotoManager()" class="w-10 h-10 rounded-full bg-white hover:bg-pink-50 text-slate-600 font-bold text-xl shadow-sm border border-pink-100">✕</button>
-      </div>
-
-      <div class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-5">
-        <!-- 업로드 드롭존 (클릭 + 드래그 앤 드롭) -->
-        <label id="photo-dropzone" class="block border-4 border-dashed border-sky-300 hover:border-pink-400 bg-gradient-to-br from-sky-50/70 to-pink-50/70 hover:from-sky-50 hover:to-pink-50 rounded-3xl p-6 text-center cursor-pointer transition-all duration-200 select-none">
-          <input type="file" id="photo-upload-input" multiple accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
-          <div id="dropzone-icon" class="text-4xl mb-2 transition-transform duration-200">📤</div>
-          <div id="dropzone-title" class="font-display font-bold text-xl text-sky-800">여기를 클릭하거나 폴더에서 사진을 끌어다 놓으세요!</div>
-          <div class="text-xs sm:text-sm text-slate-500 mt-1">스마트폰/태블릿 사진도 자동으로 가볍게 압축됩니다 (JPG, PNG, WebP)</div>
-        </label>
-
-        <!-- 실시간 압축 진행률 표시 -->
-        <div id="compression-progress" class="hidden bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 space-y-2">
-          <div class="flex items-center justify-between text-sm font-bold text-sky-900">
-            <span id="compression-progress-text">사진 압축 중... (0 / 0장)</span>
-            <span id="compression-progress-pct" class="text-sky-600">0%</span>
-          </div>
-          <div class="w-full h-3 bg-white rounded-full overflow-hidden border border-sky-200">
-            <div id="compression-progress-bar" class="h-full bg-gradient-to-r from-sky-400 via-pink-400 to-amber-400 transition-all duration-150" style="width: 0%"></div>
-          </div>
-        </div>
-
-        <!-- 압축 결과 리포트 -->
-        <div id="compression-report" class="hidden bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-sm text-emerald-900">
-          <!-- 동적 채움 -->
-        </div>
-
-        <!-- 관리 액션 버튼 -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-pink-100">
-          <div class="font-bold text-slate-700">
-            저장된 사진: <span id="manager-photo-count" class="text-rose-500">0</span>장
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="requestClearSamples()" class="px-3.5 py-2 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm transition">
-              🧹 샘플 사진만 지우기
-            </button>
-            <button onclick="requestRestoreSamples()" class="px-3.5 py-2 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs sm:text-sm transition">
-              🎨 샘플 8장 다시 채우기
-            </button>
-            <button onclick="requestFullReset()" class="px-3.5 py-2 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs sm:text-sm transition">
-              ⚠️ 전체 초기화
-            </button>
-          </div>
-        </div>
-
-        <!-- 사진 썸네일 리스트 -->
-        <div id="manager-photo-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-          <!-- 동적 렌더링 -->
-        </div>
-      </div>
+  <!-- Footer -->
+  <footer class="py-6 text-center text-xs text-cotton-muted dark:text-[#9D93B2]">
+    <div class="max-w-6xl mx-auto px-4">
+      <span id="footer-text">© 2026 흥부쌤의 교육LAB. All rights reserved.</span>
     </div>
-  </div>
+  </footer>
 
-  <!-- ==================== 모달 2: 사진 상세 & 에피소드 편집 ==================== -->
-  <div id="photo-detail-modal" class="no-print fixed inset-0 z-40 bg-slate-900/55 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6">
-    <div class="bg-white rounded-[2rem] shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden border-4 border-pink-100">
-      <div class="px-5 py-3.5 bg-gradient-to-r from-pink-50 to-amber-50 border-b border-pink-100 flex items-center justify-between">
-        <h3 class="font-display font-bold text-xl text-rose-800">🖼️ 사진 이야기 기록하기</h3>
-        <button onclick="closePhotoDetail()" class="w-9 h-9 rounded-full bg-white hover:bg-pink-50 font-bold text-slate-600 shadow-sm">✕</button>
+  <!-- ========================================================= -->
+  <!-- Modal 1: Add / Edit App Modal                             -->
+  <!-- ========================================================= -->
+  <div id="app-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2E2836]/45 dark:bg-black/65 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-3xl bg-[#FDFBFF] dark:bg-[#231F30] border border-[#EBDFF6] dark:border-white/15 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-[#F2EBF9] dark:border-white/10 flex items-center justify-between">
+        <h3 id="app-modal-title" class="text-lg font-bold text-cotton-plum dark:text-white">새 웹앱 등록</h3>
+        <button id="btn-close-app-modal" type="button" class="p-2 rounded-xl text-cotton-muted hover:text-cotton-plum dark:hover:text-white hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors">
+          ✕
+        </button>
       </div>
-      <div class="p-4 sm:p-6 overflow-y-auto space-y-4">
-        <div class="rounded-2xl overflow-hidden bg-slate-50 border border-pink-100 flex items-center justify-center max-h-72">
-          <img id="detail-img" src="" alt="사진" class="max-h-72 w-auto object-contain">
+
+      <!-- Modal Form -->
+      <form id="app-form" class="p-6 space-y-4 overflow-y-auto">
+        <input type="hidden" id="app-id" />
+
+        <!-- App Name & Emoji -->
+        <div class="grid grid-cols-4 gap-3">
+          <div class="col-span-3">
+            <label for="app-title" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">앱 이름 *</label>
+            <input
+              id="app-title"
+              type="text"
+              required
+              placeholder="예: 두근두근 모둠 뽑기"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]"
+            />
+          </div>
+          <div class="col-span-1">
+            <label for="app-icon" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">아이콘</label>
+            <input
+              id="app-icon"
+              type="text"
+              maxlength="4"
+              value="✨"
+              placeholder="🧪"
+              class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-center text-lg focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]"
+            />
+          </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-bold text-slate-500 mb-1">사진 제목</label>
-            <input id="detail-title" type="text" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-pink-100 focus:border-rose-300 outline-none font-bold" placeholder="예: 즐거운 봄 소풍">
+
+        <!-- Icon Picker (32 Classroom & Web App Presets) -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5]">아이콘 선택</label>
+            <span class="text-[11px] text-cotton-muted dark:text-[#A99EC0]">클릭해서 선택하거나 위 칸에 직접 입력</span>
+          </div>
+          <div
+            id="icon-picker"
+            class="grid grid-cols-8 gap-1.5 p-2.5 rounded-2xl bg-white/80 dark:bg-[#1A1723]/80 border border-[#E8DCF4] dark:border-white/15 max-h-36 overflow-y-auto"
+          >
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div>
+          <label for="app-desc" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">한 줄 설명 *</label>
+          <textarea
+            id="app-desc"
+            rows="2"
+            required
+            placeholder="이 웹앱이 수업이나 일상에서 어떻게 쓰이는지 간단히 적어주세요."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5] resize-none"
+          ></textarea>
+        </div>
+
+        <!-- URL -->
+        <div>
+          <label for="app-url" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">웹앱 URL *</label>
+          <input
+            id="app-url"
+            type="url"
+            required
+            placeholder="https://username.github.io/my-app/"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]"
+          />
+        </div>
+
+        <!-- Category & Badge -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="app-category" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">카테고리</label>
+            <select
+              id="app-category"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]"
+            >
+              <option value="수업/학급">수업/학급</option>
+              <option value="교육연극">교육연극</option>
+              <option value="게임/활동">게임/활동</option>
+              <option value="유틸리티">유틸리티</option>
+              <option value="기타">기타</option>
+            </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-500 mb-1">언제인가요? (월)</label>
-            <input id="detail-month" type="text" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-pink-100 focus:border-rose-300 outline-none font-bold" placeholder="예: 4월">
+            <label for="app-badge" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">배지</label>
+            <select
+              id="app-badge"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]"
+            >
+              <option value="">없음</option>
+              <option value="NEW">NEW</option>
+              <option value="인기">인기</option>
+              <option value="추천">추천</option>
+            </select>
           </div>
         </div>
+
+        <!-- Tags -->
         <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1">계절 선택</label>
-          <div id="detail-season-btns" class="grid grid-cols-4 gap-2"></div>
+          <label for="app-tags" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">태그 (쉼표로 구분)</label>
+          <input
+            id="app-tags"
+            type="text"
+            placeholder="예: 교육연극, 모둠활동, 타이머"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]"
+          />
+        </div>
+
+        <!-- Pastel Accent Color Selector -->
+        <div>
+          <label class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-2">대표 파스텔 컬러</label>
+          <div id="color-picker" class="flex flex-wrap items-center gap-2.5">
+            <!-- Rendered by JS -->
+          </div>
+          <input type="hidden" id="app-color" value="pink" />
+        </div>
+
+        <!-- Submit Buttons -->
+        <div class="pt-3 flex items-center justify-end gap-2 border-t border-[#F2EBF9] dark:border-white/10">
+          <button
+            id="btn-cancel-app-modal"
+            type="button"
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold text-cotton-muted dark:text-[#C5BCD6] hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors"
+          >
+            취소
+          </button>
+          <button
+            type="submit"
+            class="btn-cotton px-5 py-2.5 rounded-xl text-sm font-bold transition-all"
+          >
+            저장하기
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- Modal 2: Edit Site & Profile Modal                        -->
+  <!-- ========================================================= -->
+  <div id="profile-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2E2836]/45 dark:bg-black/65 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-3xl bg-[#FDFBFF] dark:bg-[#231F30] border border-[#EBDFF6] dark:border-white/15 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-[#F2EBF9] dark:border-white/10 flex items-center justify-between">
+        <h3 class="text-lg font-bold text-cotton-plum dark:text-white">사이트 및 프로필 편집</h3>
+        <button id="btn-close-profile-modal" type="button" class="p-2 rounded-xl text-cotton-muted hover:text-cotton-plum dark:hover:text-white hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <form id="profile-form" class="p-6 space-y-4 overflow-y-auto">
+        <div>
+          <label for="prof-site-title" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">사이트 이름</label>
+          <input id="prof-site-title" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1">우리 반 에피소드 메모 (이때 무슨 일이 있었나요?)</label>
-          <textarea id="detail-memo" rows="3" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-pink-100 focus:border-rose-300 outline-none" placeholder="친구들과 나눈 재미있는 이야기를 적어보세요!"></textarea>
+          <label for="prof-hero-title" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">메인 타이틀</label>
+          <input id="prof-hero-title" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]" />
         </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button onclick="closePhotoDetail()" class="px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">취소</button>
-          <button onclick="savePhotoDetail()" class="btn-toy px-6 py-2.5 rounded-full bg-gradient-to-r from-rose-400 to-amber-400 hover:from-rose-500 hover:to-amber-500 text-white font-display text-base shadow-md border-b-4 border-rose-500/40 active:border-b-0">💾 저장하기</button>
+        <div>
+          <label for="prof-hero-subtitle" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">상단 소개 문구</label>
+          <textarea id="prof-hero-subtitle" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5] resize-none"></textarea>
         </div>
+        <div class="pt-2 border-t border-[#F2EBF9] dark:border-white/10">
+          <label for="prof-creator-name" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">제작자 이름 / 닉네임</label>
+          <input id="prof-creator-name" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]" />
+        </div>
+        <div>
+          <label for="prof-creator-bio" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">제작자 소개글</label>
+          <textarea id="prof-creator-bio" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5] resize-none"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="prof-blog" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">수업 기록 블로그 URL</label>
+            <input id="prof-blog" type="url" placeholder="https://blog.naver.com/username" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]" />
+          </div>
+          <div>
+            <label for="prof-email" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">이메일</label>
+            <input id="prof-email" type="email" placeholder="heungbu.lab@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]" />
+          </div>
+        </div>
+
+        <!-- Character Image File Picker (Uses ./og-image.png by default, or upload image directly) -->
+        <div class="pt-2 border-t border-[#F2EBF9] dark:border-white/10">
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="prof-character-file" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5]">캐릭터 원본 이미지 (기본: ./og-image.png)</label>
+            <button
+              id="btn-reset-character-img"
+              type="button"
+              class="text-[11px] font-semibold text-[#9D4E76] dark:text-[#F8B8D8] hover:underline"
+            >
+              기본 경로로 초기화
+            </button>
+          </div>
+          <input
+            id="prof-character-file"
+            type="file"
+            accept="image/*"
+            class="w-full text-xs text-cotton-muted dark:text-[#C5BCD6] file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#FCE7F3] file:text-[#83395F] dark:file:bg-[#42283C] dark:file:text-[#F8B8D8] hover:file:brightness-95 cursor-pointer"
+          />
+          <p id="prof-character-status" class="mt-1 text-[11px] text-cotton-muted dark:text-[#A99EC0]">
+            같은 폴더의 og-image.png를 자동으로 불러오며, 여기서 이미지를 직접 선택해 내장할 수도 있습니다.
+          </p>
+        </div>
+
+        <div class="pt-3 flex items-center justify-end gap-2 border-t border-[#F2EBF9] dark:border-white/10">
+          <button id="btn-cancel-profile-modal" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-cotton-muted dark:text-[#C5BCD6] hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors">
+            취소
+          </button>
+          <button type="submit" class="btn-cotton px-5 py-2.5 rounded-xl text-sm font-bold transition-all">
+            적용하기
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- Modal 3: Custom Confirmation Modal (No native confirm())  -->
+  <!-- ========================================================= -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2E2836]/45 dark:bg-black/65 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-3xl bg-[#FDFBFF] dark:bg-[#231F30] border border-[#EBDFF6] dark:border-white/15 shadow-2xl p-6 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-[#FCE7F3] dark:bg-[#43253B] text-[#B84A78] dark:text-[#F8B4D4] flex items-center justify-center text-2xl mx-auto mb-3">
+        🌸
+      </div>
+      <h3 id="confirm-title" class="text-lg font-bold text-cotton-plum dark:text-white">정말 진행할까요?</h3>
+      <p id="confirm-message" class="mt-2 text-sm text-cotton-muted dark:text-[#C0B7D1] leading-relaxed"></p>
+      <div class="mt-6 flex items-center justify-center gap-2.5">
+        <button id="btn-confirm-cancel" type="button" class="flex-1 px-4 py-2.5 rounded-xl border border-[#E8DCF4] dark:border-white/15 text-sm font-semibold text-cotton-muted dark:text-[#D5CBE8] hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors">
+          취소
+        </button>
+        <button id="btn-confirm-ok" type="button" class="flex-1 px-4 py-2.5 rounded-xl bg-[#F4A7C8] hover:bg-[#EB92B8] text-[#2E2836] text-sm font-bold shadow-sm transition-colors">
+          확인
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 모달 3: 커스텀 확인 모달 (confirm 대체) ==================== -->
-  <div id="confirm-modal" class="no-print fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-white rounded-[2rem] shadow-2xl max-w-sm w-full p-6 text-center border-4 border-pink-100">
-      <div class="text-4xl mb-3">🤔</div>
-      <h3 id="confirm-title" class="font-display font-bold text-xl text-slate-800 mb-2">확인해 주세요</h3>
-      <p id="confirm-message" class="text-sm text-slate-600 mb-6"></p>
-      <div class="flex gap-3 justify-center">
-        <button onclick="closeConfirmModal(false)" class="flex-1 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">취소</button>
-        <button onclick="closeConfirmModal(true)" class="btn-toy flex-1 py-2.5 rounded-full bg-gradient-to-r from-rose-400 to-pink-500 hover:from-rose-500 hover:to-pink-600 font-bold text-white shadow-md border-b-4 border-rose-600/40 active:border-b-0">확인</button>
+  <!-- ========================================================= -->
+  <!-- Modal 4: Admin Password Unlock Modal                      -->
+  <!-- ========================================================= -->
+  <div id="password-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2E2836]/45 dark:bg-black/65 backdrop-blur-sm">
+    <div id="password-modal-card" class="w-full max-w-sm rounded-3xl bg-[#FDFBFF] dark:bg-[#231F30] border border-[#EBDFF6] dark:border-white/15 shadow-2xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-2xl bg-[#FCE7F3] dark:bg-[#42283C] text-[#9D4E76] dark:text-[#F8B8D8] flex items-center justify-center text-lg">🔒</span>
+          <h3 class="text-lg font-bold text-cotton-plum dark:text-white">관리자 로그인</h3>
+        </div>
+        <button id="btn-close-password-modal" type="button" class="p-1.5 rounded-xl text-cotton-muted hover:text-cotton-plum dark:hover:text-white hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors">
+          ✕
+        </button>
       </div>
+
+      <p class="text-xs sm:text-sm text-cotton-muted dark:text-[#C0B7D1] mb-4">
+        웹앱을 추가·수정하거나 사이트를 관리하려면 관리자 비밀번호를 입력해 주세요.
+      </p>
+
+      <form id="password-form" class="space-y-3">
+        <div>
+          <input
+            id="admin-password-input"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="비밀번호 입력"
+            class="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]"
+          />
+          <p id="password-error-msg" class="hidden mt-1.5 text-xs font-semibold text-[#C84B7B] dark:text-[#F8A5C2]">
+            비밀번호가 올바르지 않습니다. 다시 확인해 주세요.
+          </p>
+        </div>
+
+        <div class="pt-2 flex items-center gap-2">
+          <button
+            id="btn-cancel-password-modal"
+            type="button"
+            class="flex-1 py-2.5 rounded-xl border border-[#E8DCF4] dark:border-white/15 text-sm font-semibold text-cotton-muted dark:text-[#D5CBE8] hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors"
+          >
+            취소
+          </button>
+          <button
+            type="submit"
+            class="btn-cotton flex-1 py-2.5 rounded-xl text-sm font-bold transition-all"
+          >
+            잠금 해제
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <!-- ==================== 오버레이: 생생 뉴스 발표 모드 ==================== -->
-  <div id="news-overlay" class="fixed inset-0 z-50 bg-slate-900 hidden flex-col overflow-y-auto">
-    <!-- JS로 동적 렌더링 -->
+  <!-- ========================================================= -->
+  <!-- Modal 5: Change Admin Password Modal                      -->
+  <!-- ========================================================= -->
+  <div id="change-password-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2E2836]/45 dark:bg-black/65 backdrop-blur-sm">
+    <div id="change-password-card" class="w-full max-w-sm rounded-3xl bg-[#FDFBFF] dark:bg-[#231F30] border border-[#EBDFF6] dark:border-white/15 shadow-2xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-2xl bg-[#EDE9FE] dark:bg-[#342A4F] text-[#6B4EA1] dark:text-[#D4BFFF] flex items-center justify-center text-lg">🔑</span>
+          <h3 class="text-lg font-bold text-cotton-plum dark:text-white">비밀번호 변경</h3>
+        </div>
+        <button id="btn-close-change-pw" type="button" class="p-1.5 rounded-xl text-cotton-muted hover:text-cotton-plum dark:hover:text-white hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <form id="change-password-form" class="space-y-3">
+        <div>
+          <label for="pw-current" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1">현재 비밀번호</label>
+          <input id="pw-current" type="password" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]" />
+        </div>
+        <div>
+          <label for="pw-new" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1">새 비밀번호 (4자 이상)</label>
+          <input id="pw-new" type="password" required minlength="4" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]" />
+        </div>
+        <div>
+          <label for="pw-confirm" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1">새 비밀번호 확인</label>
+          <input id="pw-confirm" type="password" required minlength="4" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]" />
+        </div>
+        <p id="change-pw-error" class="hidden text-xs font-semibold text-[#C84B7B] dark:text-[#F8A5C2]"></p>
+
+        <div class="pt-2 flex items-center gap-2">
+          <button id="btn-cancel-change-pw" type="button" class="flex-1 py-2.5 rounded-xl border border-[#E8DCF4] dark:border-white/15 text-sm font-semibold text-cotton-muted dark:text-[#D5CBE8] hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors">
+            취소
+          </button>
+          <button type="submit" class="btn-cotton flex-1 py-2.5 rounded-xl text-sm font-bold transition-all">
+            변경하기
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
 
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-3 transition-all duration-300">
+    <div class="px-5 py-3 rounded-2xl bg-[#2E2836] dark:bg-[#F5EEFB] text-white dark:text-[#2E2836] text-sm font-semibold shadow-xl flex items-center gap-2">
+      <span id="toast-icon">✨</span>
+      <span id="toast-message">저장되었습니다.</span>
+    </div>
+  </div>
+
+  <!-- Application Script -->
   <script>
-    /* =========================================================================
-       1. 전역 상수 & 초기 데이터 정의
-       ========================================================================= */
-    const STEPS = [
-      { id: 1, icon: '💭', label: '1. 기억 소환' },
-      { id: 2, icon: '🔍', label: '2. 사진 퀴즈' },
-      { id: 3, icon: '🧺', label: '3. 계절 분류 & 집계' },
-      { id: 4, icon: '⭐', label: '4. 베스트 컷' },
-      { id: 5, icon: '📊', label: '5. 표와 그래프 & 투표' },
-      { id: 6, icon: '📺', label: '6. IB 성찰 & 뉴스' }
-    ];
+    (function () {
+      const STORAGE_KEY = 'heungbu_edulab_v1';
+      const THEME_KEY = 'heungbu_edulab_theme';
 
-    const SEASONS = [
-      { key: 'spring', name: '봄', icon: '🌸', bg: 'bg-pink-50', border: 'border-pink-300', badge: 'bg-pink-500', text: 'text-pink-700', hex: '#F472B6' },
-      { key: 'summer', name: '여름', icon: '☀️', bg: 'bg-sky-50', border: 'border-sky-300', badge: 'bg-sky-500', text: 'text-sky-700', hex: '#38BDF8' },
-      { key: 'autumn', name: '가을', icon: '🍂', bg: 'bg-amber-50', border: 'border-amber-300', badge: 'bg-amber-500', text: 'text-amber-700', hex: '#F59E0B' },
-      { key: 'winter', name: '겨울', icon: '❄️', bg: 'bg-indigo-50', border: 'border-indigo-300', badge: 'bg-indigo-500', text: 'text-indigo-700', hex: '#6366F1' }
-    ];
+      const CATEGORIES = ['전체', '수업/학급', '교육연극', '게임/활동', '유틸리티', '기타'];
 
-    const TOYS = [
-      { id: 'bear', icon: '🧸', name: '곰인형' },
-      { id: 'car', icon: '🚗', name: '자동차' },
-      { id: 'block', icon: '🧩', name: '블록' },
-      { id: 'star', icon: '⭐', name: '별' },
-      { id: 'balloon', icon: '🎈', name: '풍선' },
-      { id: 'dino', icon: '🦖', name: '공룡' }
-    ];
-
-    const IB_PROFILES = [
-      { key: 'reflective', icon: '🪞', title: '성찰하는 사람', en: 'Reflective', color: 'from-purple-50 to-indigo-50', border: 'border-purple-200', badge: 'bg-purple-500', prompt: '1년 동안 내가 가장 많이 성장한 점이나 기억에 남는 배움은 무엇인가요?' },
-      { key: 'communicators', icon: '💬', title: '소통하는 사람', en: 'Communicators', color: 'from-emerald-50 to-teal-50', border: 'border-emerald-200', badge: 'bg-emerald-500', prompt: '친구들과 사진 이야기를 나누고 표와 그래프로 표현하며 잘 소통한 순간은?' },
-      { key: 'inquirers', icon: '🔎', title: '탐구자', en: 'Inquirers', color: 'from-amber-50 to-orange-50', border: 'border-amber-200', badge: 'bg-amber-500', prompt: '우리 반 기억을 조사하고 투표하면서 새롭게 궁금해진 점은 무엇인가요?' }
-    ];
-
-    const DEFAULT_QUESTIONS = [
-      "우리 말놀이 언제 했는지 기억나?",
-      "교생 선생님은 몇 월에 오셨더라?",
-      "올해 교실에서 가장 크게 웃었던 순간은 언제야?",
-      "봄 소풍 갔을 때 가장 맛있었던 간식은 무엇이었을까?",
-      "가을 운동회에서 우리 반이 가장 열심히 응원했던 경기는?",
-      "올해 우리 반에서 처음 만났던 날, 어떤 기분이 들었니?"
-    ];
-
-    /* =========================================================================
-       2. Web Audio API 효과음 엔진
-       ========================================================================= */
-    const SoundFX = {
-      ctx: null,
-      muted: false,
-      init() {
-        if (!this.ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) this.ctx = new AudioCtx();
-        }
-        if (this.ctx && this.ctx.state === 'suspended') {
-          this.ctx.resume();
-        }
-      },
-      playTone(freq, duration, type = 'sine', volume = 0.15, delay = 0) {
-        if (this.muted) return;
-        try {
-          this.init();
-          if (!this.ctx) return;
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
-          gain.gain.setValueAtTime(volume, this.ctx.currentTime + delay);
-          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(this.ctx.currentTime + delay);
-          osc.stop(this.ctx.currentTime + delay + duration);
-        } catch (e) { /* 오디오 컨텍스트 예외 무시 */ }
-      },
-      click() { this.playTone(520, 0.08, 'triangle', 0.12); },
-      pop() {
-        this.playTone(440, 0.09, 'sine', 0.18, 0);
-        this.playTone(660, 0.12, 'sine', 0.18, 0.06);
-      },
-      toy() {
-        this.playTone(587.33, 0.08, 'triangle', 0.18, 0);
-        this.playTone(880, 0.14, 'triangle', 0.18, 0.07);
-      },
-      success() {
-        this.playTone(523.25, 0.12, 'triangle', 0.2, 0);
-        this.playTone(659.25, 0.12, 'triangle', 0.2, 0.1);
-        this.playTone(783.99, 0.14, 'triangle', 0.2, 0.2);
-        this.playTone(1046.5, 0.3, 'triangle', 0.22, 0.3);
-      },
-      stamp() {
-        this.playTone(180, 0.12, 'square', 0.14, 0);
-        this.playTone(320, 0.15, 'sine', 0.15, 0.05);
-      }
-    };
-
-    /* =========================================================================
-       3. IndexedDB 저장소 매니저
-       ========================================================================= */
-    const DBHelper = {
-      dbName: 'ClassMemoryNewsDB_v1',
-      storeName: 'appData',
-      db: null,
-      async open() {
-        if (this.db) return this.db;
-        return new Promise((resolve, reject) => {
-          const req = indexedDB.open(this.dbName, 1);
-          req.onupgradeneeded = (e) => {
-            const db = e.target.result;
-            if (!db.objectStoreNames.contains(this.storeName)) {
-              db.createObjectStore(this.storeName);
-            }
-          };
-          req.onsuccess = (e) => {
-            this.db = e.target.result;
-            resolve(this.db);
-          };
-          req.onerror = (e) => reject(e.target.error);
-        });
-      },
-      async save(key, value) {
-        try {
-          const db = await this.open();
-          return new Promise((resolve, reject) => {
-            const tx = db.transaction(this.storeName, 'readwrite');
-            tx.objectStore(this.storeName).put(value, key);
-            tx.oncomplete = () => resolve();
-            tx.onerror = (e) => reject(e.target.error);
-          });
-        } catch (err) {
-          console.error('IndexedDB 저장 오류:', err);
-        }
-      },
-      async load(key) {
-        try {
-          const db = await this.open();
-          return new Promise((resolve, reject) => {
-            const tx = db.transaction(this.storeName, 'readonly');
-            const req = tx.objectStore(this.storeName).get(key);
-            req.onsuccess = () => resolve(req.result);
-            req.onerror = (e) => reject(e.target.error);
-          });
-        } catch (err) {
-          console.error('IndexedDB 로드 오류:', err);
-          return null;
-        }
-      },
-      async clearAll() {
-        const db = await this.open();
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction(this.storeName, 'readwrite');
-          tx.objectStore(this.storeName).clear();
-          tx.oncomplete = () => resolve();
-          tx.onerror = (e) => reject(e.target.error);
-        });
-      }
-    };
-
-    /* =========================================================================
-       4. 기본 샘플 사진 8장 자동 생성기 (Canvas 일러스트)
-       ========================================================================= */
-    function createSampleIllustration(emoji, title, month, bg1, bg2, accent) {
-      const canvas = document.createElement('canvas');
-      canvas.width = 640;
-      canvas.height = 480;
-      const ctx = canvas.getContext('2d');
-
-      // 배경 그라데이션
-      const grad = ctx.createLinearGradient(0, 0, 640, 480);
-      grad.addColorStop(0, bg1);
-      grad.addColorStop(1, bg2);
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 640, 480);
-
-      // 장식 원형 패턴
-      ctx.fillStyle = 'rgba(255,255,255,0.28)';
-      ctx.beginPath(); ctx.arc(100, 90, 75, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(560, 390, 95, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(540, 80, 45, 0, Math.PI * 2); ctx.fill();
-
-      // 폴라로이드 느낌 흰 테두리 카드
-      ctx.fillStyle = 'rgba(255,255,255,0.9)';
-      ctx.beginPath();
-      ctx.roundRect(70, 50, 500, 380, 28);
-      ctx.fill();
-
-      // 상단 월 배지
-      ctx.fillStyle = accent;
-      ctx.beginPath();
-      ctx.roundRect(100, 78, 92, 42, 21);
-      ctx.fill();
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 22px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(month, 146, 100);
-
-      // 중앙 큰 일러스트 이모지
-      ctx.font = '135px sans-serif';
-      ctx.fillText(emoji, 320, 235);
-
-      // 하단 제목
-      ctx.fillStyle = '#2D3748';
-      ctx.font = 'bold 34px sans-serif';
-      ctx.fillText(title, 320, 365);
-
-      return canvas.toDataURL('image/jpeg', 0.78);
-    }
-
-    function generateDefaultSamples() {
-      const specs = [
-        { id: 'sample-1', title: '신나는 봄 소풍', month: '4월', season: 'spring', emoji: '🌸🧺', bg1: '#FFE4E6', bg2: '#FBCFE8', accent: '#EC4899', memo: '벚꽃 아래에서 친구들과 도시락을 나눠 먹었어요!' },
-        { id: 'sample-2', title: '재미있는 말놀이 시간', month: '5월', season: 'spring', emoji: '🗣️🎈', bg1: '#FCE7F3', bg2: '#FEF3C7', accent: '#F472B6', memo: '끝말잇기와 수수께끼로 교실이 웃음바다가 되었어요.' },
-        { id: 'sample-3', title: '시원한 여름 물놀이', month: '7월', season: 'summer', emoji: '🏖️💦', bg1: '#E0F2FE', bg2: '#BAE6FD', accent: '#0284C7', memo: '물총 놀이를 하며 더위를 싹 날려버렸어요!' },
-        { id: 'sample-4', title: '교생 선생님과 함께', month: '6월', season: 'summer', emoji: '👩‍🏫💐', bg1: '#CFFAFE', bg2: '#A7F3D0', accent: '#0EA5E9', memo: '교생 선생님과 재미있는 만들기 수업을 했어요.' },
-        { id: 'sample-5', title: '으쌰으쌰 가을 운동회', month: '10월', season: 'autumn', emoji: '🏃‍♂️🚩', bg1: '#FEF3C7', bg2: '#FDE68A', accent: '#D97706', memo: '청팀 백팀 모두 목청껏 응원하며 달렸어요!' },
-        { id: 'sample-6', title: '가을 독서 축제', month: '9월', season: 'autumn', emoji: '📚🍁', bg1: '#FFEDD5', bg2: '#FED7AA', accent: '#EA580C', memo: '좋아하는 책 속 주인공으로 변신해 보았어요.' },
-        { id: 'sample-7', title: '하얀 겨울 눈사람', month: '12월', season: 'winter', emoji: '⛄❄️', bg1: '#E0E7FF', bg2: '#C7D2FE', accent: '#4F46E5', memo: '운동장에 쌓인 눈으로 커다란 눈사람을 만들었어요.' },
-        { id: 'sample-8', title: '반짝반짝 학예회', month: '11월', season: 'winter', emoji: '🎭🎶', bg1: '#EDE9FE', bg2: '#DDD6FE', accent: '#6366F1', memo: '부모님 앞에서 연습한 노래와 춤을 멋지게 선보였어요!' }
+      // 관리자 모드에서 선택 가능한 32가지 교육·웹앱 아이콘 프리셋
+      const ICON_PRESETS = [
+        '🧪', '🎭', '📰', '⏱️', '🎲', '☁️', '📚', '✏️',
+        '🎨', '🎵', '🎤', '📷', '🎬', '🧩', '🏆', '💡',
+        '🔎', '📊', '📅', '📢', '🎯', '🎡', '🃏', '💌',
+        '🌱', '🌈', '⭐', '🔔', '🧭', '💻', '🤝', '✨',
       ];
-      return specs.map(s => ({
-        id: s.id,
-        title: s.title,
-        month: s.month,
-        season: s.season,
-        memo: s.memo,
-        isSample: true,
-        dataUrl: createSampleIllustration(s.emoji, s.title, s.month, s.bg1, s.bg2, s.accent)
-      }));
-    }
 
-    /* =========================================================================
-       5. 앱 상태 (State) 관리
-       ========================================================================= */
-    let state = {
-      currentStep: 1,
-      questions: [...DEFAULT_QUESTIONS],
-      currentQuestionIdx: 0,
-      photos: [],
-      // 2단계 퀴즈 상태 (비영속적 UI 상태 포함)
-      quiz: {
-        photoId: null,
-        mode: 'tiles', // 'tiles' | 'blur' | 'magnifier'
-        openedTiles: [],
-        blurLevel: 22,
-        revealed: false
-      },
-      // 3단계 아이스크림 점수판 수동 보정치
-      seasonBonus: { spring: 0, summer: 0, autumn: 0, winter: 0 },
-      // 4단계 모둠 설정 및 베스트 컷
-      groupCount: 4,
-      activeGroup: 1,
-      groupBestCuts: { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] },
-      // 5단계 표와 그래프 & 놀잇감 투표
-      graph: {
-        mode: 'bestcut', // 'bestcut' | 'season'
-        selectedToy: 'bear',
-        // 모둠별 그래프 제목/단위/투표 데이터
-        groupGraphs: {
-          1: { title: '1모둠이 뽑은 최고의 기억', unit: '명', votes: {} },
-          2: { title: '2모둠이 뽑은 최고의 기억', unit: '명', votes: {} },
-          3: { title: '3모둠이 뽑은 최고의 기억', unit: '명', votes: {} },
-          4: { title: '4모둠이 뽑은 최고의 기억', unit: '명', votes: {} },
-          5: { title: '5모둠이 뽑은 최고의 기억', unit: '명', votes: {} },
-          6: { title: '6모둠이 뽑은 최고의 기억', unit: '명', votes: {} }
+      // 파스텔 브라우저 창 스타일 카드 컬러 프리셋
+      const COLOR_PRESETS = {
+        pink: {
+          label: '솜사탕 핑크',
+          topBar: 'bg-[#FCE7F3]/85 dark:bg-[#3A2336]/90 border-[#FBCFE8] dark:border-[#593452]',
+          iconBg: 'bg-gradient-to-br from-[#FCE7F3] to-[#FBCFE8] dark:from-[#4A2B43] dark:to-[#3A2235]',
+          catBg: 'bg-[#FDF2F8] dark:bg-[#3A2436] text-[#9D4E76] dark:text-[#F8B8D8]',
+          dot: 'bg-[#F8B8D8]',
+          ring: 'ring-[#E89AC2]',
         },
-        seasonGraph: { title: '계절별 우리 반 추억 사진 수', unit: '장' }
-      },
-      // 6단계 IB 학습자상 성찰
-      ib: {
-        reflective: { stamped: false, text: '' },
-        communicators: { stamped: false, text: '' },
-        inquirers: { stamped: false, text: '' }
-      }
-    };
-
-    let editingPhotoId = null;
-    let confirmCallback = null;
-
-    async function saveState() {
-      await DBHelper.save('mainState', state);
-      updateHeaderBadge();
-    }
-
-    async function loadState() {
-      const saved = await DBHelper.load('mainState');
-      if (saved && saved.photos) {
-        state = { ...state, ...saved };
-      } else {
-        state.photos = generateDefaultSamples();
-        // 1모둠 기본 베스트 컷 4장 미리 세팅 (체험 편의성)
-        state.groupBestCuts[1] = state.photos.slice(0, 4).map(p => p.id);
-        await saveState();
-      }
-      updateHeaderBadge();
-    }
-
-    function updateHeaderBadge() {
-      const el = document.getElementById('header-photo-count');
-      if (el) el.textContent = state.photos.length;
-    }
-
-    /* =========================================================================
-       6. 공통 UI 유틸 (토스트, 확인 모달, 음소거)
-       ========================================================================= */
-    function showToast(msg, type = 'info') {
-      const container = document.getElementById('toast-container');
-      const colors = {
-        info: 'bg-slate-800 text-white',
-        success: 'bg-emerald-600 text-white',
-        warn: 'bg-amber-500 text-white'
+        lavender: {
+          label: '소프트 라벤더',
+          topBar: 'bg-[#EDE9FE]/85 dark:bg-[#2F254A]/90 border-[#DDD6FE] dark:border-[#493A73]',
+          iconBg: 'bg-gradient-to-br from-[#EDE9FE] to-[#DDD6FE] dark:from-[#3D3061] dark:to-[#2F254A]',
+          catBg: 'bg-[#F5F3FF] dark:bg-[#2F2647] text-[#6B4EA1] dark:text-[#D4BFFF]',
+          dot: 'bg-[#D4BFFF]',
+          ring: 'ring-[#B597F2]',
+        },
+        sky: {
+          label: '파스텔 스카이',
+          topBar: 'bg-[#E0F2FE]/85 dark:bg-[#1D354D]/90 border-[#BAE6FD] dark:border-[#2E5275]',
+          iconBg: 'bg-gradient-to-br from-[#E0F2FE] to-[#BAE6FD] dark:from-[#264666] dark:to-[#1D354D]',
+          catBg: 'bg-[#F0F9FF] dark:bg-[#1B3147] text-[#356C91] dark:text-[#A5D8FF]',
+          dot: 'bg-[#A5D8FF]',
+          ring: 'ring-[#7CC2F5]',
+        },
+        mint: {
+          label: '크림 민트',
+          topBar: 'bg-[#DCFCE7]/85 dark:bg-[#1C382C]/90 border-[#BBF7D0] dark:border-[#2D5946]',
+          iconBg: 'bg-gradient-to-br from-[#DCFCE7] to-[#BBF7D0] dark:from-[#254A3A] dark:to-[#1C382C]',
+          catBg: 'bg-[#F0FDF4] dark:bg-[#1A3329] text-[#2F7252] dark:text-[#A3E8C4]',
+          dot: 'bg-[#A3E8C4]',
+          ring: 'ring-[#76D4A3]',
+        },
+        peach: {
+          label: '피치 코랄',
+          topBar: 'bg-[#FFEDD5]/85 dark:bg-[#3F2821]/90 border-[#FED7AA] dark:border-[#633F34]',
+          iconBg: 'bg-gradient-to-br from-[#FFEDD5] to-[#FED7AA] dark:from-[#54352B] dark:to-[#3F2821]',
+          catBg: 'bg-[#FFF7ED] dark:bg-[#3B2620] text-[#9F5A33] dark:text-[#FBC9A5]',
+          dot: 'bg-[#FBC9A5]',
+          ring: 'ring-[#F2AD7E]',
+        },
+        butter: {
+          label: '버터 옐로우',
+          topBar: 'bg-[#FEF9C3]/85 dark:bg-[#3B321D]/90 border-[#FEF08A] dark:border-[#5C4E2D]',
+          iconBg: 'bg-gradient-to-br from-[#FEF9C3] to-[#FEF08A] dark:from-[#4F4327] dark:to-[#3B321D]',
+          catBg: 'bg-[#FEFCE8] dark:bg-[#362F1B] text-[#8B6F23] dark:text-[#F7E396]',
+          dot: 'bg-[#F7E396]',
+          ring: 'ring-[#E8CE6B]',
+        },
       };
-      const el = document.createElement('div');
-      el.className = `px-5 py-3 rounded-2xl shadow-xl font-bold text-sm sm:text-base transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
-      el.textContent = msg;
-      container.appendChild(el);
-      requestAnimationFrame(() => {
-        el.classList.remove('translate-y-2', 'opacity-0');
-      });
-      setTimeout(() => {
-        el.classList.add('opacity-0', 'translate-y-2');
-        setTimeout(() => el.remove(), 300);
-      }, 2400);
-    }
 
-    function openConfirmModal(title, message, onConfirm) {
-      document.getElementById('confirm-title').textContent = title;
-      document.getElementById('confirm-message').textContent = message;
-      confirmCallback = onConfirm;
-      const modal = document.getElementById('confirm-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
+      const CATEGORY_COLOR_MAP = {
+        '수업/학급': 'sky',
+        '교육연극': 'lavender',
+        '게임/활동': 'pink',
+        '유틸리티': 'mint',
+        '기타': 'peach',
+      };
 
-    function closeConfirmModal(confirmed) {
-      const modal = document.getElementById('confirm-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      if (confirmed && confirmCallback) confirmCallback();
-      confirmCallback = null;
-    }
+      /* __INITIAL_DATA_START__ */
+      const INITIAL_DATA = {
+        // 초기 비밀번호 '1234'의 SHA-256 해시값
+        adminPasswordHash: '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4',
+        profile: {
+          siteTitle: '흥부쌤의 교육LAB',
+          heroTitle: '흥부쌤의 교육LAB',
+          heroSubtitle:
+            '교실에서 바로 쓰는 교육용 웹앱 모음집 · 수업과 학급 운영을 즐겁게 만드는 작은 실험실입니다.',
+          creatorName: '흥부쌤',
+          creatorBio:
+            '아이들과 함께 웃고 배우는 교실을 꿈꾸며, 수업과 학급 운영에 꼭 필요한 작은 웹앱들을 직접 만들고 있습니다.',
+          blogUrl: 'https://blog.naver.com',
+          email: 'heungbu.lab@example.com',
+          characterImage: '',
+        },
+        apps: [
+          {
+            id: 'app-drama-1',
+            title: '교육연극 활동 모음',
+            icon: '🎭',
+            description: '교실에서 바로 활용할 수 있는 교육연극 기법과 역할놀이 활동 가이드를 한곳에 모았습니다.',
+            url: 'https://example.com/drama',
+            category: '교육연극',
+            badge: '추천',
+            color: 'lavender',
+            tags: ['교육연극', '역할놀이', '수업활동'],
+          },
+          {
+            id: 'app-news-2',
+            title: '우리 반 1년 신문 기사 만들기',
+            icon: '📰',
+            description: '학급의 소중한 추억과 사진을 모아 표·그래프와 함께 생생한 우리 반 신문을 완성해 보세요.',
+            url: 'https://example.com/class-news',
+            category: '수업/학급',
+            badge: 'NEW',
+            color: 'peach',
+            tags: ['학급신문', '추억정리', '글쓰기'],
+          },
+          {
+            id: 'app-timer-3',
+            title: '교실 파스텔 타이머',
+            icon: '⏱️',
+            description: '모둠 토의와 발표 시간에 눈이 편안하게 사용할 수 있는 부드러운 시각 타이머입니다.',
+            url: 'https://example.com/timer',
+            category: '유틸리티',
+            badge: '인기',
+            color: 'sky',
+            tags: ['타이머', '수업도구', '시간관리'],
+          },
+          {
+            id: 'app-group-4',
+            title: '두근두근 모둠 뽑기',
+            icon: '🎲',
+            description: '학생 명단을 입력하면 공정하고 재미있게 모둠과 발표 순서를 정해주는 활동 도구입니다.',
+            url: 'https://example.com/group-picker',
+            category: '게임/활동',
+            badge: '',
+            color: 'pink',
+            tags: ['모둠뽑기', '랜덤추첨', '학급운영'],
+          },
+        ],
+      };
+      /* __INITIAL_DATA_END__ */
 
-    function toggleMute() {
-      SoundFX.muted = !SoundFX.muted;
-      document.getElementById('mute-btn').textContent = SoundFX.muted ? '🔇' : '🔊';
-      showToast(SoundFX.muted ? '효과음을 껐습니다.' : '효과음을 켰습니다! 🎵');
-    }
+      // Application State
+      const state = {
+        adminPasswordHash: INITIAL_DATA.adminPasswordHash,
+        profile: { ...INITIAL_DATA.profile },
+        apps: JSON.parse(JSON.stringify(INITIAL_DATA.apps)),
+        selectedCategory: '전체',
+        searchQuery: '',
+        manageMode: false,
+      };
 
-    /* =========================================================================
-       7. 사진 업로드 & HTML5 Canvas 자동 압축 (긴 변 800px, JPEG 0.75)
-       ========================================================================= */
-    function openPhotoManager() {
-      SoundFX.click();
-      renderPhotoManagerGrid();
-      const modal = document.getElementById('photo-manager-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
+      let toastTimer = null;
+      let pendingConfirmCallback = null;
+      let pendingCharacterImage = '';
 
-    function closePhotoManager() {
-      const modal = document.getElementById('photo-manager-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      renderCurrentStep();
-    }
+      // DOM Element References
+      const els = {
+        navSiteTitle: document.getElementById('nav-site-title'),
+        heroTitle: document.getElementById('hero-title'),
+        heroSubtitle: document.getElementById('hero-subtitle'),
+        cardCreatorName: document.getElementById('card-creator-name'),
+        aboutCreatorName: document.getElementById('about-creator-name'),
+        aboutCreatorBio: document.getElementById('about-creator-bio'),
+        aboutBlogLink: document.getElementById('about-blog-link'),
+        aboutEmailLink: document.getElementById('about-email-link'),
+        aboutEmailText: document.getElementById('about-email-text'),
+        footerText: document.getElementById('footer-text'),
+        statTotalApps: document.getElementById('stat-total-apps'),
+        statTotalCategories: document.getElementById('stat-total-categories'),
+        categoryFilters: document.getElementById('category-filters'),
+        appGrid: document.getElementById('app-grid'),
+        emptyState: document.getElementById('empty-state'),
+        searchInput: document.getElementById('search-input'),
+        btnClearSearch: document.getElementById('btn-clear-search'),
+        btnResetFilters: document.getElementById('btn-reset-filters'),
 
-    function compressImageFile(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const MAX_DIM = 800;
-            let { width, height } = img;
-            if (width > height && width > MAX_DIM) {
-              height = Math.round((height * MAX_DIM) / width);
-              width = MAX_DIM;
-            } else if (height >= width && height > MAX_DIM) {
-              width = Math.round((width * MAX_DIM) / height);
-              height = MAX_DIM;
+        // Character Image Elements
+        bgCharactersWrap: document.getElementById('bg-characters-wrap'),
+        bgCharactersImg: document.getElementById('bg-characters-img'),
+        cardAvatarImg: document.getElementById('card-avatar-img'),
+        aboutAvatarImg: document.getElementById('about-avatar-img'),
+
+        // Theme & Admin Controls
+        btnThemeToggle: document.getElementById('btn-theme-toggle'),
+        themeIconLight: document.getElementById('theme-icon-light'),
+        themeIconDark: document.getElementById('theme-icon-dark'),
+        btnManageToggle: document.getElementById('btn-manage-toggle'),
+        manageLockIcon: document.getElementById('manage-lock-icon'),
+        manageLockLabel: document.getElementById('manage-lock-label'),
+        manageBanner: document.getElementById('manage-banner'),
+        btnAddApp: document.getElementById('btn-add-app'),
+        btnEditProfileBanner: document.getElementById('btn-edit-profile-banner'),
+        btnEditProfileCard: document.getElementById('btn-edit-profile-card'),
+        btnChangePassword: document.getElementById('btn-change-password'),
+        btnExportHtmlBar: document.getElementById('btn-export-html-bar'),
+        btnExportHtml: document.getElementById('btn-export-html'),
+        btnResetSample: document.getElementById('btn-reset-sample'),
+        btnLockAdmin: document.getElementById('btn-lock-admin'),
+        aboutProfileCard: document.getElementById('about-profile-card'),
+        adminExportCard: document.getElementById('admin-export-card'),
+
+        // Password Modals
+        passwordModal: document.getElementById('password-modal'),
+        passwordModalCard: document.getElementById('password-modal-card'),
+        passwordForm: document.getElementById('password-form'),
+        adminPasswordInput: document.getElementById('admin-password-input'),
+        passwordErrorMsg: document.getElementById('password-error-msg'),
+        btnClosePasswordModal: document.getElementById('btn-close-password-modal'),
+        btnCancelPasswordModal: document.getElementById('btn-cancel-password-modal'),
+
+        changePasswordModal: document.getElementById('change-password-modal'),
+        changePasswordCard: document.getElementById('change-password-card'),
+        changePasswordForm: document.getElementById('change-password-form'),
+        pwCurrent: document.getElementById('pw-current'),
+        pwNew: document.getElementById('pw-new'),
+        pwConfirm: document.getElementById('pw-confirm'),
+        changePwError: document.getElementById('change-pw-error'),
+        btnCloseChangePw: document.getElementById('btn-close-change-pw'),
+        btnCancelChangePw: document.getElementById('btn-cancel-change-pw'),
+
+        // App Modal
+        appModal: document.getElementById('app-modal'),
+        appModalTitle: document.getElementById('app-modal-title'),
+        appForm: document.getElementById('app-form'),
+        appId: document.getElementById('app-id'),
+        appTitle: document.getElementById('app-title'),
+        appIcon: document.getElementById('app-icon'),
+        appDesc: document.getElementById('app-desc'),
+        appUrl: document.getElementById('app-url'),
+        appCategory: document.getElementById('app-category'),
+        appBadge: document.getElementById('app-badge'),
+        appTags: document.getElementById('app-tags'),
+        appColor: document.getElementById('app-color'),
+        iconPicker: document.getElementById('icon-picker'),
+        colorPicker: document.getElementById('color-picker'),
+        btnCloseAppModal: document.getElementById('btn-close-app-modal'),
+        btnCancelAppModal: document.getElementById('btn-cancel-app-modal'),
+
+        // Profile Modal
+        profileModal: document.getElementById('profile-modal'),
+        profileForm: document.getElementById('profile-form'),
+        profSiteTitle: document.getElementById('prof-site-title'),
+        profHeroTitle: document.getElementById('prof-hero-title'),
+        profHeroSubtitle: document.getElementById('prof-hero-subtitle'),
+        profCreatorName: document.getElementById('prof-creator-name'),
+        profCreatorBio: document.getElementById('prof-creator-bio'),
+        profBlog: document.getElementById('prof-blog'),
+        profEmail: document.getElementById('prof-email'),
+        profCharacterFile: document.getElementById('prof-character-file'),
+        profCharacterStatus: document.getElementById('prof-character-status'),
+        btnResetCharacterImg: document.getElementById('btn-reset-character-img'),
+        btnCloseProfileModal: document.getElementById('btn-close-profile-modal'),
+        btnCancelProfileModal: document.getElementById('btn-cancel-profile-modal'),
+
+        // Confirm Modal
+        confirmModal: document.getElementById('confirm-modal'),
+        confirmTitle: document.getElementById('confirm-title'),
+        confirmMessage: document.getElementById('confirm-message'),
+        btnConfirmCancel: document.getElementById('btn-confirm-cancel'),
+        btnConfirmOk: document.getElementById('btn-confirm-ok'),
+
+        // Toast
+        toast: document.getElementById('toast'),
+        toastIcon: document.getElementById('toast-icon'),
+        toastMessage: document.getElementById('toast-message'),
+      };
+
+      // =========================================================
+      // Utilities (Escape, SHA-256 Hash, Shake, Toast, Confirm)
+      // =========================================================
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Pure JS SHA-256 fallback for non-HTTPS/file:// environments
+      function sha256Fallback(ascii) {
+        function rightRotate(value, amount) {
+          return (value >>> amount) | (value << (32 - amount));
+        }
+        const maxWord = Math.pow(2, 32);
+        const words = [];
+        const utf8 = unescape(encodeURIComponent(ascii));
+        const asciiBitLength = utf8.length * 8;
+
+        const hash = [];
+        const k = [];
+        let primeCounter = 0;
+        const isComposite = {};
+        for (let candidate = 2; primeCounter < 64; candidate++) {
+          if (!isComposite[candidate]) {
+            for (let i = 0; i < 313; i += candidate) {
+              isComposite[i] = candidate;
             }
-            const canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#FFFFFF';
-            ctx.fillRect(0, 0, width, height);
-            ctx.drawImage(img, 0, 0, width, height);
+            hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+            k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+          }
+        }
 
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
-            // DataURL 대략적인 바이트 크기 계산
-            const compressedBytes = Math.round((dataUrl.length - 'data:image/jpeg;base64,'.length) * 0.75);
-            resolve({
-              dataUrl,
-              originalBytes: file.size,
-              compressedBytes,
-              name: file.name.replace(/\.[^/.]+$/, '')
-            });
-          };
-          img.onerror = reject;
-          img.src = e.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
+        let msg = utf8 + '\x80';
+        while ((msg.length % 64) - 56) msg += '\x00';
+        for (let i = 0; i < msg.length; i++) {
+          const j = msg.charCodeAt(i);
+          words[i >> 2] |= j << (((3 - i) % 4) * 8);
+        }
+        words[words.length] = (asciiBitLength / maxWord) | 0;
+        words[words.length] = asciiBitLength;
 
-    function formatKB(bytes) {
-      if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
-      return Math.max(1, Math.round(bytes / 1024)) + ' KB';
-    }
+        for (let j = 0; j < words.length; ) {
+          const w = words.slice(j, (j += 16));
+          const oldHash = hash.slice(0);
+          for (let i = 0; i < 64; i++) {
+            const w15 = w[i - 15];
+            const w2 = w[i - 2];
+            const a = hash[0];
+            const e = hash[4];
+            const temp1 =
+              hash[7] +
+              (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+              ((e & hash[5]) ^ (~e & hash[6])) +
+              k[i] +
+              (w[i] =
+                i < 16
+                  ? w[i]
+                  : (w[i - 16] +
+                      (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                      w[i - 7] +
+                      (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+                    0);
+            const temp2 =
+              (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+              ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+            hash.unshift((temp1 + temp2) | 0);
+            hash[4] = (hash[4] + temp1) | 0;
+            hash.pop();
+          }
+          for (let i = 0; i < 8; i++) {
+            hash[i] = (hash[i] + oldHash[i]) | 0;
+          }
+        }
 
-    async function handlePhotoUpload(event) {
-      const files = Array.from(event.target.files || []);
-      event.target.value = '';
-      await processImageFiles(files);
-    }
-
-    async function processImageFiles(files) {
-      if (!files || !files.length) return;
-
-      const imageFiles = files.filter(f => f.type && f.type.startsWith('image/'));
-      const skippedCount = files.length - imageFiles.length;
-
-      if (skippedCount > 0) {
-        showToast(`이미지 파일이 아닌 ${skippedCount}개는 건너뛰었어요.`, 'warn');
+        let result = '';
+        for (let i = 0; i < 8; i++) {
+          for (let j = 3; j + 1; j--) {
+            const b = (hash[i] >> (j * 8)) & 255;
+            result += (b < 16 ? '0' : '') + b.toString(16);
+          }
+        }
+        return result;
       }
-      if (!imageFiles.length) return;
 
-      const progressBox = document.getElementById('compression-progress');
-      const progressText = document.getElementById('compression-progress-text');
-      const progressPct = document.getElementById('compression-progress-pct');
-      const progressBar = document.getElementById('compression-progress-bar');
-
-      progressBox.classList.remove('hidden');
-
-      let totalOrig = 0;
-      let totalComp = 0;
-      let addedCount = 0;
-
-      for (let i = 0; i < imageFiles.length; i++) {
-        const file = imageFiles[i];
-        const pct = Math.round(((i + 1) / imageFiles.length) * 100);
-        progressText.textContent = `사진 압축 중... (${i + 1} / ${imageFiles.length}장)`;
-        progressPct.textContent = `${pct}%`;
-        progressBar.style.width = `${pct}%`;
-
+      async function hashPassword(password) {
         try {
-          const res = await compressImageFile(file);
-          totalOrig += res.originalBytes;
-          totalComp += res.compressedBytes;
-          state.photos.push({
-            id: 'photo-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-            title: res.name.slice(0, 20) || '우리 반 추억',
-            month: '',
-            season: null, // 미분류
-            memo: '',
-            isSample: false,
-            dataUrl: res.dataUrl
-          });
-          addedCount++;
+          if (window.crypto && window.crypto.subtle) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(password);
+            const hashBuffer = await window.crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+          }
         } catch (err) {
-          console.error('이미지 압축 실패:', err);
+          console.warn('Web Crypto unavailable, using fallback:', err);
+        }
+        return sha256Fallback(password);
+      }
+
+      function triggerShake(el) {
+        if (!el) return;
+        el.classList.remove('animate-shake');
+        void el.offsetWidth;
+        el.classList.add('animate-shake');
+      }
+
+      function showToast(message, icon = '✨') {
+        els.toastIcon.textContent = icon;
+        els.toastMessage.textContent = message;
+        els.toast.classList.remove('opacity-0', 'translate-y-3');
+        els.toast.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toast.classList.remove('opacity-100', 'translate-y-0');
+          els.toast.classList.add('opacity-0', 'translate-y-3');
+        }, 2600);
+      }
+
+      function openConfirm(title, message, onConfirm) {
+        els.confirmTitle.textContent = title;
+        els.confirmMessage.textContent = message;
+        pendingConfirmCallback = onConfirm;
+        els.confirmModal.classList.remove('hidden');
+      }
+
+      function closeConfirm() {
+        els.confirmModal.classList.add('hidden');
+        pendingConfirmCallback = null;
+      }
+
+      // =========================================================
+      // Theme Management
+      // =========================================================
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        els.themeIconLight.classList.toggle('hidden', !isDark);
+        els.themeIconDark.classList.toggle('hidden', isDark);
+        try {
+          localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+        } catch (err) {
+          console.warn('Theme storage unavailable:', err);
         }
       }
 
-      progressBox.classList.add('hidden');
-      progressBar.style.width = '0%';
-
-      if (addedCount > 0) {
-        await saveState();
-        SoundFX.success();
-        const savedPercent = totalOrig > 0 ? Math.max(0, Math.round((1 - totalComp / totalOrig) * 100)) : 0;
-        const report = document.getElementById('compression-report');
-        report.classList.remove('hidden');
-        report.innerHTML = `
-          <div class="font-bold text-base mb-1">✅ ${addedCount}장의 사진이 태블릿 최적화로 압축 저장되었습니다!</div>
-          <div class="flex flex-wrap gap-3 text-xs sm:text-sm">
-            <span>원본 용량: <strong>${formatKB(totalOrig)}</strong></span>
-            <span>→</span>
-            <span>압축 후 용량: <strong class="text-emerald-700">${formatKB(totalComp)}</strong></span>
-            <span class="px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900 font-bold">용량 ${savedPercent}% 절감!</span>
-          </div>
-        `;
-        renderPhotoManagerGrid();
-        showToast(`${addedCount}장 업로드 완료!`, 'success');
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(THEME_KEY);
+        } catch (err) {
+          // Ignore storage error
+        }
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(saved ? saved === 'dark' : prefersDark);
       }
-    }
 
-    function initPhotoDropzone() {
-      const dropzone = document.getElementById('photo-dropzone');
-      const modal = document.getElementById('photo-manager-modal');
-      const iconEl = document.getElementById('dropzone-icon');
-      const titleEl = document.getElementById('dropzone-title');
-      if (!dropzone || !modal) return;
+      // =========================================================
+      // Data Persistence (localStorage)
+      // =========================================================
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed.adminPasswordHash) {
+            state.adminPasswordHash = parsed.adminPasswordHash;
+          }
+          if (parsed.profile) {
+            state.profile = { ...INITIAL_DATA.profile, ...parsed.profile };
+          }
+          if (Array.isArray(parsed.apps)) {
+            state.apps = parsed.apps;
+          }
+        } catch (err) {
+          console.error('Failed to load data from localStorage:', err);
+        }
+      }
 
-      const defaultTitle = '여기를 클릭하거나 폴더에서 사진을 끌어다 놓으세요!';
-      let dragDepth = 0;
+      function saveData() {
+        try {
+          const payload = {
+            adminPasswordHash: state.adminPasswordHash,
+            profile: state.profile,
+            apps: state.apps,
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          console.error('Failed to save data to localStorage:', err);
+          showToast('브라우저 저장 공간에 저장하지 못했습니다.', '⚠️');
+        }
+      }
 
-      const setActive = (active) => {
-        if (active) {
-          dropzone.classList.add('dropzone-active');
-          iconEl.textContent = '📥';
-          iconEl.classList.add('scale-125');
-          titleEl.textContent = '여기에 사진을 놓아주세요! 📥';
+      // =========================================================
+      // Render Functions
+      // =========================================================
+      function renderHeroTitle(titleText) {
+        const clean = (titleText || '흥부쌤의 교육LAB').trim();
+        const spaceIdx = clean.indexOf(' ');
+        if (spaceIdx > 0) {
+          const part1 = clean.slice(0, spaceIdx);
+          const part2 = clean.slice(spaceIdx + 1);
+          els.heroTitle.innerHTML = `<span class="sticker-title-blue">${escapeHtml(part1)}</span><span class="sticker-title-pink">${escapeHtml(part2)}</span>`;
         } else {
-          dropzone.classList.remove('dropzone-active');
-          iconEl.textContent = '📤';
-          iconEl.classList.remove('scale-125');
-          titleEl.textContent = defaultTitle;
+          els.heroTitle.innerHTML = `<span class="sticker-title-blue">${escapeHtml(clean)}</span>`;
         }
-      };
+      }
 
-      // 모달이 열려 있을 때 브라우저가 드롭한 이미지를 새 탭으로 여는 기본 동작 차단
-      ['dragover', 'drop'].forEach(evtName => {
-        window.addEventListener(evtName, (e) => {
-          if (!modal.classList.contains('hidden')) {
-            e.preventDefault();
+      function renderCharacterImages() {
+        const imgSrc = state.profile.characterImage || './og-image.png';
+
+        if (els.bgCharactersWrap && els.bgCharactersImg) {
+          els.bgCharactersWrap.style.display = '';
+          els.bgCharactersImg.src = imgSrc;
+        }
+
+        [els.cardAvatarImg, els.aboutAvatarImg].forEach((imgEl) => {
+          if (!imgEl) return;
+          imgEl.style.display = '';
+          if (imgEl.nextElementSibling) {
+            imgEl.nextElementSibling.classList.add('hidden');
+          }
+          imgEl.src = imgSrc;
+        });
+      }
+
+      function renderProfile() {
+        const p = state.profile;
+        document.title = p.siteTitle || '흥부쌤의 교육LAB';
+        els.navSiteTitle.textContent = p.siteTitle || '흥부쌤의 교육LAB';
+        renderHeroTitle(p.heroTitle || p.siteTitle || '흥부쌤의 교육LAB');
+        els.heroSubtitle.textContent = p.heroSubtitle || '';
+        els.cardCreatorName.textContent = p.creatorName || '흥부쌤';
+        els.aboutCreatorName.textContent = p.creatorName || '흥부쌤';
+        els.aboutCreatorBio.textContent = p.creatorBio || '';
+        renderCharacterImages();
+
+        if (p.blogUrl) {
+          els.aboutBlogLink.href = p.blogUrl;
+          els.aboutBlogLink.classList.remove('hidden');
+        } else {
+          els.aboutBlogLink.classList.add('hidden');
+        }
+
+        if (p.email) {
+          els.aboutEmailLink.href = `mailto:${p.email}`;
+          els.aboutEmailText.textContent = p.email;
+          els.aboutEmailLink.classList.remove('hidden');
+        } else {
+          els.aboutEmailLink.classList.add('hidden');
+        }
+
+        const year = new Date().getFullYear();
+        els.footerText.textContent = `© ${year} ${p.siteTitle || '흥부쌤의 교육LAB'}. All rights reserved.`;
+      }
+
+      function renderStats() {
+        const usedCategories = new Set(state.apps.map((a) => a.category).filter(Boolean));
+        els.statTotalApps.textContent = `${state.apps.length}개`;
+        els.statTotalCategories.textContent = `${usedCategories.size}개`;
+      }
+
+      function renderCategoryFilters() {
+        els.categoryFilters.innerHTML = CATEGORIES.map((cat) => {
+          const isActive = state.selectedCategory === cat;
+          const count =
+            cat === '전체'
+              ? state.apps.length
+              : state.apps.filter((a) => a.category === cat).length;
+
+          return `
+            <button
+              type="button"
+              data-category="${escapeHtml(cat)}"
+              class="category-pill px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 shadow-sm ${
+                isActive
+                  ? 'btn-cotton'
+                  : 'bg-white/80 dark:bg-white/10 backdrop-blur-md border border-white dark:border-white/10 text-cotton-muted dark:text-[#D5CBE8] hover:bg-white dark:hover:bg-white/15'
+              }"
+            >
+              <span>${escapeHtml(cat)}</span>
+              <span class="text-[11px] opacity-75">(${count})</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderApps() {
+        const query = state.searchQuery.trim().toLowerCase();
+        const filtered = state.apps.filter((app) => {
+          const matchCategory =
+            state.selectedCategory === '전체' || app.category === state.selectedCategory;
+          if (!matchCategory) return false;
+          if (!query) return true;
+          const haystack = [
+            app.title,
+            app.description,
+            app.category,
+            ...(app.tags || []),
+          ]
+            .join(' ')
+            .toLowerCase();
+          return haystack.includes(query);
+        });
+
+        if (filtered.length === 0) {
+          els.appGrid.innerHTML = '';
+          els.emptyState.classList.remove('hidden');
+          return;
+        }
+
+        els.emptyState.classList.add('hidden');
+        els.appGrid.innerHTML = filtered
+          .map((app) => {
+            const colorKey = app.color || CATEGORY_COLOR_MAP[app.category] || 'pink';
+            const preset = COLOR_PRESETS[colorKey] || COLOR_PRESETS.pink;
+            const badgeHtml = app.badge
+              ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/90 dark:bg-[#231F30]/90 text-[#9D4E76] dark:text-[#F8B8D8] shadow-xs">${escapeHtml(app.badge)}</span>`
+              : '';
+            const tagsHtml = (app.tags || [])
+              .map(
+                (tag) =>
+                  `<span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-white/75 dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#${escapeHtml(tag)}</span>`
+              )
+              .join('');
+
+            const manageControls = state.manageMode
+              ? `
+                <div class="mt-2.5 pt-2.5 border-t border-[#EFE5F8] dark:border-white/10 flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-action="edit"
+                    data-id="${escapeHtml(app.id)}"
+                    class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#F5EEFB] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 transition-colors"
+                  >
+                    ✏️ 수정
+                  </button>
+                  <button
+                    type="button"
+                    data-action="delete"
+                    data-id="${escapeHtml(app.id)}"
+                    class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#FCE7F3] dark:bg-[#42283C] text-[#9D4E76] dark:text-[#F8B8D8] hover:brightness-95 transition-all"
+                  >
+                    🗑️ 삭제
+                  </button>
+                </div>
+              `
+              : '';
+
+            return `
+              <article class="browser-card group rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5">
+                <!-- Cute Pastel Browser Window Top Bar -->
+                <div>
+                  <div class="${preset.topBar} px-4 py-2.5 border-b flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#FF9EB5]"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#FFE082]"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#8CE0B8]"></span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      ${badgeHtml}
+                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${preset.catBg}">
+                        ${escapeHtml(app.category || '기타')}
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Window Body -->
+                  <div class="p-5 sm:p-6">
+                    <div class="flex items-center gap-3.5">
+                      <div class="w-12 h-12 rounded-2xl ${preset.iconBg} border border-white/80 dark:border-white/10 flex items-center justify-center text-2xl shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                        ${escapeHtml(app.icon || '✨')}
+                      </div>
+                      <h3 class="text-lg font-bold text-cotton-plum dark:text-[#FAF7FF] group-hover:text-[#7E4EA1] dark:group-hover:text-[#DFC2FF] transition-colors leading-snug">
+                        ${escapeHtml(app.title)}
+                      </h3>
+                    </div>
+
+                    <p class="mt-3 text-sm text-cotton-muted dark:text-[#C5BCD6] leading-relaxed line-clamp-2 min-h-[2.6rem]">
+                      ${escapeHtml(app.description)}
+                    </p>
+
+                    <!-- Tags -->
+                    ${tagsHtml ? `<div class="mt-3 flex flex-wrap gap-1.5">${tagsHtml}</div>` : ''}
+                  </div>
+                </div>
+
+                <!-- Card Bottom: START Launch Button & Admin Controls -->
+                <div class="px-5 pb-5 sm:px-6 sm:pb-6">
+                  <a
+                    href="${escapeHtml(app.url)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-cotton w-full py-2.5 px-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition-all"
+                  >
+                    <span>START! 실행하기</span>
+                    <span class="text-xs">↗</span>
+                  </a>
+                  ${manageControls}
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      function renderManageModeUI() {
+        els.manageBanner.classList.toggle('hidden', !state.manageMode);
+        els.btnEditProfileCard.classList.toggle('hidden', !state.manageMode);
+
+        if (state.manageMode) {
+          els.aboutProfileCard.classList.remove('lg:col-span-5');
+          els.aboutProfileCard.classList.add('lg:col-span-3');
+          els.adminExportCard.classList.remove('hidden');
+          els.adminExportCard.classList.add('flex');
+
+          els.manageLockIcon.textContent = '🔓';
+          els.manageLockLabel.textContent = '관리자 중';
+          els.btnManageToggle.classList.add('border-[#F2B5D4]', 'bg-[#FCE7F3]', 'dark:bg-[#42283C]', 'text-[#8D3E66]', 'dark:text-[#F8B8D8]');
+          els.btnManageToggle.classList.remove('border-white/80', 'dark:border-white/10', 'bg-white/75', 'dark:bg-white/5');
+        } else {
+          els.aboutProfileCard.classList.remove('lg:col-span-3');
+          els.aboutProfileCard.classList.add('lg:col-span-5');
+          els.adminExportCard.classList.add('hidden');
+          els.adminExportCard.classList.remove('flex');
+
+          els.manageLockIcon.textContent = '🔒';
+          els.manageLockLabel.textContent = '관리자';
+          els.btnManageToggle.classList.remove('border-[#F2B5D4]', 'bg-[#FCE7F3]', 'dark:bg-[#42283C]', 'text-[#8D3E66]', 'dark:text-[#F8B8D8]');
+          els.btnManageToggle.classList.add('border-white/80', 'dark:border-white/10', 'bg-white/75', 'dark:bg-white/5');
+        }
+      }
+
+      function renderAll() {
+        renderProfile();
+        renderStats();
+        renderCategoryFilters();
+        renderManageModeUI();
+        renderApps();
+      }
+
+      // =========================================================
+      // Password Modals (Admin Login & Change Password)
+      // =========================================================
+      function openPasswordModal() {
+        els.passwordForm.reset();
+        els.passwordErrorMsg.classList.add('hidden');
+        els.passwordModal.classList.remove('hidden');
+        setTimeout(() => els.adminPasswordInput.focus(), 50);
+      }
+
+      function closePasswordModal() {
+        els.passwordModal.classList.add('hidden');
+      }
+
+      function openChangePasswordModal() {
+        els.changePasswordForm.reset();
+        els.changePwError.classList.add('hidden');
+        els.changePasswordModal.classList.remove('hidden');
+        setTimeout(() => els.pwCurrent.focus(), 50);
+      }
+
+      function closeChangePasswordModal() {
+        els.changePasswordModal.classList.add('hidden');
+      }
+
+      // =========================================================
+      // App & Profile Modals
+      // =========================================================
+      function renderIconPicker(selectedIcon) {
+        els.iconPicker.innerHTML = ICON_PRESETS.map((icon) => {
+          const isSelected = selectedIcon === icon;
+          return `
+            <button
+              type="button"
+              data-icon="${escapeHtml(icon)}"
+              class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all ${
+                isSelected
+                  ? 'bg-[#FCE7F3] dark:bg-[#42283C] ring-2 ring-[#E89AC2] scale-105 shadow-sm'
+                  : 'hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105'
+              }"
+            >${escapeHtml(icon)}</button>
+          `;
+        }).join('');
+      }
+
+      function renderColorPicker(selectedColor) {
+        els.colorPicker.innerHTML = Object.entries(COLOR_PRESETS)
+          .map(([key, preset]) => {
+            const isSelected = selectedColor === key;
+            return `
+              <button
+                type="button"
+                data-color="${key}"
+                title="${preset.label}"
+                class="color-dot w-8 h-8 rounded-full ${preset.dot} border border-black/5 transition-transform ${
+                  isSelected ? `ring-2 ring-offset-2 dark:ring-offset-[#231F30] ${preset.ring} scale-110` : 'hover:scale-105'
+                }"
+              ></button>
+            `;
+          })
+          .join('');
+      }
+
+      function openAppModal(app) {
+        els.appForm.reset();
+        if (app) {
+          els.appModalTitle.textContent = '웹앱 수정';
+          els.appId.value = app.id;
+          els.appTitle.value = app.title || '';
+          els.appIcon.value = app.icon || '✨';
+          els.appDesc.value = app.description || '';
+          els.appUrl.value = app.url || '';
+          els.appCategory.value = app.category || '수업/학급';
+          els.appBadge.value = app.badge || '';
+          els.appTags.value = (app.tags || []).join(', ');
+          els.appColor.value = app.color || 'pink';
+        } else {
+          els.appModalTitle.textContent = '새 웹앱 등록';
+          els.appId.value = '';
+          els.appIcon.value = '✨';
+          els.appCategory.value = '수업/학급';
+          els.appBadge.value = '';
+          els.appColor.value = 'pink';
+        }
+        renderIconPicker(els.appIcon.value);
+        renderColorPicker(els.appColor.value);
+        els.appModal.classList.remove('hidden');
+        setTimeout(() => els.appTitle.focus(), 50);
+      }
+
+      function closeAppModal() {
+        els.appModal.classList.add('hidden');
+      }
+
+      function openProfileModal() {
+        const p = state.profile;
+        els.profSiteTitle.value = p.siteTitle || '';
+        els.profHeroTitle.value = p.heroTitle || '';
+        els.profHeroSubtitle.value = p.heroSubtitle || '';
+        els.profCreatorName.value = p.creatorName || '';
+        els.profCreatorBio.value = p.creatorBio || '';
+        els.profBlog.value = p.blogUrl || '';
+        els.profEmail.value = p.email || '';
+        pendingCharacterImage = p.characterImage || '';
+        if (els.profCharacterFile) {
+          els.profCharacterFile.value = '';
+        }
+        if (els.profCharacterStatus) {
+          els.profCharacterStatus.textContent = pendingCharacterImage
+            ? '현재 직접 선택한 원본 캐릭터 이미지가 내장되어 있습니다.'
+            : '같은 폴더의 og-image.png를 자동으로 불러오며, 여기서 이미지를 직접 선택해 내장할 수도 있습니다.';
+        }
+        els.profileModal.classList.remove('hidden');
+        setTimeout(() => els.profSiteTitle.focus(), 50);
+      }
+
+      function closeProfileModal() {
+        els.profileModal.classList.add('hidden');
+      }
+
+      // =========================================================
+      // Export Standalone HTML for GitHub Pages
+      // =========================================================
+      function exportStandaloneHtml() {
+        try {
+          const exportData = {
+            adminPasswordHash: state.adminPasswordHash,
+            profile: state.profile,
+            apps: state.apps,
+          };
+
+          const docClone = document.documentElement.cloneNode(true);
+
+          // Reset transient UI states on the cloned document (always export locked visitor view)
+          [
+            '#app-modal',
+            '#profile-modal',
+            '#confirm-modal',
+            '#password-modal',
+            '#change-password-modal',
+            '#manage-banner',
+            '#admin-export-card',
+          ].forEach((sel) => {
+            const node = docClone.querySelector(sel);
+            if (node) {
+              node.classList.add('hidden');
+              node.classList.remove('flex');
+            }
+          });
+
+          let htmlString = '<!DOCTYPE html>\n' + docClone.outerHTML;
+
+          const startMarker = '/* __INITIAL_DATA_START__ */';
+          const endMarker = '/* __INITIAL_DATA_END__ */';
+          const startIdx = htmlString.indexOf(startMarker);
+          const endIdx = htmlString.indexOf(endMarker);
+
+          if (startIdx !== -1 && endIdx !== -1) {
+            const serialized = JSON.stringify(exportData, null, 2).replace(/<\/script>/gi, '<\\/script>');
+            const replacement = `${startMarker}\n      const INITIAL_DATA = ${serialized};\n      ${endMarker}`;
+            htmlString =
+              htmlString.slice(0, startIdx) +
+              replacement +
+              htmlString.slice(endIdx + endMarker.length);
+          }
+
+          const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'index.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+
+          showToast('GitHub Pages용 index.html이 다운로드되었습니다!', '⬇️');
+        } catch (err) {
+          console.error('Export failed:', err);
+          showToast('HTML 내보내기 중 오류가 발생했습니다.', '⚠️');
+        }
+      }
+
+      // =========================================================
+      // Event Listeners
+      // =========================================================
+      els.btnThemeToggle.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.contains('dark');
+        applyTheme(!isDark);
+      });
+
+      els.btnManageToggle.addEventListener('click', () => {
+        if (state.manageMode) {
+          state.manageMode = false;
+          renderManageModeUI();
+          renderApps();
+          showToast('관리자 모드가 잠겼습니다.', '🔒');
+        } else {
+          openPasswordModal();
+        }
+      });
+
+      els.btnLockAdmin.addEventListener('click', () => {
+        state.manageMode = false;
+        renderManageModeUI();
+        renderApps();
+        showToast('관리자 모드가 종료되었습니다.', '🔒');
+      });
+
+      // Admin Password Login Submit
+      els.passwordForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const inputVal = els.adminPasswordInput.value;
+        const inputHash = await hashPassword(inputVal);
+        if (inputHash === state.adminPasswordHash) {
+          state.manageMode = true;
+          closePasswordModal();
+          renderManageModeUI();
+          renderApps();
+          showToast('관리자 모드가 열렸습니다.', '🔓');
+        } else {
+          els.passwordErrorMsg.classList.remove('hidden');
+          triggerShake(els.passwordModalCard);
+          els.adminPasswordInput.select();
+        }
+      });
+
+      els.btnClosePasswordModal.addEventListener('click', closePasswordModal);
+      els.btnCancelPasswordModal.addEventListener('click', closePasswordModal);
+
+      // Change Password Modal
+      els.btnChangePassword.addEventListener('click', openChangePasswordModal);
+      els.btnCloseChangePw.addEventListener('click', closeChangePasswordModal);
+      els.btnCancelChangePw.addEventListener('click', closeChangePasswordModal);
+
+      els.changePasswordForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const curHash = await hashPassword(els.pwCurrent.value);
+        if (curHash !== state.adminPasswordHash) {
+          els.changePwError.textContent = '현재 비밀번호가 일치하지 않습니다.';
+          els.changePwError.classList.remove('hidden');
+          triggerShake(els.changePasswordCard);
+          return;
+        }
+        if (els.pwNew.value.length < 4) {
+          els.changePwError.textContent = '새 비밀번호는 4자 이상 입력해 주세요.';
+          els.changePwError.classList.remove('hidden');
+          triggerShake(els.changePasswordCard);
+          return;
+        }
+        if (els.pwNew.value !== els.pwConfirm.value) {
+          els.changePwError.textContent = '새 비밀번호 확인이 일치하지 않습니다.';
+          els.changePwError.classList.remove('hidden');
+          triggerShake(els.changePasswordCard);
+          return;
+        }
+
+        state.adminPasswordHash = await hashPassword(els.pwNew.value);
+        saveData();
+        closeChangePasswordModal();
+        showToast('관리자 비밀번호가 변경되었습니다.', '🔑');
+      });
+
+      els.btnAddApp.addEventListener('click', () => openAppModal(null));
+      els.btnCloseAppModal.addEventListener('click', closeAppModal);
+      els.btnCancelAppModal.addEventListener('click', closeAppModal);
+
+      els.iconPicker.addEventListener('click', (e) => {
+        const btn = e.target.closest('.icon-option');
+        if (!btn) return;
+        const icon = btn.dataset.icon;
+        els.appIcon.value = icon;
+        renderIconPicker(icon);
+      });
+
+      els.appIcon.addEventListener('input', (e) => {
+        renderIconPicker(e.target.value.trim());
+      });
+
+      els.colorPicker.addEventListener('click', (e) => {
+        const btn = e.target.closest('.color-dot');
+        if (!btn) return;
+        const color = btn.dataset.color;
+        els.appColor.value = color;
+        renderColorPicker(color);
+      });
+
+      els.appForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = els.appId.value;
+        const tags = els.appTags.value
+          .split(',')
+          .map((t) => t.trim())
+          .filter(Boolean);
+
+        const appData = {
+          id: id || 'app-' + Date.now(),
+          title: els.appTitle.value.trim(),
+          icon: els.appIcon.value.trim() || '✨',
+          description: els.appDesc.value.trim(),
+          url: els.appUrl.value.trim(),
+          category: els.appCategory.value,
+          badge: els.appBadge.value,
+          color: els.appColor.value || 'pink',
+          tags,
+        };
+
+        if (id) {
+          const idx = state.apps.findIndex((a) => a.id === id);
+          if (idx !== -1) state.apps[idx] = appData;
+          showToast('웹앱 정보가 수정되었습니다.');
+        } else {
+          state.apps.unshift(appData);
+          showToast('새 웹앱이 등록되었습니다.', '🎉');
+        }
+
+        saveData();
+        closeAppModal();
+        renderAll();
+      });
+
+      // Category filter clicks
+      els.categoryFilters.addEventListener('click', (e) => {
+        const btn = e.target.closest('.category-pill');
+        if (!btn) return;
+        state.selectedCategory = btn.dataset.category;
+        renderCategoryFilters();
+        renderApps();
+      });
+
+      // Search input
+      els.searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        els.btnClearSearch.classList.toggle('hidden', !state.searchQuery);
+        renderApps();
+      });
+
+      els.btnClearSearch.addEventListener('click', () => {
+        state.searchQuery = '';
+        els.searchInput.value = '';
+        els.btnClearSearch.classList.add('hidden');
+        renderApps();
+        els.searchInput.focus();
+      });
+
+      els.btnResetFilters.addEventListener('click', () => {
+        state.selectedCategory = '전체';
+        state.searchQuery = '';
+        els.searchInput.value = '';
+        els.btnClearSearch.classList.add('hidden');
+        renderCategoryFilters();
+        renderApps();
+      });
+
+      // Card Edit / Delete actions
+      els.appGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+        const targetApp = state.apps.find((a) => a.id === id);
+        if (!targetApp) return;
+
+        if (action === 'edit') {
+          openAppModal(targetApp);
+        } else if (action === 'delete') {
+          openConfirm(
+            '웹앱을 삭제할까요?',
+            `"${targetApp.title}" 앱을 목록에서 삭제합니다. 이 작업은 되돌릴 수 없습니다.`,
+            () => {
+              state.apps = state.apps.filter((a) => a.id !== id);
+              saveData();
+              renderAll();
+              showToast('웹앱이 삭제되었습니다.', '🗑️');
+            }
+          );
+        }
+      });
+
+      // Profile Modal
+      els.btnEditProfileBanner.addEventListener('click', openProfileModal);
+      els.btnEditProfileCard.addEventListener('click', openProfileModal);
+      els.btnCloseProfileModal.addEventListener('click', closeProfileModal);
+      els.btnCancelProfileModal.addEventListener('click', closeProfileModal);
+
+      if (els.profCharacterFile) {
+        els.profCharacterFile.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              // Resize smoothly to max 1400px width for fast localStorage & HTML export
+              const maxW = 1400;
+              const scale = img.width > maxW ? maxW / img.width : 1;
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.round(img.width * scale);
+              canvas.height = Math.round(img.height * scale);
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              pendingCharacterImage = canvas.toDataURL('image/webp', 0.88);
+              if (els.profCharacterStatus) {
+                els.profCharacterStatus.textContent = `선택됨: ${file.name} ('적용하기'를 누르면 바로 반영됩니다)`;
+              }
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      if (els.btnResetCharacterImg) {
+        els.btnResetCharacterImg.addEventListener('click', () => {
+          pendingCharacterImage = '';
+          if (els.profCharacterFile) els.profCharacterFile.value = '';
+          if (els.profCharacterStatus) {
+            els.profCharacterStatus.textContent = '기본 경로(./og-image.png)로 설정되었습니다.';
+          }
+        });
+      }
+
+      els.profileForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.profile = {
+          siteTitle: els.profSiteTitle.value.trim(),
+          heroTitle: els.profHeroTitle.value.trim(),
+          heroSubtitle: els.profHeroSubtitle.value.trim(),
+          creatorName: els.profCreatorName.value.trim(),
+          creatorBio: els.profCreatorBio.value.trim(),
+          blogUrl: els.profBlog.value.trim(),
+          email: els.profEmail.value.trim(),
+          characterImage: pendingCharacterImage,
+        };
+        saveData();
+        closeProfileModal();
+        renderProfile();
+        showToast('사이트 및 프로필 정보가 저장되었습니다.');
+      });
+
+      // Export & Reset
+      els.btnExportHtml.addEventListener('click', exportStandaloneHtml);
+      els.btnExportHtmlBar.addEventListener('click', exportStandaloneHtml);
+      els.btnResetSample.addEventListener('click', () => {
+        openConfirm(
+          '기본 샘플 데이터로 초기화할까요?',
+          '현재 저장된 모든 웹앱과 프로필 변경 사항이 흥부쌤의 교육LAB 기본 샘플로 초기화됩니다.',
+          () => {
+            localStorage.removeItem(STORAGE_KEY);
+            state.profile = { ...INITIAL_DATA.profile };
+            state.apps = JSON.parse(JSON.stringify(INITIAL_DATA.apps));
+            state.selectedCategory = '전체';
+            state.searchQuery = '';
+            els.searchInput.value = '';
+            els.btnClearSearch.classList.add('hidden');
+            renderAll();
+            showToast('기본 샘플 데이터로 초기화되었습니다.', '🔄');
+          }
+        );
+      });
+
+      // Confirm Modal
+      els.btnConfirmCancel.addEventListener('click', closeConfirm);
+      els.btnConfirmOk.addEventListener('click', () => {
+        if (typeof pendingConfirmCallback === 'function') {
+          pendingConfirmCallback();
+        }
+        closeConfirm();
+      });
+
+      // Close modals on backdrop click or Escape key
+      [els.appModal, els.profileModal, els.confirmModal, els.passwordModal, els.changePasswordModal].forEach((modal) => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            modal.classList.add('hidden');
           }
         });
       });
 
-      dropzone.addEventListener('dragenter', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        dragDepth++;
-        setActive(true);
-      });
-
-      dropzone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        e.dataTransfer.dropEffect = 'copy';
-        setActive(true);
-      });
-
-      dropzone.addEventListener('dragleave', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        dragDepth = Math.max(0, dragDepth - 1);
-        if (dragDepth === 0) setActive(false);
-      });
-
-      dropzone.addEventListener('drop', async (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        dragDepth = 0;
-        setActive(false);
-        const files = Array.from(e.dataTransfer.files || []);
-        await processImageFiles(files);
-      });
-    }
-
-    function renderPhotoManagerGrid() {
-      document.getElementById('manager-photo-count').textContent = state.photos.length;
-      const grid = document.getElementById('manager-photo-grid');
-      if (!state.photos.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 font-bold">등록된 사진이 없습니다. 위에서 사진을 올려주세요!</div>`;
-        return;
-      }
-      grid.innerHTML = state.photos.map(p => {
-        const sObj = SEASONS.find(s => s.key === p.season);
-        return `
-          <div class="relative group bg-slate-50 rounded-2xl overflow-hidden border-2 border-slate-200 shadow-sm">
-            <img src="${p.dataUrl}" alt="${p.title}" class="w-full h-28 object-cover">
-            <div class="p-2">
-              <div class="font-bold text-xs text-slate-800 truncate">${p.title}</div>
-              <div class="text-[11px] text-slate-500 flex items-center justify-between mt-0.5">
-                <span>${sObj ? sObj.icon + ' ' + sObj.name : '미분류'}</span>
-                ${p.isSample ? '<span class="px-1.5 py-0.2 bg-amber-100 text-amber-700 rounded text-[10px]">샘플</span>' : ''}
-              </div>
-            </div>
-            <button onclick="deletePhoto('${p.id}')" title="삭제" class="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-rose-500/90 hover:bg-rose-600 text-white text-xs font-bold shadow">✕</button>
-          </div>
-        `;
-      }).join('');
-    }
-
-    async function deletePhoto(id) {
-      state.photos = state.photos.filter(p => p.id !== id);
-      Object.keys(state.groupBestCuts).forEach(g => {
-        state.groupBestCuts[g] = state.groupBestCuts[g].filter(pid => pid !== id);
-      });
-      await saveState();
-      SoundFX.click();
-      renderPhotoManagerGrid();
-    }
-
-    function requestClearSamples() {
-      openConfirmModal('샘플 사진 지우기', '기본 제공된 샘플 사진만 모두 삭제할까요? 직접 올린 사진은 유지됩니다.', async () => {
-        const sampleIds = new Set(state.photos.filter(p => p.isSample).map(p => p.id));
-        state.photos = state.photos.filter(p => !p.isSample);
-        Object.keys(state.groupBestCuts).forEach(g => {
-          state.groupBestCuts[g] = state.groupBestCuts[g].filter(pid => !sampleIds.has(pid));
-        });
-        await saveState();
-        renderPhotoManagerGrid();
-        showToast('샘플 사진을 모두 지웠습니다.', 'info');
-      });
-    }
-
-    async function requestRestoreSamples() {
-      const existingIds = new Set(state.photos.map(p => p.id));
-      const samples = generateDefaultSamples().filter(s => !existingIds.has(s.id));
-      state.photos = [...samples, ...state.photos];
-      await saveState();
-      SoundFX.pop();
-      renderPhotoManagerGrid();
-      showToast('샘플 사진 8장을 채웠습니다!', 'success');
-    }
-
-    function requestFullReset() {
-      openConfirmModal('전체 초기화', '모든 사진, 투표, 성찰 기록이 처음 상태로 초기화됩니다. 계속할까요?', async () => {
-        await DBHelper.clearAll();
-        location.reload();
-      });
-    }
-
-    /* =========================================================================
-       8. 사진 상세/에피소드 편집 모달
-       ========================================================================= */
-    function openPhotoDetail(photoId) {
-      const photo = state.photos.find(p => p.id === photoId);
-      if (!photo) return;
-      editingPhotoId = photoId;
-      document.getElementById('detail-img').src = photo.dataUrl;
-      document.getElementById('detail-title').value = photo.title || '';
-      document.getElementById('detail-month').value = photo.month || '';
-      document.getElementById('detail-memo').value = photo.memo || '';
-      renderDetailSeasonButtons(photo.season);
-
-      const modal = document.getElementById('photo-detail-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      SoundFX.click();
-    }
-
-    let tempDetailSeason = null;
-    function renderDetailSeasonButtons(selected) {
-      tempDetailSeason = selected;
-      const box = document.getElementById('detail-season-btns');
-      box.innerHTML = SEASONS.map(s => `
-        <button type="button" onclick="renderDetailSeasonButtons('${s.key}')"
-          class="py-2 rounded-xl border-2 font-bold text-sm transition ${selected === s.key ? `${s.badge} text-white border-transparent shadow-md` : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'}">
-          ${s.icon} ${s.name}
-        </button>
-      `).join('');
-    }
-
-    function closePhotoDetail() {
-      const modal = document.getElementById('photo-detail-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      editingPhotoId = null;
-    }
-
-    async function savePhotoDetail() {
-      const photo = state.photos.find(p => p.id === editingPhotoId);
-      if (photo) {
-        photo.title = document.getElementById('detail-title').value.trim() || '우리 반 추억';
-        photo.month = document.getElementById('detail-month').value.trim();
-        photo.season = tempDetailSeason;
-        photo.memo = document.getElementById('detail-memo').value.trim();
-        await saveState();
-        SoundFX.pop();
-        showToast('사진 이야기를 저장했어요! ✨', 'success');
-      }
-      closePhotoDetail();
-      renderCurrentStep();
-    }
-
-    /* =========================================================================
-       9. 네비게이션 및 단계 라우터
-       ========================================================================= */
-    function renderStepNav() {
-      const nav = document.getElementById('step-nav');
-      nav.innerHTML = STEPS.map(s => {
-        const active = state.currentStep === s.id;
-        return `
-          <button onclick="goToStep(${s.id})"
-            class="btn-toy shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full font-display text-sm sm:text-base transition-all ${
-              active
-                ? 'bg-gradient-to-r from-rose-400 via-pink-400 to-amber-400 text-white shadow-md border-b-4 border-rose-500/40 active:border-b-0 scale-[1.03]'
-                : 'bg-white/95 text-slate-600 hover:bg-pink-50 border-2 border-pink-100 shadow-sm'
-            }">
-            <span>${s.icon}</span>
-            <span>${s.label}</span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    async function goToStep(stepId) {
-      state.currentStep = stepId;
-      SoundFX.click();
-      await saveState();
-      renderStepNav();
-      renderCurrentStep();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function renderCurrentStep() {
-      const container = document.getElementById('stage-container');
-      switch (state.currentStep) {
-        case 1: renderStep1(container); break;
-        case 2: renderStep2(container); break;
-        case 3: renderStep3(container); break;
-        case 4: renderStep4(container); break;
-        case 5: renderStep5(container); break;
-        case 6: renderStep6(container); break;
-      }
-    }
-
-    /* =========================================================================
-       [1단계] 기억 소환 - 질문 카드
-       ========================================================================= */
-    function renderStep1(container) {
-      if (state.currentQuestionIdx >= state.questions.length) state.currentQuestionIdx = 0;
-      const q = state.questions[state.currentQuestionIdx] || '질문을 추가해 보세요!';
-
-      container.innerHTML = `
-        <div class="max-w-4xl mx-auto space-y-6">
-          <div class="text-center">
-            <span class="inline-block px-4 py-1 rounded-full bg-white/90 border-2 border-pink-200 text-rose-600 font-bold text-xs sm:text-sm shadow-sm mb-2">1단계 · 자료 없이 떠올리기</span>
-            <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-800">💭 우리 반 기억 소환 질문 카드</h2>
-            <p class="text-slate-500 mt-1 text-sm sm:text-base">사진을 보기 전에 머릿속 기억만으로 친구들과 이야기를 나누어 보아요!</p>
-          </div>
-
-          <!-- 메인 질문 카드 -->
-          <div class="relative bg-white/90 backdrop-blur border-4 border-pink-200 rounded-[2.2rem] p-8 sm:p-14 shadow-xl text-center min-h-[260px] flex flex-col items-center justify-center">
-            <div class="absolute top-4 left-5 px-4 py-1 rounded-full bg-gradient-to-r from-sky-400 to-blue-400 text-white font-display text-base shadow-sm">
-              질문 ${state.questions.length ? state.currentQuestionIdx + 1 : 0} / ${state.questions.length}
-            </div>
-            <div class="text-5xl mb-4">💡</div>
-            <div class="font-display font-bold text-2xl sm:text-4xl text-slate-800 leading-snug break-keep">
-              "${q}"
-            </div>
-          </div>
-
-          <!-- 이전 / 다음 버튼 -->
-          <div class="flex items-center justify-center gap-4">
-            <button onclick="prevQuestion()" class="btn-toy px-6 py-3.5 rounded-full bg-white hover:bg-pink-50 border-2 border-pink-200 border-b-4 font-display text-xl text-rose-700 shadow-sm active:border-b-2">
-              ◀ 이전 질문
-            </button>
-            <button onclick="nextQuestion()" class="btn-toy px-8 py-3.5 rounded-full bg-gradient-to-r from-rose-400 to-amber-400 hover:from-rose-500 hover:to-amber-500 font-display text-xl text-white shadow-md border-b-4 border-rose-500/40 active:border-b-0">
-              다음 질문 ▶
-            </button>
-          </div>
-
-          <!-- 질문 추가 및 목록 관리 -->
-          <div class="bg-white/90 rounded-3xl border-2 border-sky-100 p-5 shadow-md space-y-4">
-            <h3 class="font-display font-bold text-xl text-slate-700">✏️ 우리 반 질문 직접 추가하기</h3>
-            <div class="flex gap-2">
-              <input id="new-question-input" type="text" placeholder="예: 여름 방학 전에 했던 가장 재미있던 놀이는?"
-                class="flex-1 px-4 py-3 rounded-2xl border-2 border-pink-100 focus:border-sky-400 outline-none text-base bg-white"
-                onkeydown="if(event.key==='Enter') addQuestion()">
-              <button onclick="addQuestion()" class="btn-toy px-6 py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-indigo-400 hover:from-sky-500 hover:to-indigo-500 text-white font-display text-lg shadow border-b-4 border-indigo-500/40 active:border-b-0">추가</button>
-            </div>
-            <div class="flex flex-wrap gap-2 pt-2">
-              ${state.questions.map((item, idx) => `
-                <div class="flex items-center gap-2 px-3.5 py-2 rounded-full text-sm font-medium border-2 ${idx === state.currentQuestionIdx ? 'bg-pink-50 border-pink-300 text-rose-700 font-bold' : 'bg-white border-slate-100 text-slate-600'}">
-                  <button onclick="selectQuestion(${idx})" class="text-left">${idx + 1}. ${item}</button>
-                  <button onclick="deleteQuestion(${idx})" class="text-rose-400 hover:text-rose-600 font-bold ml-1">✕</button>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    async function prevQuestion() {
-      if (!state.questions.length) return;
-      state.currentQuestionIdx = (state.currentQuestionIdx - 1 + state.questions.length) % state.questions.length;
-      SoundFX.click();
-      await saveState();
-      renderStep1(document.getElementById('stage-container'));
-    }
-    async function nextQuestion() {
-      if (!state.questions.length) return;
-      state.currentQuestionIdx = (state.currentQuestionIdx + 1) % state.questions.length;
-      SoundFX.pop();
-      await saveState();
-      renderStep1(document.getElementById('stage-container'));
-    }
-    async function selectQuestion(idx) {
-      state.currentQuestionIdx = idx;
-      SoundFX.click();
-      await saveState();
-      renderStep1(document.getElementById('stage-container'));
-    }
-    async function addQuestion() {
-      const input = document.getElementById('new-question-input');
-      const val = input.value.trim();
-      if (!val) return;
-      state.questions.push(val);
-      state.currentQuestionIdx = state.questions.length - 1;
-      await saveState();
-      SoundFX.pop();
-      renderStep1(document.getElementById('stage-container'));
-    }
-    async function deleteQuestion(idx) {
-      state.questions.splice(idx, 1);
-      if (state.currentQuestionIdx >= state.questions.length) state.currentQuestionIdx = Math.max(0, state.questions.length - 1);
-      await saveState();
-      SoundFX.click();
-      renderStep1(document.getElementById('stage-container'));
-    }
-
-    /* =========================================================================
-       [2단계] 사진 퀴즈 - 매체로 추억 소환
-       ========================================================================= */
-    function renderStep2(container) {
-      if (!state.photos.length) {
-        container.innerHTML = `<div class="text-center py-20 font-display text-2xl text-slate-400">먼저 상단의 [📷 사진 관리]에서 사진을 올려주세요!</div>`;
-        return;
-      }
-      if (!state.quiz.photoId || !state.photos.some(p => p.id === state.quiz.photoId)) {
-        state.quiz.photoId = state.photos[0].id;
-      }
-      const photo = state.photos.find(p => p.id === state.quiz.photoId);
-      const sObj = SEASONS.find(s => s.key === photo.season);
-
-      container.innerHTML = `
-        <div class="max-w-5xl mx-auto space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <span class="inline-block px-3.5 py-1 rounded-full bg-white/90 border border-sky-200 text-sky-700 font-bold text-xs mb-1 shadow-sm">2단계 · 국어(매체) 연동</span>
-              <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">🔍 이 사진은 언제, 무슨 활동일까?</h2>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button onclick="pickRandomQuiz()" class="btn-toy px-4 py-2.5 rounded-full bg-gradient-to-r from-sky-400 to-indigo-400 hover:from-sky-500 hover:to-indigo-500 text-white font-display text-base shadow border-b-4 border-indigo-500/40 active:border-b-0">🎲 랜덤 퀴즈</button>
-              <button onclick="revealQuizAnswer()" class="btn-toy px-5 py-2.5 rounded-full bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-500 hover:to-teal-500 text-white font-display text-lg shadow-md border-b-4 border-teal-600/40 active:border-b-0">🎉 정답 공개!</button>
-            </div>
-          </div>
-
-          <!-- 3가지 가림 모드 선택 -->
-          <div class="bg-white/90 rounded-3xl border-2 border-pink-100 p-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-            <div class="flex flex-wrap gap-2">
-              <button onclick="setQuizMode('tiles')" class="px-4 py-2 rounded-full font-display text-sm transition ${state.quiz.mode === 'tiles' ? 'bg-gradient-to-r from-rose-400 to-amber-400 text-white shadow' : 'bg-pink-50 text-slate-600 hover:bg-pink-100'}">🧩 9칸 타일 가리기</button>
-              <button onclick="setQuizMode('blur')" class="px-4 py-2 rounded-full font-display text-sm transition ${state.quiz.mode === 'blur' ? 'bg-gradient-to-r from-rose-400 to-amber-400 text-white shadow' : 'bg-pink-50 text-slate-600 hover:bg-pink-100'}">🌫️ 흐리게 보기</button>
-              <button onclick="setQuizMode('magnifier')" class="px-4 py-2 rounded-full font-display text-sm transition ${state.quiz.mode === 'magnifier' ? 'bg-gradient-to-r from-rose-400 to-amber-400 text-white shadow' : 'bg-pink-50 text-slate-600 hover:bg-pink-100'}">🔎 돋보기 탐색</button>
-            </div>
-            ${state.quiz.mode === 'blur' && !state.quiz.revealed ? `
-              <div class="flex items-center gap-2 text-sm font-bold text-slate-600">
-                <span>흐림 강도:</span>
-                <input type="range" min="0" max="35" value="${state.quiz.blurLevel}" oninput="updateQuizBlur(this.value)" class="w-32 accent-rose-400">
-              </div>
-            ` : ''}
-          </div>
-
-          <!-- 퀴즈 스테이지 -->
-          <div class="bg-gradient-to-br from-slate-800 to-indigo-950 rounded-[2rem] p-4 sm:p-6 shadow-xl border-4 border-white/80 flex flex-col items-center">
-            <div id="quiz-canvas-wrap" class="relative w-full max-w-2xl aspect-[4/3] rounded-2xl overflow-hidden bg-slate-800 select-none touch-none">
-              <img id="quiz-img" src="${photo.dataUrl}" alt="퀴즈 사진"
-                class="w-full h-full object-contain transition-all duration-300"
-                style="${!state.quiz.revealed && state.quiz.mode === 'blur' ? `filter: blur(${state.quiz.blurLevel}px)` : ''}">
-
-              <!-- 모드 1: 9칸 타일 -->
-              ${!state.quiz.revealed && state.quiz.mode === 'tiles' ? `
-                <div class="absolute inset-0 grid grid-cols-3 grid-rows-3 gap-1.5 p-1.5">
-                  ${[0,1,2,3,4,5,6,7,8].map(i => {
-                    const opened = state.quiz.openedTiles.includes(i);
-                    return `
-                      <button onclick="openQuizTile(${i})"
-                        class="rounded-2xl flex items-center justify-center font-display font-bold text-3xl transition-all duration-300 ${
-                          opened ? 'opacity-0 pointer-events-none scale-75' : 'bg-gradient-to-br from-pink-300 via-rose-300 to-amber-300 hover:from-pink-200 hover:to-amber-200 text-white shadow-inner border-2 border-white/60'
-                        }">
-                        ${i + 1}
-                      </button>
-                    `;
-                  }).join('')}
-                </div>
-              ` : ''}
-
-              <!-- 모드 3: 돋보기 마스크 -->
-              ${!state.quiz.revealed && state.quiz.mode === 'magnifier' ? `
-                <div id="magnifier-mask" class="absolute inset-0 cursor-crosshair"
-                  style="background: radial-gradient(circle 85px at 50% 50%, transparent 0%, rgba(15,23,42,0.97) 100%);">
-                  <div class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold pointer-events-none">
-                    👆 손가락이나 마우스로 문질러서 찾아보세요!
-                  </div>
-                </div>
-              ` : ''}
-            </div>
-
-            <!-- 정답 배너 -->
-            ${state.quiz.revealed ? `
-              <div class="mt-4 w-full max-w-2xl bg-gradient-to-r from-emerald-400 to-teal-400 text-white rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2 animate-pop shadow-lg">
-                <div>
-                  <div class="text-xs font-bold opacity-90">정답 공개!</div>
-                  <div class="font-display font-bold text-2xl sm:text-3xl">${photo.title}</div>
-                </div>
-                <div class="flex items-center gap-2">
-                  ${photo.month ? `<span class="px-3 py-1 rounded-full bg-white/25 font-bold">${photo.month}</span>` : ''}
-                  ${sObj ? `<span class="px-3 py-1 rounded-full bg-white text-slate-800 font-bold">${sObj.icon} ${sObj.name}</span>` : ''}
-                </div>
-              </div>
-            ` : ''}
-          </div>
-
-          <!-- 사진 선택 썸네일 바 -->
-          <div class="bg-white/90 rounded-3xl border-2 border-pink-100 p-3.5 shadow-sm">
-            <div class="text-xs font-bold text-slate-500 mb-2">다른 사진으로 퀴즈 내기:</div>
-            <div class="flex gap-2 overflow-x-auto pb-1">
-              ${state.photos.map(p => `
-                <button onclick="selectQuizPhoto('${p.id}')" class="shrink-0 w-20 h-16 rounded-2xl overflow-hidden border-3 transition ${p.id === photo.id ? 'border-rose-400 scale-105 shadow-md' : 'border-transparent opacity-70 hover:opacity-100'}">
-                  <img src="${p.dataUrl}" class="w-full h-full object-cover">
-                </button>
-              `).join('')}
-            </div>
-          </div>
-        </div>
-      `;
-
-      // 돋보기 이벤트 바인딩
-      if (!state.quiz.revealed && state.quiz.mode === 'magnifier') {
-        const mask = document.getElementById('magnifier-mask');
-        const moveSpot = (clientX, clientY) => {
-          const rect = mask.getBoundingClientRect();
-          const x = ((clientX - rect.left) / rect.width) * 100;
-          const y = ((clientY - rect.top) / rect.height) * 100;
-          mask.style.background = `radial-gradient(circle 85px at ${x}% ${y}%, transparent 0%, rgba(15,23,42,0.97) 100%)`;
-        };
-        mask.addEventListener('mousemove', e => moveSpot(e.clientX, e.clientY));
-        mask.addEventListener('touchmove', e => {
-          e.preventDefault();
-          if (e.touches[0]) moveSpot(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: false });
-      }
-    }
-
-    function setQuizMode(mode) {
-      state.quiz.mode = mode;
-      state.quiz.openedTiles = [];
-      state.quiz.revealed = false;
-      SoundFX.click();
-      renderStep2(document.getElementById('stage-container'));
-    }
-    function openQuizTile(idx) {
-      if (!state.quiz.openedTiles.includes(idx)) {
-        state.quiz.openedTiles.push(idx);
-        SoundFX.pop();
-        renderStep2(document.getElementById('stage-container'));
-      }
-    }
-    function updateQuizBlur(val) {
-      state.quiz.blurLevel = Number(val);
-      const img = document.getElementById('quiz-img');
-      if (img) img.style.filter = `blur(${val}px)`;
-    }
-    function selectQuizPhoto(id) {
-      state.quiz.photoId = id;
-      state.quiz.openedTiles = [];
-      state.quiz.revealed = false;
-      SoundFX.click();
-      renderStep2(document.getElementById('stage-container'));
-    }
-    function pickRandomQuiz() {
-      if (state.photos.length < 2) return;
-      const others = state.photos.filter(p => p.id !== state.quiz.photoId);
-      const pick = others[Math.floor(Math.random() * others.length)];
-      selectQuizPhoto(pick.id);
-    }
-    function revealQuizAnswer() {
-      state.quiz.revealed = true;
-      SoundFX.success();
-      renderStep2(document.getElementById('stage-container'));
-    }
-
-    /* =========================================================================
-       [3단계] 계절 분류 & 아이스크림 점수판 실시간 집계
-       ========================================================================= */
-    function getSeasonCount(seasonKey) {
-      const classified = state.photos.filter(p => p.season === seasonKey).length;
-      return Math.max(0, classified + (state.seasonBonus[seasonKey] || 0));
-    }
-
-    function renderStep3(container) {
-      const unclassified = state.photos.filter(p => !p.season);
-
-      container.innerHTML = `
-        <div class="space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="inline-block px-3.5 py-1 rounded-full bg-pink-100 text-pink-800 font-bold text-xs mb-1">3단계 · 실시간 집계</span>
-              <h2 class="font-display text-2xl sm:text-3xl text-slate-800">🧺 계절별 사진 분류 & 아이스크림 점수판</h2>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-500">사진을 터치해 이야기를 적거나, 계절 바구니로 분류해 보세요!</p>
-          </div>
-
-          <!-- 상단: 아이스크림 점수판 스타일 실시간 카운터 -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            ${SEASONS.map(s => {
-              const cnt = getSeasonCount(s.key);
-              return `
-                <div class="${s.bg} border-3 ${s.border} rounded-3xl p-4 shadow-md flex flex-col items-center text-center relative overflow-hidden">
-                  <div class="text-3xl mb-1">${s.icon}</div>
-                  <div class="font-display text-xl ${s.text}">${s.name}</div>
-                  <div id="score-${s.key}" class="font-display text-5xl text-slate-800 my-2">${cnt}</div>
-                  <div class="flex items-center gap-2 mt-1">
-                    <button onclick="adjustSeasonBonus('${s.key}', -1)" class="w-9 h-9 rounded-full bg-white hover:bg-slate-100 border border-slate-200 font-bold text-lg shadow-sm active:scale-90">-</button>
-                    <button onclick="adjustSeasonBonus('${s.key}', 1)" class="w-9 h-9 rounded-full ${s.badge} hover:opacity-90 text-white font-bold text-lg shadow-sm active:scale-90">+</button>
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-
-          <!-- 미분류 사진 바 -->
-          ${unclassified.length ? `
-            <div class="bg-white rounded-3xl border-2 border-dashed border-amber-300 p-4 space-y-3">
-              <div class="font-display text-lg text-amber-800">📦 아직 계절을 정하지 않은 사진 (${unclassified.length}장)</div>
-              <div class="flex gap-3 overflow-x-auto pb-2">
-                ${unclassified.map(p => renderClassifyCard(p)).join('')}
-              </div>
-            </div>
-          ` : ''}
-
-          <!-- 4개 계절 바구니 (드래그 앤 드롭 지원) -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${SEASONS.map(s => {
-              const list = state.photos.filter(p => p.season === s.key);
-              return `
-                <div ondragover="event.preventDefault(); this.classList.add('drop-active')"
-                     ondragleave="this.classList.remove('drop-active')"
-                     ondrop="handleSeasonDrop(event, '${s.key}'); this.classList.remove('drop-active')"
-                     class="${s.bg} border-3 ${s.border} rounded-3xl p-4 min-h-[180px] transition-all">
-                  <div class="flex items-center justify-between mb-3">
-                    <div class="font-display text-xl ${s.text}">${s.icon} ${s.name} 바구니</div>
-                    <span class="px-2.5 py-0.5 rounded-full bg-white/80 font-bold text-xs ${s.text}">${list.length}장</span>
-                  </div>
-                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                    ${list.length ? list.map(p => renderClassifyCard(p)).join('') : `<div class="col-span-full text-center py-8 text-slate-400 text-sm font-bold">여기로 사진을 옮겨주세요</div>`}
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderClassifyCard(p) {
-      return `
-        <div draggable="true" ondragstart="event.dataTransfer.setData('text/plain', '${p.id}')"
-             class="bg-white rounded-2xl overflow-hidden border-2 border-slate-200 shadow-sm flex flex-col shrink-0 w-36 sm:w-auto">
-          <div onclick="openPhotoDetail('${p.id}')" class="relative cursor-pointer group">
-            <img src="${p.dataUrl}" class="w-full h-24 object-cover">
-            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/25 flex items-center justify-center transition">
-              <span class="opacity-0 group-hover:opacity-100 bg-white/90 text-slate-800 text-[11px] font-bold px-2 py-0.5 rounded-full">✏️ 이야기</span>
-            </div>
-          </div>
-          <div class="p-2 flex-1 flex flex-col justify-between gap-1.5">
-            <div class="font-bold text-xs text-slate-800 truncate">${p.title}</div>
-            <div class="grid grid-cols-4 gap-1">
-              ${SEASONS.map(s => `
-                <button onclick="assignSeason('${p.id}', '${s.key}')" title="${s.name}"
-                  class="py-1 rounded-lg text-xs transition ${p.season === s.key ? `${s.badge} text-white` : 'bg-slate-100 hover:bg-slate-200'}">
-                  ${s.icon}
-                </button>
-              `).join('')}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    async function assignSeason(photoId, seasonKey) {
-      const photo = state.photos.find(p => p.id === photoId);
-      if (!photo) return;
-      photo.season = seasonKey;
-      await saveState();
-      SoundFX.pop();
-      renderStep3(document.getElementById('stage-container'));
-      const scoreEl = document.getElementById('score-' + seasonKey);
-      if (scoreEl) {
-        scoreEl.classList.remove('animate-pop');
-        void scoreEl.offsetWidth;
-        scoreEl.classList.add('animate-pop');
-      }
-    }
-
-    function handleSeasonDrop(event, seasonKey) {
-      event.preventDefault();
-      const photoId = event.dataTransfer.getData('text/plain');
-      if (photoId) assignSeason(photoId, seasonKey);
-    }
-
-    async function adjustSeasonBonus(seasonKey, delta) {
-      const current = getSeasonCount(seasonKey);
-      if (current + delta < 0) return;
-      state.seasonBonus[seasonKey] = (state.seasonBonus[seasonKey] || 0) + delta;
-      await saveState();
-      SoundFX.pop();
-      const scoreEl = document.getElementById('score-' + seasonKey);
-      if (scoreEl) {
-        scoreEl.textContent = getSeasonCount(seasonKey);
-        scoreEl.classList.remove('animate-pop');
-        void scoreEl.offsetWidth;
-        scoreEl.classList.add('animate-pop');
-      }
-    }
-
-    /* =========================================================================
-       [4단계] 모둠별 베스트 컷 선정
-       ========================================================================= */
-    function renderStep4(container) {
-      const g = state.activeGroup;
-      const selectedIds = state.groupBestCuts[g] || [];
-      const selectedPhotos = selectedIds.map(id => state.photos.find(p => p.id === id)).filter(Boolean);
-
-      container.innerHTML = `
-        <div class="space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs mb-1">4단계 · 모둠 대표 사진 뽑기</span>
-              <h2 class="font-display text-2xl sm:text-3xl text-slate-800">⭐ 모둠별 베스트 컷 선정 (4~5장)</h2>
-            </div>
-            <!-- 모둠 수 조절 -->
-            <div class="flex items-center gap-2 bg-white px-3.5 py-2 rounded-2xl border-2 border-slate-200 text-sm font-bold">
-              <span>모둠 수:</span>
-              <button onclick="changeGroupCount(-1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200">-</button>
-              <span class="w-6 text-center text-indigo-600">${state.groupCount}</span>
-              <button onclick="changeGroupCount(1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200">+</button>
-            </div>
-          </div>
-
-          <!-- 모둠 선택 탭 -->
-          <div class="flex flex-wrap gap-2">
-            ${Array.from({ length: state.groupCount }, (_, i) => i + 1).map(num => `
-              <button onclick="selectActiveGroup(${num})"
-                class="px-5 py-2.5 rounded-2xl font-display text-lg transition ${
-                  num === g ? 'bg-indigo-500 text-white shadow-md scale-105' : 'bg-white border-2 border-slate-200 text-slate-600 hover:bg-indigo-50'
-                }">
-                ${num}모둠 <span class="text-xs ml-1 opacity-80">(${(state.groupBestCuts[num] || []).length})</span>
-              </button>
-            `).join('')}
-          </div>
-
-          <!-- 모둠 전시 보드 -->
-          <div class="bg-gradient-to-br from-amber-50 to-yellow-50 border-3 border-amber-300 rounded-3xl p-5 shadow-inner">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="font-display text-xl text-amber-900">🏆 ${g}모둠 베스트 컷 전시 보드 (${selectedPhotos.length}장 선택됨)</h3>
-              ${selectedPhotos.length >= 4 && selectedPhotos.length <= 5 ? `<span class="px-3 py-1 rounded-full bg-emerald-500 text-white text-xs font-bold">딱 좋아요! ✨</span>` : `<span class="text-xs text-amber-700 font-bold">4~5장을 고르면 좋아요</span>`}
-            </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3">
-              ${selectedPhotos.length ? selectedPhotos.map((p, idx) => `
-                <div class="bg-white rounded-2xl p-2 shadow-md border-2 border-amber-200 relative">
-                  <span class="absolute -top-2 -left-2 w-7 h-7 rounded-full bg-amber-500 text-white font-display flex items-center justify-center shadow">${idx + 1}</span>
-                  <img src="${p.dataUrl}" class="w-full h-24 object-cover rounded-xl">
-                  <div class="font-bold text-xs text-slate-800 mt-1.5 truncate text-center">${p.title}</div>
-                </div>
-              `).join('') : `<div class="col-span-full text-center py-8 text-amber-700/60 font-bold">아래 전체 사진에서 하트(⭐)를 눌러 베스트 컷을 골라주세요!</div>`}
-            </div>
-          </div>
-
-          <!-- 전체 사진 선택 그리드 -->
-          <div class="bg-white rounded-3xl border-2 border-slate-200 p-5">
-            <h3 class="font-display text-lg text-slate-700 mb-3">📸 전체 사진에서 고르기 (터치하여 선택/해제)</h3>
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-              ${state.photos.map(p => {
-                const picked = selectedIds.includes(p.id);
-                return `
-                  <button onclick="toggleBestCut('${p.id}')"
-                    class="text-left rounded-2xl overflow-hidden border-3 transition relative ${picked ? 'border-amber-400 ring-4 ring-amber-200 scale-[1.02]' : 'border-slate-200 hover:border-slate-300'}">
-                    <img src="${p.dataUrl}" class="w-full h-28 object-cover">
-                    <div class="absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center text-lg shadow ${picked ? 'bg-amber-400 text-white' : 'bg-white/80 text-slate-400'}">
-                      ${picked ? '⭐' : '☆'}
-                    </div>
-                    <div class="p-2.5 bg-white">
-                      <div class="font-bold text-sm text-slate-800 truncate">${p.title}</div>
-                      <div class="text-xs text-slate-400">${p.month || '추억'}</div>
-                    </div>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    async function changeGroupCount(delta) {
-      const next = Math.min(6, Math.max(1, state.groupCount + delta));
-      state.groupCount = next;
-      if (state.activeGroup > next) state.activeGroup = next;
-      await saveState();
-      SoundFX.click();
-      renderStep4(document.getElementById('stage-container'));
-    }
-
-    async function selectActiveGroup(num) {
-      state.activeGroup = num;
-      await saveState();
-      SoundFX.click();
-      renderStep4(document.getElementById('stage-container'));
-    }
-
-    async function toggleBestCut(photoId) {
-      const g = state.activeGroup;
-      if (!state.groupBestCuts[g]) state.groupBestCuts[g] = [];
-      const idx = state.groupBestCuts[g].indexOf(photoId);
-      if (idx >= 0) {
-        state.groupBestCuts[g].splice(idx, 1);
-        SoundFX.click();
-      } else {
-        if (state.groupBestCuts[g].length >= 6) {
-          showToast('모둠당 최대 6장까지 고를 수 있어요!', 'warn');
-          return;
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeAppModal();
+          closeProfileModal();
+          closeConfirm();
+          closePasswordModal();
+          closeChangePasswordModal();
         }
-        state.groupBestCuts[g].push(photoId);
-        SoundFX.pop();
-      }
-      await saveState();
-      renderStep4(document.getElementById('stage-container'));
-    }
+      });
 
-    /* =========================================================================
-       [5단계] 책상 위 표와 그래프 & 놀잇감 투표
-       ========================================================================= */
-    function getCurrentGraphItems() {
-      if (state.graph.mode === 'season') {
-        return SEASONS.map(s => ({
-          id: s.key,
-          label: `${s.icon} ${s.name}`,
-          count: getSeasonCount(s.key),
-          img: null,
-          toyStack: Array(getSeasonCount(s.key)).fill(s.icon)
-        }));
-      } else {
-        const g = state.activeGroup;
-        const gData = state.graph.groupGraphs[g];
-        const ids = state.groupBestCuts[g] || [];
-        return ids.map(id => {
-          const p = state.photos.find(ph => ph.id === id);
-          if (!p) return null;
-          const votes = gData.votes[id] || []; // 놀잇감 아이콘 배열
-          return {
-            id: p.id,
-            label: p.title,
-            count: votes.length,
-            img: p.dataUrl,
-            toyStack: votes
-          };
-        }).filter(Boolean);
-      }
-    }
-
-    function renderStep5(container) {
-      const isBestCut = state.graph.mode === 'bestcut';
-      const g = state.activeGroup;
-      const gMeta = isBestCut ? state.graph.groupGraphs[g] : state.graph.seasonGraph;
-      const items = getCurrentGraphItems();
-      const total = items.reduce((sum, it) => sum + it.count, 0);
-      const maxVal = Math.max(5, ...items.map(it => it.count));
-
-      container.innerHTML = `
-        <div class="space-y-5">
-          <!-- 상단 모드 전환 & 옆 모둠 이동 -->
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs mb-1">5단계 · 수학(표와 그래프)</span>
-              <h2 class="font-display text-2xl sm:text-3xl text-slate-800">📊 책상 위 표와 그래프 & 놀잇감 투표</h2>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-              <!-- 데이터 모드 스위치 -->
-              <div class="bg-slate-200 p-1 rounded-2xl flex text-sm font-bold">
-                <button onclick="setGraphMode('bestcut')" class="px-3.5 py-2 rounded-xl transition ${isBestCut ? 'bg-white text-indigo-700 shadow' : 'text-slate-600'}">⭐ 모둠 베스트 컷 투표</button>
-                <button onclick="setGraphMode('season')" class="px-3.5 py-2 rounded-xl transition ${!isBestCut ? 'bg-white text-indigo-700 shadow' : 'text-slate-600'}">🌸 계절별 사진 수</button>
-              </div>
-              ${isBestCut ? `
-                <button onclick="moveNextGroupDesk()" class="px-4 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow active:scale-95 transition">
-                  🏃 옆 모둠 책상으로 이동 (${g}모둠 → ${(g % state.groupCount) + 1}모둠)
-                </button>
-              ` : ''}
-            </div>
-          </div>
-
-          <!-- 자석 칠판 / 책상 작업 공간 -->
-          <div class="desk-board rounded-[2rem] p-4 sm:p-6 space-y-6">
-            <!-- 수학 필수 요소 입력 UI (제목, 단위) -->
-            <div class="bg-white/95 rounded-2xl p-4 border-2 border-indigo-200 shadow-sm grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
-              <div class="md:col-span-3">
-                <label class="block text-xs font-extrabold text-indigo-600 mb-1">📌 그래프 제목 (필수 요소!)</label>
-                <input type="text" value="${gMeta.title}" oninput="updateGraphMeta('title', this.value)"
-                  class="w-full px-4 py-2.5 rounded-xl border-2 border-indigo-200 focus:border-indigo-500 outline-none font-display text-xl text-slate-800"
-                  placeholder="예: 우리 모둠이 뽑은 최고의 기억">
-              </div>
-              <div>
-                <label class="block text-xs font-extrabold text-indigo-600 mb-1">📏 단위 (명 / 장)</label>
-                <input type="text" value="${gMeta.unit}" oninput="updateGraphMeta('unit', this.value)"
-                  class="w-full px-4 py-2.5 rounded-xl border-2 border-indigo-200 focus:border-indigo-500 outline-none font-bold text-center text-lg text-slate-800"
-                  placeholder="명">
-              </div>
-            </div>
-
-            <!-- 놀잇감 선택 패널 (베스트 컷 투표 모드일 때만) -->
-            ${isBestCut ? `
-              <div class="bg-amber-50/90 border-2 border-amber-300 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
-                <div class="font-display text-lg text-amber-900">🧸 투표할 놀잇감을 고른 뒤, 아래 사진 칸을 터치하세요!</div>
-                <div class="flex flex-wrap gap-2">
-                  ${TOYS.map(t => `
-                    <button onclick="selectToy('${t.id}')"
-                      class="px-3.5 py-2 rounded-xl border-2 flex items-center gap-1.5 font-bold text-sm transition active:scale-95 ${
-                        state.graph.selectedToy === t.id ? 'bg-amber-400 border-amber-600 text-white shadow-md scale-105' : 'bg-white border-amber-200 text-slate-700 hover:bg-amber-100'
-                      }">
-                      <span class="text-xl">${t.icon}</span>
-                      <span>${t.name}</span>
-                    </button>
-                  `).join('')}
-                </div>
-              </div>
-            ` : ''}
-
-            ${items.length === 0 ? `
-              <div class="bg-white rounded-3xl p-10 text-center text-slate-500 font-bold">
-                ${g}모둠에 선정된 베스트 컷이 아직 없어요! [4. 베스트 컷] 단계에서 사진을 먼저 골라주세요.
-              </div>
-            ` : `
-              <!-- 분할 뷰: 그림(놀잇감) 그래프 & 표(Table) 실시간 연동 -->
-              <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                <!-- 왼쪽: 그림(놀잇감) 그래프 -->
-                <div class="lg:col-span-7 bg-white rounded-3xl border-2 border-slate-200 p-4 sm:p-5 shadow-sm">
-                  <div class="text-center font-display text-xl text-slate-800 mb-4 pb-2 border-b-2 border-dashed border-slate-200">
-                    ${gMeta.title || '(제목을 입력해 주세요)'}
-                  </div>
-
-                  <div class="flex items-end gap-2 sm:gap-4 pt-2 overflow-x-auto pb-2">
-                    <!-- 세로축 수량 눈금 -->
-                    <div class="flex flex-col justify-between items-end pr-2 border-r-2 border-slate-300 text-xs font-bold text-slate-400 self-stretch pb-20">
-                      <span>${maxVal}${gMeta.unit}</span>
-                      <span>${Math.ceil(maxVal / 2)}${gMeta.unit}</span>
-                      <span>0</span>
-                    </div>
-
-                    <!-- 항목별 막대(놀잇감 쌓기) -->
-                    <div class="flex-1 grid gap-2 sm:gap-3" style="grid-template-columns: repeat(${items.length}, minmax(76px, 1fr));">
-                      ${items.map(it => `
-                        <div class="flex flex-col items-center">
-                          <!-- 놀잇감 쌓이는 영역 (클릭 시 투표) -->
-                          <div ${isBestCut ? `onclick="voteToy('${it.id}')"` : ''}
-                            class="w-full min-h-[210px] rounded-2xl border-2 border-dashed ${isBestCut ? 'border-indigo-200 hover:border-indigo-400 hover:bg-indigo-50/50 cursor-pointer' : 'border-slate-200 bg-slate-50/50'} p-1.5 flex flex-col-reverse items-center justify-start gap-1 transition">
-                            ${it.toyStack.map(icon => `<span class="text-2xl sm:text-3xl leading-none animate-pop">${icon}</span>`).join('')}
-                            ${it.count === 0 && isBestCut ? `<span class="text-[11px] text-indigo-400 font-bold my-auto text-center">터치하여<br>투표!</span>` : ''}
-                          </div>
-
-                          <!-- 가로축 항목 (사진/이름) & 취소 버튼 -->
-                          <div class="mt-2 w-full text-center space-y-1">
-                            ${it.img ? `<img src="${it.img}" class="w-12 h-9 object-cover rounded-lg mx-auto border border-slate-200">` : ''}
-                            <div class="text-xs font-bold text-slate-700 truncate px-1" title="${it.label}">${it.label}</div>
-                            ${isBestCut ? `
-                              <div class="flex items-center justify-center gap-1 pt-0.5">
-                                <button onclick="unvoteToy('${it.id}')" class="w-6 h-6 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-xs">-</button>
-                                <button onclick="voteToy('${it.id}')" class="w-6 h-6 rounded-full bg-indigo-100 hover:bg-indigo-200 text-indigo-700 font-bold text-xs">+</button>
-                              </div>
-                            ` : ''}
-                          </div>
-                        </div>
-                      `).join('')}
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 오른쪽: 실시간 연동 표(Table) -->
-                <div class="lg:col-span-5 bg-white rounded-3xl border-2 border-slate-200 p-4 sm:p-5 shadow-sm">
-                  <div class="flex items-center justify-between mb-3">
-                    <h3 class="font-display text-lg text-slate-800">📋 실시간 정리 표</h3>
-                    <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">단위: ${gMeta.unit || '개'}</span>
-                  </div>
-                  <div class="overflow-hidden rounded-2xl border-2 border-slate-300">
-                    <table class="w-full text-sm sm:text-base">
-                      <thead class="bg-indigo-50 text-indigo-900">
-                        <tr>
-                          <th class="py-2.5 px-3 text-left border-b-2 border-r border-slate-300">항목</th>
-                          <th class="py-2.5 px-3 text-center border-b-2 border-slate-300 w-24">수량 (${gMeta.unit})</th>
-                        </tr>
-                      </thead>
-                      <tbody class="divide-y divide-slate-200">
-                        ${items.map(it => `
-                          <tr class="hover:bg-slate-50">
-                            <td class="py-2.5 px-3 font-bold text-slate-700 border-r border-slate-200">${it.label}</td>
-                            <td class="py-2.5 px-3 text-center font-display text-xl text-indigo-600">${it.count}</td>
-                          </tr>
-                        `).join('')}
-                      </tbody>
-                      <tfoot class="bg-amber-50 font-bold">
-                        <tr>
-                          <td class="py-3 px-3 text-amber-900 border-t-2 border-r border-slate-300">합계</td>
-                          <td class="py-3 px-3 text-center font-display text-2xl text-amber-700 border-t-2 border-slate-300">${total}</td>
-                        </tr>
-                      </tfoot>
-                    </table>
-                  </div>
-                </div>
-              </div>
-            `}
-          </div>
-        </div>
-      `;
-    }
-
-    async function setGraphMode(mode) {
-      state.graph.mode = mode;
-      SoundFX.click();
-      await saveState();
-      renderStep5(document.getElementById('stage-container'));
-    }
-
-    async function moveNextGroupDesk() {
-      state.activeGroup = (state.activeGroup % state.groupCount) + 1;
-      SoundFX.pop();
-      await saveState();
-      showToast(`${state.activeGroup}모둠 책상으로 이동했어요! 🏃`, 'info');
-      renderStep5(document.getElementById('stage-container'));
-    }
-
-    async function selectToy(toyId) {
-      state.graph.selectedToy = toyId;
-      SoundFX.click();
-      await saveState();
-      renderStep5(document.getElementById('stage-container'));
-    }
-
-    async function updateGraphMeta(field, value) {
-      if (state.graph.mode === 'bestcut') {
-        state.graph.groupGraphs[state.activeGroup][field] = value;
-      } else {
-        state.graph.seasonGraph[field] = value;
-      }
-      await saveState();
-    }
-
-    async function voteToy(photoId) {
-      const g = state.activeGroup;
-      const votes = state.graph.groupGraphs[g].votes;
-      if (!votes[photoId]) votes[photoId] = [];
-      if (votes[photoId].length >= 15) {
-        showToast('한 항목에 최대 15개까지 쌓을 수 있어요!', 'warn');
-        return;
-      }
-      const toy = TOYS.find(t => t.id === state.graph.selectedToy) || TOYS[0];
-      votes[photoId].push(toy.icon);
-      SoundFX.toy();
-      await saveState();
-      renderStep5(document.getElementById('stage-container'));
-    }
-
-    async function unvoteToy(photoId) {
-      const g = state.activeGroup;
-      const votes = state.graph.groupGraphs[g].votes;
-      if (votes[photoId] && votes[photoId].length > 0) {
-        votes[photoId].pop();
-        SoundFX.click();
-        await saveState();
-        renderStep5(document.getElementById('stage-container'));
-      }
-    }
-
-    /* =========================================================================
-       [6단계] IB 학습자상 성찰 & 생생 뉴스 발표 모드
-       ========================================================================= */
-    function renderStep6(container) {
-      container.innerHTML = `
-        <div class="space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <span class="inline-block px-3.5 py-1 rounded-full bg-purple-100 text-purple-800 font-bold text-xs mb-1">6단계 · 마무리 & 발표</span>
-              <h2 class="font-display text-2xl sm:text-3xl text-slate-800">📺 IB 학습자상 성찰 & 생생 뉴스 발표</h2>
-            </div>
-            <button onclick="openNewsMode()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 text-white font-display text-xl shadow-lg active:scale-95 transition flex items-center gap-2">
-              <span>📺</span>
-              <span>생생 뉴스 발표 모드 켜기</span>
-            </button>
-          </div>
-
-          <!-- 3가지 IB 학습자상 성찰 카드 -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            ${IB_PROFILES.map(p => {
-              const data = state.ib[p.key] || { stamped: false, text: '' };
-              return `
-                <div class="relative bg-gradient-to-br ${p.color} border-3 ${p.border} rounded-3xl p-5 shadow-sm flex flex-col justify-between gap-4">
-                  <div>
-                    <div class="flex items-center justify-between mb-2">
-                      <span class="text-4xl">${p.icon}</span>
-                      <button onclick="toggleIBStamp('${p.key}')"
-                        class="px-3.5 py-1.5 rounded-full text-xs font-bold shadow-sm transition active:scale-90 ${data.stamped ? 'bg-amber-400 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-amber-50'}">
-                        ${data.stamped ? '🏅 도장 쾅!' : '도장 찍기'}
-                      </button>
-                    </div>
-                    <h3 class="font-display text-2xl text-slate-800">${p.title}</h3>
-                    <div class="text-xs font-bold text-slate-500 mb-3">${p.en}</div>
-                    <p class="text-xs text-slate-600 leading-relaxed mb-3">${p.prompt}</p>
-                  </div>
-
-                  <textarea rows="3" oninput="updateIBText('${p.key}', this.value)"
-                    class="w-full p-3 rounded-2xl bg-white/90 border-2 border-white focus:border-indigo-400 outline-none text-sm font-medium resize-none shadow-inner"
-                    placeholder="오늘 나의 한 줄 성찰을 적어보세요!">${data.text}</textarea>
-
-                  ${data.stamped ? `
-                    <div class="pointer-events-none absolute top-14 right-4 w-20 h-20 rounded-full border-4 border-rose-500/80 bg-rose-50/80 flex flex-col items-center justify-center text-rose-600 font-display text-sm animate-stamp shadow">
-                      <span>참 잘했어요</span>
-                      <span class="text-lg">⭐</span>
-                    </div>
-                  ` : ''}
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    async function toggleIBStamp(key) {
-      state.ib[key].stamped = !state.ib[key].stamped;
-      if (state.ib[key].stamped) SoundFX.stamp(); else SoundFX.click();
-      await saveState();
-      renderStep6(document.getElementById('stage-container'));
-    }
-
-    async function updateIBText(key, val) {
-      state.ib[key].text = val;
-      await saveState();
-    }
-
-    /* =========================================================================
-       생생 뉴스 발표 모드 오버레이 & 인쇄
-       ========================================================================= */
-    function openNewsMode() {
-      SoundFX.success();
-      const overlay = document.getElementById('news-overlay');
-      const g = state.activeGroup;
-      const isBestCut = state.graph.mode === 'bestcut';
-      const gMeta = isBestCut ? state.graph.groupGraphs[g] : state.graph.seasonGraph;
-      const items = getCurrentGraphItems();
-      const total = items.reduce((s, i) => s + i.count, 0);
-      const bestPhotos = (state.groupBestCuts[g] || []).map(id => state.photos.find(p => p.id === id)).filter(Boolean);
-      const topItem = [...items].sort((a, b) => b.count - a.count)[0];
-
-      overlay.className = 'fixed inset-0 z-50 bg-gradient-to-br from-sky-900 via-indigo-950 to-slate-900 flex flex-col overflow-y-auto';
-      overlay.innerHTML = `
-        <!-- 뉴스 상단 방송국 헤더 -->
-        <div class="bg-gradient-to-r from-rose-500 via-pink-500 to-orange-400 text-white px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-lg">
-          <div class="flex items-center gap-3">
-            <span class="px-3 py-1 rounded-full bg-white text-rose-600 font-black text-sm tracking-wider animate-pulse shadow">LIVE</span>
-            <h1 class="font-display font-bold text-2xl sm:text-3xl tracking-wide">📺 우리 반 생생 기억 뉴스</h1>
-          </div>
-          <div class="no-print flex items-center gap-2">
-            <button onclick="window.print()" class="px-4 py-2 rounded-full bg-white/25 hover:bg-white/35 font-bold text-sm transition">🖨️ 인쇄 / PDF 저장</button>
-            <button onclick="closeNewsMode()" class="px-4 py-2 rounded-full bg-slate-900/50 hover:bg-slate-900 font-bold text-sm transition">✕ 발표 끝내기</button>
-          </div>
-        </div>
-
-        <!-- 뉴스 본문 콘텐츠 -->
-        <div class="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 space-y-6 text-white">
-          <!-- 헤드라인 -->
-          <div class="bg-slate-800/90 border-l-8 border-amber-400 rounded-2xl p-4 sm:p-5">
-            <div class="text-amber-400 text-xs font-bold uppercase tracking-wider mb-1">BREAKING MEMORY NEWS</div>
-            <div class="font-display text-2xl sm:text-3xl">
-              "${gMeta.title}" — 가장 많은 선택을 받은 기억은 <span class="text-amber-300">${topItem ? topItem.label : '우리의 추억'}</span> (${topItem ? topItem.count : 0}${gMeta.unit})!
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <!-- 왼쪽: 베스트 컷 갤러리 -->
-            <div class="lg:col-span-6 bg-white text-slate-800 rounded-3xl p-5 shadow-xl">
-              <h2 class="font-display text-xl text-indigo-900 mb-3">⭐ ${g}모둠 선정 베스트 컷</h2>
-              <div class="grid grid-cols-2 gap-3">
-                ${(bestPhotos.length ? bestPhotos : state.photos.slice(0, 4)).map(p => `
-                  <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
-                    <img src="${p.dataUrl}" class="w-full h-28 object-cover">
-                    <div class="p-2">
-                      <div class="font-bold text-xs truncate">${p.title}</div>
-                      ${p.memo ? `<div class="text-[11px] text-slate-500 line-clamp-1">${p.memo}</div>` : ''}
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-
-            <!-- 오른쪽: 완성된 표와 그래프 요약 -->
-            <div class="lg:col-span-6 bg-white text-slate-800 rounded-3xl p-5 shadow-xl space-y-4">
-              <h2 class="font-display text-xl text-indigo-900">📊 ${gMeta.title}</h2>
-              <div class="space-y-2.5">
-                ${items.map(it => {
-                  const pct = total > 0 ? Math.round((it.count / total) * 100) : 0;
-                  return `
-                    <div>
-                      <div class="flex justify-between text-sm font-bold mb-1">
-                        <span>${it.label}</span>
-                        <span class="text-indigo-600">${it.count}${gMeta.unit} (${pct}%)</span>
-                      </div>
-                      <div class="w-full h-7 bg-slate-100 rounded-xl overflow-hidden flex items-center px-2 gap-1">
-                        ${it.toyStack.slice(0, 12).map(ic => `<span class="text-lg">${ic}</span>`).join('')}
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-              <div class="text-right font-display text-lg text-amber-700 pt-2 border-t border-slate-200">
-                전체 합계: ${total}${gMeta.unit}
-              </div>
-            </div>
-          </div>
-
-          <!-- IB 학습자상 성찰 요약 -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            ${IB_PROFILES.map(p => {
-              const d = state.ib[p.key] || { stamped: false, text: '' };
-              return `
-                <div class="bg-slate-800 border border-slate-700 rounded-2xl p-4">
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="font-display text-lg text-amber-300">${p.icon} ${p.title}</span>
-                    ${d.stamped ? '<span class="text-xs px-2 py-0.5 rounded-full bg-rose-500 text-white font-bold">도장 완료 ⭐</span>' : ''}
-                  </div>
-                  <p class="text-sm text-slate-200">${d.text || '우리 반 모두 멋지게 참여했어요!'}</p>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-
-        <!-- 하단 뉴스 자막 티커 -->
-        <div class="no-print bg-amber-400 text-slate-900 py-2.5 overflow-hidden font-bold text-sm sm:text-base">
-          <div class="news-ticker">
-            📢 [우리 반 생생 기억 뉴스] 1년 동안 함께 웃고 자란 우리 반의 소중한 추억들을 사진과 표, 그래프로 멋지게 정리했습니다! · 오늘의 베스트 컷과 성찰 이야기를 친구들과 함께 나누어 보아요! ✨
-          </div>
-        </div>
-      `;
-
-      overlay.classList.remove('hidden');
-      overlay.classList.add('flex');
-    }
-
-    function closeNewsMode() {
-      const overlay = document.getElementById('news-overlay');
-      overlay.classList.add('hidden');
-      overlay.classList.remove('flex');
-    }
-
-    /* =========================================================================
-       10. 앱 초기화 실행
-       ========================================================================= */
-    window.addEventListener('DOMContentLoaded', async () => {
-      await loadState();
-      initPhotoDropzone();
-      renderStepNav();
-      renderCurrentStep();
-    });
+      // Initialize
+      initTheme();
+      loadData();
+      renderAll();
+    })();
   </script>
 </body>
 </html>
