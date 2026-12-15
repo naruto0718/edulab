@@ -11,7 +11,7 @@
   <meta id="meta-og-title" property="og:title" content="흥부쌤의 교육LAB | 교실에서 바로 쓰는 교육용 웹앱 모음" />
   <meta id="meta-og-description" property="og:description" content="교육연극 활동 모음, 우리 반 1년 신문 기사 만들기 등 수업과 학급 운영에 바로 활용하는 웹앱 허브입니다." />
   <meta id="meta-og-url" property="og:url" content="https://edulab-rust.vercel.app/" />
-  <meta id="meta-og-image" property="og:image" content="https://edulab-rust.vercel.app/og-image.png2" />
+  <meta id="meta-og-image" property="og:image" content="https://edulab-rust.vercel.app/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
@@ -2008,7 +2008,7 @@
       function syncOgMetaTags(targetDoc) {
         const { ogSiteName, ogTitle, ogDesc, ogUrl, ogImage } = resolveEffectiveOgValues();
         const setMeta = (id, val) => {
-          const el = targetDoc.getElementById(id);
+          const el = targetDoc.querySelector(`#${id}`);
           if (el) el.setAttribute('content', val);
         };
         setMeta('meta-og-site-name', ogSiteName);
@@ -2145,6 +2145,11 @@
               ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/90 dark:bg-[#231F30]/90 text-[#9D4E76] dark:text-[#F8B8D8] shadow-xs">${escapeHtml(app.badge)}</span>`
               : '';
             const tagsHtml = (app.tags || [])
+              .map(
+                (tag) =>
+                  `<span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#${escapeHtml(tag)}</span>`
+              )
+              .join('');
             const isSampleUrl = /^https?:\/\/example\.com(\/|$)/i.test(safeUrl);
             const sampleUrlWarning = isSampleUrl
               ? `<div class="mt-2 px-2.5 py-1 rounded-lg bg-[#FEF3C7] dark:bg-[#4A3D1C] text-[#92400E] dark:text-[#FDE68A] text-[11px] font-semibold text-center">⚠️ 샘플 주소(example.com)입니다. 수정 버튼으로 실제 주소를 입력해 주세요.</div>`
@@ -2435,6 +2440,7 @@
             '#change-password-modal',
             '#manage-banner',
             '#admin-export-card',
+            '#btn-edit-profile-card',
           ].forEach((sel) => {
             const node = docClone.querySelector(sel);
             if (node) {
@@ -2443,14 +2449,19 @@
             }
           });
 
+          const clonedOgImg = docClone.querySelector('#preview-og-img');
+          if (clonedOgImg && String(clonedOgImg.getAttribute('src') || '').startsWith('blob:')) {
+            clonedOgImg.setAttribute('src', './og-image.jpg?v=2');
+          }
+
           let htmlString = '<!DOCTYPE html>\n' + docClone.outerHTML;
 
-          const startMarker = '/* __INITIAL_DATA_START__ */';
-          const endMarker = '/* __INITIAL_DATA_END__ */';
+          const startMarker = '/* ' + '__INITIAL_DATA_START__' + ' */';
+          const endMarker = '/* ' + '__INITIAL_DATA_END__' + ' */';
           const startIdx = htmlString.indexOf(startMarker);
           const endIdx = htmlString.indexOf(endMarker);
 
-          if (startIdx !== -1 && endIdx !== -1) {
+          if (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx) {
             const serialized = JSON.stringify(exportData, null, 2).replace(/<\/script>/gi, '<\\/script>');
             const replacement = `${startMarker}\n      const INITIAL_DATA = ${serialized};\n      ${endMarker}`;
             htmlString =
