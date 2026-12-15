@@ -145,6 +145,9 @@
     }
 
     /* 몰입형 배경 위 반투명 글래스 카드 (파스텔 브라우저 창 스타일) */
+    a, button, .browser-card {
+      touch-action: manipulation;
+    }
     .browser-card {
       background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(14px);
@@ -154,12 +157,19 @@
         0 12px 28px -10px rgba(148, 122, 184, 0.18),
         0 4px 12px -4px rgba(244, 175, 208, 0.14);
     }
-    .browser-card:hover {
-      background: rgba(255, 255, 255, 0.92);
-      box-shadow:
-        0 20px 38px -12px rgba(148, 122, 184, 0.28),
-        0 8px 18px -6px rgba(167, 212, 255, 0.24);
-      border-color: #FFFFFF;
+    @media (hover: hover) and (pointer: fine) {
+      .browser-card:hover {
+        background: rgba(255, 255, 255, 0.92);
+        transform: translateY(-6px);
+        box-shadow:
+          0 20px 38px -12px rgba(148, 122, 184, 0.28),
+          0 8px 18px -6px rgba(167, 212, 255, 0.24);
+        border-color: #FFFFFF;
+      }
+      html.dark .browser-card:hover {
+        background: rgba(41, 35, 58, 0.9);
+        border-color: rgba(244, 179, 213, 0.35);
+      }
     }
     html.dark .browser-card {
       background: rgba(34, 29, 49, 0.80);
@@ -1318,6 +1328,7 @@
 
       /* __INITIAL_DATA_START__ */
       const INITIAL_DATA = {
+        dataVersion: 1,
         // 초기 비밀번호 '1234'의 SHA-256 해시값
         adminPasswordHash: '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4',
         profile: {
@@ -1575,6 +1586,25 @@
           .replace(/'/g, '&#39;');
       }
 
+      // 모바일 또는 인앱 브라우저(카카오톡·네이버·인스타 등) 판별
+      // 모바일/인앱 브라우저에서는 target="_blank" 팝업이 차단되는 경우가 많아 현재 탭으로 바로 이동
+      function isMobileOrInApp() {
+        const ua = navigator.userAgent || '';
+        const isInApp = /KAKAOTALK|NAVER|Line|Instagram|FBAN|FBAV|DaumApps|Whale|wv/i.test(ua);
+        const isMobileUa = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+        const isCoarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        return isInApp || isMobileUa || isCoarsePointer;
+      }
+
+      // 웹앱 URL 정규화 (앞뒤 공백 제거 및 프로토콜 자동 보정)
+      function normalizeAppUrl(rawUrl) {
+        const trimmed = String(rawUrl || '').trim();
+        if (!trimmed) return '#';
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        if (trimmed.startsWith('//')) return 'https:' + trimmed;
+        return 'https://' + trimmed;
+      }
+
       function clamp(val, min, max) {
         return Math.min(max, Math.max(min, val));
       }
@@ -1808,6 +1838,12 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return;
           const parsed = JSON.parse(raw);
+          // 새로 배포된 index.html의 데이터 버전이 더 최신이면 배포 데이터를 우선 반영
+          const deployedVersion = Number(INITIAL_DATA.dataVersion || 0);
+          const localVersion = Number(parsed.dataVersion || 0);
+          if (deployedVersion > localVersion) {
+            return;
+          }
           if (parsed.adminPasswordHash) {
             state.adminPasswordHash = parsed.adminPasswordHash;
           }
@@ -1825,6 +1861,7 @@
       function saveData() {
         try {
           const payload = {
+            dataVersion: Math.max(Date.now(), Number(INITIAL_DATA.dataVersion || 0)),
             adminPasswordHash: state.adminPasswordHash,
             profile: state.profile,
             apps: state.apps,
@@ -2096,10 +2133,14 @@
         }
 
         els.emptyState.classList.add('hidden');
+        const useNewTab = !isMobileOrInApp();
+        const linkTargetAttrs = useNewTab ? 'target="_blank" rel="noopener noreferrer"' : '';
+
         els.appGrid.innerHTML = filtered
           .map((app) => {
             const colorKey = app.color || CATEGORY_COLOR_MAP[app.category] || 'pink';
             const preset = COLOR_PRESETS[colorKey] || COLOR_PRESETS.pink;
+            const safeUrl = normalizeAppUrl(app.url);
             const badgeHtml = app.badge
               ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/90 dark:bg-[#231F30]/90 text-[#9D4E76] dark:text-[#F8B8D8] shadow-xs">${escapeHtml(app.badge)}</span>`
               : '';
@@ -2133,51 +2174,56 @@
               `
               : '';
 
-            return `
-              <article class="browser-card group rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5">
-                <!-- Cute Pastel Browser Window Top Bar -->
-                <div>
-                  <div class="${preset.topBar} px-4 py-2.5 border-b flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-1.5">
-                      <span class="w-2.5 h-2.5 rounded-full bg-[#FF9EB5]"></span>
-                      <span class="w-2.5 h-2.5 rounded-full bg-[#FFE082]"></span>
-                      <span class="w-2.5 h-2.5 rounded-full bg-[#8CE0B8]"></span>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                      ${badgeHtml}
-                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${preset.catBg}">
-                        ${escapeHtml(app.category || '기타')}
-                      </span>
-                    </div>
-                  </div>
-
-                  <!-- Window Body -->
-                  <div class="p-5 sm:p-6">
-                    <div class="flex items-center gap-3.5">
-                      <div class="w-12 h-12 rounded-2xl ${preset.iconBg} border border-white/80 dark:border-white/10 flex items-center justify-center text-2xl shadow-sm shrink-0 group-hover:scale-105 transition-transform">
-                        ${escapeHtml(app.icon || '✨')}
-                      </div>
-                      <h3 class="text-lg font-bold text-cotton-plum dark:text-[#FAF7FF] group-hover:text-[#7E4EA1] dark:group-hover:text-[#DFC2FF] transition-colors leading-snug">
-                        ${escapeHtml(app.title)}
-                      </h3>
-                    </div>
-
-                    <p class="mt-3 text-sm text-cotton-muted dark:text-[#C5BCD6] leading-relaxed line-clamp-2 min-h-[2.6rem]">
-                      ${escapeHtml(app.description)}
-                    </p>
-
-                    <!-- Tags -->
-                    ${tagsHtml ? `<div class="mt-3 flex flex-wrap gap-1.5">${tagsHtml}</div>` : ''}
-                  </div>
+            const bodyInnerHtml = `
+              <div class="${preset.topBar} px-4 py-2.5 border-b flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FF9EB5]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FFE082]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#8CE0B8]"></span>
                 </div>
+                <div class="flex items-center gap-1.5">
+                  ${badgeHtml}
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${preset.catBg}">
+                    ${escapeHtml(app.category || '기타')}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Window Body -->
+              <div class="p-5 sm:p-6">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-2xl ${preset.iconBg} border border-white/80 dark:border-white/10 flex items-center justify-center text-2xl shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                    ${escapeHtml(app.icon || '✨')}
+                  </div>
+                  <h3 class="text-lg font-bold text-cotton-plum dark:text-[#FAF7FF] group-hover:text-[#7E4EA1] dark:group-hover:text-[#DFC2FF] transition-colors leading-snug">
+                    ${escapeHtml(app.title)}
+                  </h3>
+                </div>
+
+                <p class="mt-3 text-sm text-cotton-muted dark:text-[#C5BCD6] leading-relaxed line-clamp-2 min-h-[2.6rem]">
+                  ${escapeHtml(app.description)}
+                </p>
+
+                <!-- Tags -->
+                ${tagsHtml ? `<div class="mt-3 flex flex-wrap gap-1.5">${tagsHtml}</div>` : ''}
+              </div>
+            `;
+
+            const cardTopSection = state.manageMode
+              ? `<div>${bodyInnerHtml}</div>`
+              : `<a href="${escapeHtml(safeUrl)}" ${linkTargetAttrs} class="block text-left no-underline cursor-pointer">${bodyInnerHtml}</a>`;
+
+            return `
+              <article class="browser-card group rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300">
+                <!-- Cute Pastel Browser Window Top Bar & Body -->
+                ${cardTopSection}
 
                 <!-- Card Bottom: START Launch Button & Admin Controls -->
                 <div class="px-5 pb-5 sm:px-6 sm:pb-6">
                   <a
-                    href="${escapeHtml(app.url)}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-cotton w-full py-2.5 px-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition-all"
+                    href="${escapeHtml(safeUrl)}"
+                    ${linkTargetAttrs}
+                    class="btn-cotton w-full py-2.5 px-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition-all cursor-pointer select-none"
                   >
                     <span>START! 실행하기</span>
                     <span class="text-xs">↗</span>
@@ -2371,6 +2417,7 @@
       function exportStandaloneHtml() {
         try {
           const exportData = {
+            dataVersion: Date.now(),
             adminPasswordHash: state.adminPasswordHash,
             profile: state.profile,
             apps: state.apps,
@@ -2534,32 +2581,32 @@
       });
 
       els.appForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const id = els.appId.value;
-        const tags = els.appTags.value
-          .split(',')
-          .map((t) => t.trim())
-          .filter(Boolean);
-
+        const normalizedUrl = normalizeAppUrl(els.appUrl.value);
         const appData = {
           id: id || 'app-' + Date.now(),
           title: els.appTitle.value.trim(),
           icon: els.appIcon.value.trim() || '✨',
           description: els.appDesc.value.trim(),
-          url: els.appUrl.value.trim(),
+          url: normalizedUrl,
           category: els.appCategory.value,
           badge: els.appBadge.value,
           color: els.appColor.value || 'pink',
           tags,
         };
 
+        if (/^https?:\/\/(localhost|127\.0\.0\.1)/i.test(normalizedUrl)) {
+          showToast('주의: localhost 주소는 PC에서만 열리고 모바일에서는 접속되지 않습니다.', '⚠️');
+        } else if (id) {
+          showToast('웹앱 정보가 수정되었습니다.');
+        } else {
+          showToast('새 웹앱이 등록되었습니다.', '🎉');
+        }
+
         if (id) {
           const idx = state.apps.findIndex((a) => a.id === id);
           if (idx !== -1) state.apps[idx] = appData;
-          showToast('웹앱 정보가 수정되었습니다.');
         } else {
           state.apps.unshift(appData);
-          showToast('새 웹앱이 등록되었습니다.', '🎉');
         }
 
         saveData();
