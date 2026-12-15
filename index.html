@@ -11,7 +11,7 @@
   <meta id="meta-og-title" property="og:title" content="흥부쌤의 교육LAB | 교실에서 바로 쓰는 교육용 웹앱 모음" />
   <meta id="meta-og-description" property="og:description" content="교육연극 활동 모음, 우리 반 1년 신문 기사 만들기 등 수업과 학급 운영에 바로 활용하는 웹앱 허브입니다." />
   <meta id="meta-og-url" property="og:url" content="https://edulab-rust.vercel.app/" />
-  <meta id="meta-og-image" property="og:image" content="https://edulab-rust.vercel.app/og-image.png" />
+  <meta id="meta-og-image" property="og:image" content="https://edulab-rust.vercel.app/og-image.png2" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
@@ -427,7 +427,7 @@
           type="button"
           class="px-3 py-1.5 rounded-xl bg-[#E0F2FE] dark:bg-[#1E3A52] border border-[#BAE6FD] dark:border-[#356C91] text-[#285E82] dark:text-[#A5D8FF] hover:brightness-95 font-bold text-xs transition-all"
         >
-          📥 GitHub Pages용 index.html 다운로드
+          📥 배포용 index.html 다운로드
         </button>
         <button
           id="btn-lock-admin"
@@ -1328,7 +1328,7 @@
 
       /* __INITIAL_DATA_START__ */
       const INITIAL_DATA = {
-        dataVersion: 1,
+        dataVersion: 0,
         // 초기 비밀번호 '1234'의 SHA-256 해시값
         adminPasswordHash: '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4',
         profile: {
@@ -1838,10 +1838,10 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return;
           const parsed = JSON.parse(raw);
-          // 새로 배포된 index.html의 데이터 버전이 더 최신이면 배포 데이터를 우선 반영
+          // 사용자가 직접 내보내어 배포한 최신 버전(dataVersion > 0)인 경우에만 배포 데이터를 우선 반영
           const deployedVersion = Number(INITIAL_DATA.dataVersion || 0);
           const localVersion = Number(parsed.dataVersion || 0);
-          if (deployedVersion > localVersion) {
+          if (deployedVersion > 0 && deployedVersion > localVersion) {
             return;
           }
           if (parsed.adminPasswordHash) {
@@ -2145,14 +2145,14 @@
               ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/90 dark:bg-[#231F30]/90 text-[#9D4E76] dark:text-[#F8B8D8] shadow-xs">${escapeHtml(app.badge)}</span>`
               : '';
             const tagsHtml = (app.tags || [])
-              .map(
-                (tag) =>
-                  `<span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-white/75 dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#${escapeHtml(tag)}</span>`
-              )
-              .join('');
+            const isSampleUrl = /^https?:\/\/example\.com(\/|$)/i.test(safeUrl);
+            const sampleUrlWarning = isSampleUrl
+              ? `<div class="mt-2 px-2.5 py-1 rounded-lg bg-[#FEF3C7] dark:bg-[#4A3D1C] text-[#92400E] dark:text-[#FDE68A] text-[11px] font-semibold text-center">⚠️ 샘플 주소(example.com)입니다. 수정 버튼으로 실제 주소를 입력해 주세요.</div>`
+              : '';
 
             const manageControls = state.manageMode
               ? `
+                ${sampleUrlWarning}
                 <div class="mt-2.5 pt-2.5 border-t border-[#EFE5F8] dark:border-white/10 flex items-center gap-2">
                   <button
                     type="button"
@@ -2581,6 +2581,12 @@
       });
 
       els.appForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = els.appId.value;
+        const tags = els.appTags.value
+          .split(',')
+          .map((t) => t.trim())
+          .filter(Boolean);
         const normalizedUrl = normalizeAppUrl(els.appUrl.value);
         const appData = {
           id: id || 'app-' + Date.now(),
