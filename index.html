@@ -247,6 +247,21 @@
       animation: shake 0.35s ease-in-out;
     }
 
+    /* 관리자 모드 카드 순서 변경(드래그 앤 드롭) 시각 효과 */
+    .card-dragging {
+      opacity: 0.45;
+      transform: scale(0.97);
+    }
+    .card-drag-over {
+      outline: 2.5px dashed #D98BB5;
+      outline-offset: 3px;
+      box-shadow: 0 0 0 6px rgba(245, 163, 199, 0.22);
+    }
+    html.dark .card-drag-over {
+      outline-color: #F8B8D8;
+      box-shadow: 0 0 0 6px rgba(248, 184, 216, 0.18);
+    }
+
     .line-clamp-2 {
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -390,7 +405,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-[#83395F] dark:text-[#F7C6DF]">
       <div class="flex items-center gap-2">
         <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#FCE7F3] dark:bg-[#522D48] text-[#9D4E76] dark:text-[#F9D5E8] text-xs font-bold">🔓</span>
-        <span><strong>관리자 모드</strong> 활성화됨</span>
+        <span><strong>관리자 모드</strong> 활성화됨 <span class="hidden sm:inline text-xs opacity-80">· 카드 드래그 또는 ◀ ▶ 버튼으로 순서 변경</span></span>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <button
@@ -1556,6 +1571,7 @@
       let toastTimer = null;
       let pendingConfirmCallback = null;
       let editingCategoryName = null;
+      let draggedAppId = null;
 
       // Temporary state while editing profile photo crop & preview
       const cropDraft = {
@@ -2333,9 +2349,9 @@
           : state.categories[0] || '';
       }
 
-      function renderApps() {
+      function getFilteredApps() {
         const query = state.searchQuery.trim().toLowerCase();
-        const filtered = state.apps.filter((app) => {
+        return state.apps.filter((app) => {
           const matchCategory =
             state.selectedCategory === '전체' || app.category === state.selectedCategory;
           if (!matchCategory) return false;
@@ -2350,6 +2366,42 @@
             .toLowerCase();
           return haystack.includes(query);
         });
+      }
+
+      function moveAppOrder(appId, direction) {
+        const visibleApps = getFilteredApps();
+        const visibleIdx = visibleApps.findIndex((a) => a.id === appId);
+        if (visibleIdx === -1) return;
+
+        const targetVisibleIdx = direction === 'prev' ? visibleIdx - 1 : visibleIdx + 1;
+        if (targetVisibleIdx < 0 || targetVisibleIdx >= visibleApps.length) return;
+
+        const targetApp = visibleApps[targetVisibleIdx];
+        const fromIdx = state.apps.findIndex((a) => a.id === appId);
+        const toIdx = state.apps.findIndex((a) => a.id === targetApp.id);
+        if (fromIdx === -1 || toIdx === -1 || fromIdx === toIdx) return;
+
+        const [moved] = state.apps.splice(fromIdx, 1);
+        state.apps.splice(toIdx, 0, moved);
+        saveData();
+        renderApps();
+      }
+
+      function reorderAppByDrop(sourceId, targetId) {
+        if (!sourceId || !targetId || sourceId === targetId) return;
+        const fromIdx = state.apps.findIndex((a) => a.id === sourceId);
+        const toIdx = state.apps.findIndex((a) => a.id === targetId);
+        if (fromIdx === -1 || toIdx === -1 || fromIdx === toIdx) return;
+
+        const [moved] = state.apps.splice(fromIdx, 1);
+        state.apps.splice(toIdx, 0, moved);
+        saveData();
+        renderApps();
+        showToast('웹앱 순서가 변경되었습니다.', '↕️');
+      }
+
+      function renderApps() {
+        const filtered = getFilteredApps();
 
         if (filtered.length === 0) {
           els.appGrid.innerHTML = '';
@@ -2362,7 +2414,7 @@
         const linkTargetAttrs = useNewTab ? 'target="_blank" rel="noopener noreferrer"' : '';
 
         els.appGrid.innerHTML = filtered
-          .map((app) => {
+          .map((app, visibleIdx) => {
             const colorKey = app.color || CATEGORY_COLOR_MAP[app.category] || 'pink';
             const preset = COLOR_PRESETS[colorKey] || COLOR_PRESETS.pink;
             const safeUrl = normalizeAppUrl(app.url);
@@ -2380,26 +2432,58 @@
               ? `<div class="mt-2 px-2.5 py-1 rounded-lg bg-[#FEF3C7] dark:bg-[#4A3D1C] text-[#92400E] dark:text-[#FDE68A] text-[11px] font-semibold text-center">⚠️ 샘플 주소(example.com)입니다. 수정 버튼으로 실제 주소를 입력해 주세요.</div>`
               : '';
 
+            const isFirst = visibleIdx === 0;
+            const isLast = visibleIdx === filtered.length - 1;
             const manageControls = state.manageMode
               ? `
                 ${sampleUrlWarning}
-                <div class="mt-2.5 pt-2.5 border-t border-[#EFE5F8] dark:border-white/10 flex items-center gap-2">
-                  <button
-                    type="button"
-                    data-action="edit"
-                    data-id="${escapeHtml(app.id)}"
-                    class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#F5EEFB] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 transition-colors"
-                  >
-                    ✏️ 수정
-                  </button>
-                  <button
-                    type="button"
-                    data-action="delete"
-                    data-id="${escapeHtml(app.id)}"
-                    class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#FCE7F3] dark:bg-[#42283C] text-[#9D4E76] dark:text-[#F8B8D8] hover:brightness-95 transition-all"
-                  >
-                    🗑️ 삭제
-                  </button>
+                <div class="mt-2.5 pt-2.5 border-t border-[#EFE5F8] dark:border-white/10 space-y-2">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <button
+                      type="button"
+                      data-action="move-prev"
+                      data-id="${escapeHtml(app.id)}"
+                      ${isFirst ? 'disabled' : ''}
+                      title="앞으로 이동"
+                      class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#F7F1FC] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
+                    >
+                      ◀ 앞
+                    </button>
+                    <span
+                      class="flex-1 text-center text-[11px] font-semibold text-cotton-muted dark:text-[#B9AFCB] select-none cursor-grab active:cursor-grabbing"
+                      title="카드를 드래그해서 순서를 바꿀 수 있어요"
+                    >
+                      ⋮⋮ 순서 ${visibleIdx + 1} / ${filtered.length}
+                    </span>
+                    <button
+                      type="button"
+                      data-action="move-next"
+                      data-id="${escapeHtml(app.id)}"
+                      ${isLast ? 'disabled' : ''}
+                      title="뒤로 이동"
+                      class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#F7F1FC] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
+                    >
+                      뒤 ▶
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button
+                      type="button"
+                      data-action="edit"
+                      data-id="${escapeHtml(app.id)}"
+                      class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#F5EEFB] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 transition-colors"
+                    >
+                      ✏️ 수정
+                    </button>
+                    <button
+                      type="button"
+                      data-action="delete"
+                      data-id="${escapeHtml(app.id)}"
+                      class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#FCE7F3] dark:bg-[#42283C] text-[#9D4E76] dark:text-[#F8B8D8] hover:brightness-95 transition-all"
+                    >
+                      🗑️ 삭제
+                    </button>
+                  </div>
                 </div>
               `
               : '';
@@ -2444,7 +2528,11 @@
               : `<a href="${escapeHtml(safeUrl)}" ${linkTargetAttrs} class="block text-left no-underline cursor-pointer">${bodyInnerHtml}</a>`;
 
             return `
-              <article class="browser-card group rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300">
+              <article
+                data-app-id="${escapeHtml(app.id)}"
+                ${state.manageMode ? 'draggable="true"' : ''}
+                class="browser-card group rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 ${state.manageMode ? 'cursor-grab active:cursor-grabbing' : ''}"
+              >
                 <!-- Cute Pastel Browser Window Top Bar & Body -->
                 ${cardTopSection}
 
@@ -3171,7 +3259,7 @@
           icon: els.appIcon.value.trim() || '✨',
           description: els.appDesc.value.trim(),
           url: normalizedUrl,
-          category: els.appCategory.value,
+          category: els.appCategory.value || state.categories[0] || '기타',
           badge: els.appBadge.value,
           color: els.appColor.value || 'pink',
           tags,
@@ -3197,6 +3285,7 @@
         renderAll();
       });
 
+      // Category filter clicks
       els.categoryFilters.addEventListener('click', (e) => {
         const manageBtn = e.target.closest('button[data-action="open-category-modal"]');
         if (manageBtn) {
@@ -3234,12 +3323,24 @@
         renderApps();
       });
 
-      // Card Edit / Delete actions
+      // Card Reorder / Edit / Delete actions
       els.appGrid.addEventListener('click', (e) => {
         const btn = e.target.closest('button[data-action]');
-        if (!btn) return;
+        if (!btn || btn.disabled) return;
         const action = btn.dataset.action;
         const id = btn.dataset.id;
+
+        if (action === 'move-prev') {
+          moveAppOrder(id, 'prev');
+          showToast('앞으로 이동했습니다.', '◀');
+          return;
+        }
+        if (action === 'move-next') {
+          moveAppOrder(id, 'next');
+          showToast('뒤로 이동했습니다.', '▶');
+          return;
+        }
+
         const targetApp = state.apps.find((a) => a.id === id);
         if (!targetApp) return;
 
@@ -3257,6 +3358,59 @@
             }
           );
         }
+      });
+
+      // Drag-and-Drop Reordering for App Cards in Admin Mode
+      els.appGrid.addEventListener('dragstart', (e) => {
+        if (!state.manageMode) return;
+        const card = e.target.closest('article[data-app-id]');
+        if (!card) return;
+        draggedAppId = card.dataset.appId;
+        card.classList.add('card-dragging');
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', draggedAppId);
+        }
+      });
+
+      els.appGrid.addEventListener('dragover', (e) => {
+        if (!state.manageMode || !draggedAppId) return;
+        const card = e.target.closest('article[data-app-id]');
+        if (!card || card.dataset.appId === draggedAppId) return;
+        e.preventDefault();
+        if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+        els.appGrid.querySelectorAll('.card-drag-over').forEach((el) => {
+          if (el !== card) el.classList.remove('card-drag-over');
+        });
+        card.classList.add('card-drag-over');
+      });
+
+      els.appGrid.addEventListener('dragleave', (e) => {
+        const card = e.target.closest('article[data-app-id]');
+        if (card && !card.contains(e.relatedTarget)) {
+          card.classList.remove('card-drag-over');
+        }
+      });
+
+      els.appGrid.addEventListener('drop', (e) => {
+        if (!state.manageMode || !draggedAppId) return;
+        const card = e.target.closest('article[data-app-id]');
+        if (!card) return;
+        e.preventDefault();
+        const targetId = card.dataset.appId;
+        els.appGrid.querySelectorAll('.card-drag-over, .card-dragging').forEach((el) => {
+          el.classList.remove('card-drag-over', 'card-dragging');
+        });
+        const sourceId = draggedAppId;
+        draggedAppId = null;
+        reorderAppByDrop(sourceId, targetId);
+      });
+
+      els.appGrid.addEventListener('dragend', () => {
+        draggedAppId = null;
+        els.appGrid.querySelectorAll('.card-drag-over, .card-dragging').forEach((el) => {
+          el.classList.remove('card-drag-over', 'card-dragging');
+        });
       });
 
       // Profile Modal & Interactive Crop/Zoom/Preview Events
