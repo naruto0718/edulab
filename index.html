@@ -1,30 +1,29 @@
 <!DOCTYPE html>
-<html lang="ko" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="ko" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>흥부쌤의 교육LAB</title>
 
   <!-- Open Graph (카카오톡, 페이스북, 블로그 등 공유 미리보기) -->
-  <meta property="og:type" content="website" />
-  <meta id="meta-og-site-name" property="og:site_name" content="흥부쌤의 교육LAB" />
-  <meta id="meta-og-title" property="og:title" content="흥부쌤의 교육LAB | 교실에서 바로 쓰는 교육용 웹앱 모음" />
-  <meta id="meta-og-description" property="og:description" content="교실에서 바로 쓰는 교육용 웹앱 모음집 · 수업과 학급 운영을 즐겁게 만드는 작은 실험실입니다." />
-  <meta id="meta-og-url" property="og:url" content="https://edulab-rust.vercel.app/" />
-  <meta id="meta-og-image" property="og:image" content="https://edulab-rust.vercel.app/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="website">
+  <meta id="meta-og-site-name" property="og:site_name" content="흥부쌤의 교육LAB">
+  <meta id="meta-og-title" property="og:title" content="흥부쌤의 교육LAB | 교실에서 바로 쓰는 교육용 웹앱 모음">
+  <meta id="meta-og-description" property="og:description" content="교실에서 바로 쓰는 교육용 웹앱 모음집 · 수업과 학급 운영을 즐겁게 만드는 작은 실험실입니다.">
+  <meta id="meta-og-url" property="og:url" content="https://edulab-rust.vercel.app/">
+  <meta id="meta-og-image" property="og:image" content="https://edulab-rust.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
   <!-- Twitter / X 공유 미리보기 -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta id="meta-twitter-title" name="twitter:title" content="흥부쌤의 교육LAB | 교실에서 바로 쓰는 교육용 웹앱 모음" />
-  <meta id="meta-twitter-description" name="twitter:description" content="교실에서 바로 쓰는 교육용 웹앱 모음집 · 수업과 학급 운영을 즐겁게 만드는 작은 실험실입니다." />
-  <meta id="meta-twitter-image" name="twitter:image" content="https://edulab-rust.vercel.app/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image">
+  <meta id="meta-twitter-title" name="twitter:title" content="흥부쌤의 교육LAB | 교실에서 바로 쓰는 교육용 웹앱 모음">
+  <meta id="meta-twitter-description" name="twitter:description" content="교실에서 바로 쓰는 교육용 웹앱 모음집 · 수업과 학급 운영을 즐겁게 만드는 작은 실험실입니다.">
+  <meta id="meta-twitter-image" name="twitter:image" content="https://edulab-rust.vercel.app/og-image.png">
 
   <!-- Noto Sans KR Webfont (본문용) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -301,56 +300,47 @@
     <svg class="animate-float-slow absolute top-20 left-[4%] w-16 h-16 sm:w-20 sm:h-20 opacity-75 dark:opacity-35" viewBox="0 0 100 100">
       <defs>
         <radialGradient id="bubbleGrad1" cx="32%" cy="30%" r="68%">
-          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
-          <stop offset="45%" stop-color="#FCE7F3" stop-opacity="0.45" />
-          <stop offset="78%" stop-color="#BAE6FD" stop-opacity="0.55" />
-          <stop offset="100%" stop-color="#DDD6FE" stop-opacity="0.8" />
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"></stop>
+          <stop offset="45%" stop-color="#FCE7F3" stop-opacity="0.45"></stop>
+          <stop offset="78%" stop-color="#BAE6FD" stop-opacity="0.55"></stop>
+          <stop offset="100%" stop-color="#DDD6FE" stop-opacity="0.8"></stop>
         </radialGradient>
       </defs>
-      <circle cx="50" cy="50" r="44" fill="url(#bubbleGrad1)" stroke="#FFFFFF" stroke-width="2" />
-      <ellipse cx="34" cy="30" rx="11" ry="6" transform="rotate(-32 34 30)" fill="#FFFFFF" opacity="0.85" />
-      <circle cx="25" cy="44" r="3.5" fill="#FFFFFF" opacity="0.7" />
+      <circle cx="50" cy="50" r="44" fill="url(#bubbleGrad1)" stroke="#FFFFFF" stroke-width="2"></circle>
+      <ellipse cx="34" cy="30" rx="11" ry="6" transform="rotate(-32 34 30)" fill="#FFFFFF" opacity="0.85"></ellipse>
+      <circle cx="25" cy="44" r="3.5" fill="#FFFFFF" opacity="0.7"></circle>
     </svg>
 
     <svg class="animate-float-reverse absolute top-28 right-[6%] w-12 h-12 sm:w-16 sm:h-16 opacity-70 dark:opacity-30" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="44" fill="url(#bubbleGrad1)" stroke="#FFFFFF" stroke-width="2" />
-      <ellipse cx="34" cy="30" rx="10" ry="5.5" transform="rotate(-32 34 30)" fill="#FFFFFF" opacity="0.85" />
+      <circle cx="50" cy="50" r="44" fill="url(#bubbleGrad1)" stroke="#FFFFFF" stroke-width="2"></circle>
+      <ellipse cx="34" cy="30" rx="10" ry="5.5" transform="rotate(-32 34 30)" fill="#FFFFFF" opacity="0.85"></ellipse>
     </svg>
 
     <svg class="animate-float-slow absolute bottom-28 left-[5%] w-14 h-14 sm:w-20 sm:h-20 opacity-65 dark:opacity-25" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="44" fill="url(#bubbleGrad1)" stroke="#FFFFFF" stroke-width="2" />
-      <ellipse cx="34" cy="30" rx="11" ry="6" transform="rotate(-32 34 30)" fill="#FFFFFF" opacity="0.85" />
+      <circle cx="50" cy="50" r="44" fill="url(#bubbleGrad1)" stroke="#FFFFFF" stroke-width="2"></circle>
+      <ellipse cx="34" cy="30" rx="11" ry="6" transform="rotate(-32 34 30)" fill="#FFFFFF" opacity="0.85"></ellipse>
     </svg>
 
     <!-- 반짝이는 별 & 색종이 리본 장식 -->
     <svg class="absolute inset-0 w-full h-full opacity-70 dark:opacity-30" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-      <path d="M190 140 L195 153 L208 158 L195 163 L190 176 L185 163 L172 158 L185 153 Z" fill="#FDE047" />
-      <path d="M1240 165 L1244 175 L1254 179 L1244 183 L1240 193 L1236 183 L1226 179 L1236 175 Z" fill="#F9A8D4" />
-      <path d="M740 110 L743 118 L751 121 L743 124 L740 132 L737 124 L729 121 L737 118 Z" fill="#93C5FD" />
-      <path d="M140 620 L144 630 L154 634 L144 638 L140 648 L136 638 L126 634 L136 630 Z" fill="#C4B5FD" />
-      <rect x="290" y="95" width="14" height="8" rx="3" transform="rotate(24 290 95)" fill="#F9A8D4" />
-      <rect x="1120" y="120" width="14" height="8" rx="3" transform="rotate(-18 1120 120)" fill="#93C5FD" />
-      <rect x="940" y="210" width="12" height="7" rx="3" transform="rotate(35 940 210)" fill="#FDE047" />
+      <path d="M190 140 L195 153 L208 158 L195 163 L190 176 L185 163 L172 158 L185 153 Z" fill="#FDE047"></path>
+      <path d="M1240 165 L1244 175 L1254 179 L1244 183 L1240 193 L1236 183 L1226 179 L1236 175 Z" fill="#F9A8D4"></path>
+      <path d="M740 110 L743 118 L751 121 L743 124 L740 132 L737 124 L729 121 L737 118 Z" fill="#93C5FD"></path>
+      <path d="M140 620 L144 630 L154 634 L144 638 L140 648 L136 638 L126 634 L136 630 Z" fill="#C4B5FD"></path>
+      <rect x="290" y="95" width="14" height="8" rx="3" transform="rotate(24 290 95)" fill="#F9A8D4"></rect>
+      <rect x="1120" y="120" width="14" height="8" rx="3" transform="rotate(-18 1120 120)" fill="#93C5FD"></rect>
+      <rect x="940" y="210" width="12" height="7" rx="3" transform="rotate(35 940 210)" fill="#FDE047"></rect>
     </svg>
 
     <!-- 하단 몽글몽글 파스텔 구름 실루엣 -->
     <svg class="absolute bottom-0 left-0 w-full h-36 sm:h-48 opacity-85 dark:opacity-20" viewBox="0 0 1440 220" preserveAspectRatio="none">
-      <path d="M0,160 Q90,115 190,150 Q290,95 410,145 Q530,105 650,150 Q780,100 910,148 Q1040,95 1170,145 Q1310,105 1440,150 L1440,220 L0,220 Z" fill="#FFFFFF" fill-opacity="0.7" />
-      <path d="M0,185 Q140,145 280,180 Q440,135 600,182 Q760,140 930,182 Q1120,138 1280,180 Q1370,155 1440,175 L1440,220 L0,220 Z" fill="#FFFFFF" fill-opacity="0.9" />
+      <path d="M0,160 Q90,115 190,150 Q290,95 410,145 Q530,105 650,150 Q780,100 910,148 Q1040,95 1170,145 Q1310,105 1440,150 L1440,220 L0,220 Z" fill="#FFFFFF" fill-opacity="0.7"></path>
+      <path d="M0,185 Q140,145 280,180 Q440,135 600,182 Q760,140 930,182 Q1120,138 1280,180 Q1370,155 1440,175 L1440,220 L0,220 Z" fill="#FFFFFF" fill-opacity="0.9"></path>
     </svg>
 
     <!-- 우측 하단 몰입형 캐릭터: 원본 이미지 속 흥부쌤과 아이들 -->
-    <div
-      id="bg-characters-wrap"
-      class="bg-characters-mask hidden sm:block absolute bottom-0 right-0 sm:right-2 lg:right-6 w-[21rem] sm:w-[25rem] lg:w-[30rem] xl:w-[33rem] aspect-[1.22/1] overflow-hidden opacity-95 dark:opacity-40"
-    >
-      <img
-        id="bg-characters-img"
-        src="./og-image.png"
-        alt="흥부쌤과 아이들"
-        class="bg-characters-crop"
-        onerror="this.parentElement.style.display='none'"
-      />
+    <div id="bg-characters-wrap" class="bg-characters-mask hidden sm:block absolute bottom-0 right-0 sm:right-2 lg:right-6 w-[21rem] sm:w-[25rem] lg:w-[30rem] xl:w-[33rem] aspect-[1.22/1] overflow-hidden opacity-95 dark:opacity-40">
+      <img id="bg-characters-img" src="./og-image.png" alt="흥부쌤과 아이들" class="bg-characters-crop" onerror="this.parentElement.style.display='none'">
     </div>
   </div>
 
@@ -364,9 +354,7 @@
         <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#FCE7F3] via-[#EDE9FE] to-[#E0F2FE] dark:from-[#3B2B4A] dark:to-[#24374F] border border-white dark:border-white/15 flex items-center justify-center text-base shadow-sm group-hover:scale-105 transition-transform shrink-0">
           🧪
         </span>
-        <span id="nav-site-title" class="font-title font-bold text-sm sm:text-base tracking-tight text-cotton-plum dark:text-[#F8F5FF] truncate">
-          흥부쌤의 교육LAB
-        </span>
+        <span id="nav-site-title" class="font-title font-bold text-sm sm:text-base tracking-tight text-cotton-plum dark:text-[#F8F5FF] truncate">흥부쌤의 교육LAB</span>
       </a>
 
       <!-- Anchor Navigation Links -->
@@ -378,84 +366,47 @@
 
       <!-- Theme & Admin Buttons -->
       <div class="flex items-center gap-2 shrink-0">
-        <button
-          id="btn-theme-toggle"
-          type="button"
-          title="라이트/다크 모드 전환"
-          class="p-2 rounded-xl border border-white/80 dark:border-white/10 bg-white/75 dark:bg-white/5 text-cotton-muted dark:text-[#D5CBE8] hover:bg-white dark:hover:bg-white/10 transition-colors shadow-sm"
-        >
+        <button id="btn-theme-toggle" type="button" title="라이트/다크 모드 전환" class="p-2 rounded-xl border border-white/80 dark:border-white/10 bg-white/75 dark:bg-white/5 text-cotton-muted dark:text-[#D5CBE8] hover:bg-white dark:hover:bg-white/10 transition-colors shadow-sm">
           <span id="theme-icon-light" class="hidden">☀️</span>
           <span id="theme-icon-dark">🌙</span>
         </button>
 
-        <button
-          id="btn-manage-toggle"
-          type="button"
-          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-white/80 dark:border-white/10 bg-white/75 dark:bg-white/5 text-cotton-muted dark:text-[#D5CBE8] hover:bg-white dark:hover:bg-white/10 hover:text-cotton-plum dark:hover:text-white transition-all flex items-center gap-1.5 shadow-sm"
-        >
-          <span id="manage-lock-icon">🔒</span>
-          <span id="manage-lock-label">관리자</span>
+        <button id="btn-manage-toggle" type="button" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border text-cotton-muted dark:text-[#D5CBE8] hover:bg-white dark:hover:bg-white/10 hover:text-cotton-plum dark:hover:text-white transition-all flex items-center gap-1.5 shadow-sm border-[#F2B5D4] bg-[#FCE7F3] dark:bg-[#42283C] text-[#8D3E66] dark:text-[#F8B8D8]">
+          <span id="manage-lock-icon">🔓</span>
+          <span id="manage-lock-label">관리자 중</span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- Admin Control Bar (Visible only when unlocked) -->
-  <div id="manage-banner" class="hidden bg-[#FDF2F8]/95 dark:bg-[#2B2038]/95 border-b border-[#FBCFE8] dark:border-[#6B3B5E] backdrop-blur-md">
+  <div id="manage-banner" class="bg-[#FDF2F8]/95 dark:bg-[#2B2038]/95 border-b border-[#FBCFE8] dark:border-[#6B3B5E] backdrop-blur-md hidden">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-[#83395F] dark:text-[#F7C6DF]">
       <div class="flex items-center gap-2">
         <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#FCE7F3] dark:bg-[#522D48] text-[#9D4E76] dark:text-[#F9D5E8] text-xs font-bold">🔓</span>
         <span><strong>관리자 모드</strong> 활성화됨 <span class="hidden sm:inline text-xs opacity-80">· 카드 드래그 또는 ◀ ▶ 버튼으로 순서 변경</span></span>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <button
-          id="btn-add-app"
-          type="button"
-          class="btn-cotton px-3.5 py-1.5 rounded-xl font-bold text-xs active:scale-95 transition-all flex items-center gap-1"
-        >
+        <button id="btn-add-app" type="button" class="btn-cotton px-3.5 py-1.5 rounded-xl font-bold text-xs active:scale-95 transition-all flex items-center gap-1">
           <span>+</span>
           <span>새 앱 추가</span>
         </button>
-        <button
-          id="btn-manage-categories"
-          type="button"
-          class="px-3 py-1.5 rounded-xl bg-white/90 dark:bg-[#3F2A4D] border border-[#F5C2DC] dark:border-[#7B4B6E] text-[#83395F] dark:text-[#FCE7F3] hover:bg-[#FCE7F3] dark:hover:bg-[#4F3561] font-semibold text-xs transition-colors"
-        >
+        <button id="btn-manage-categories" type="button" class="px-3 py-1.5 rounded-xl bg-white/90 dark:bg-[#3F2A4D] border border-[#F5C2DC] dark:border-[#7B4B6E] text-[#83395F] dark:text-[#FCE7F3] hover:bg-[#FCE7F3] dark:hover:bg-[#4F3561] font-semibold text-xs transition-colors">
           🏷️ 카테고리 관리
         </button>
-        <button
-          id="btn-edit-profile-banner"
-          type="button"
-          class="px-3 py-1.5 rounded-xl bg-white/90 dark:bg-[#3F2A4D] border border-[#F5C2DC] dark:border-[#7B4B6E] text-[#83395F] dark:text-[#FCE7F3] hover:bg-[#FCE7F3] dark:hover:bg-[#4F3561] font-semibold text-xs transition-colors"
-        >
+        <button id="btn-edit-profile-banner" type="button" class="px-3 py-1.5 rounded-xl bg-white/90 dark:bg-[#3F2A4D] border border-[#F5C2DC] dark:border-[#7B4B6E] text-[#83395F] dark:text-[#FCE7F3] hover:bg-[#FCE7F3] dark:hover:bg-[#4F3561] font-semibold text-xs transition-colors">
           ✏️ 프로필·소개 편집
         </button>
-        <button
-          id="btn-open-og-optimizer"
-          type="button"
-          class="px-3 py-1.5 rounded-xl bg-[#FEFCE8] dark:bg-[#3F351D] border border-[#FDE68A] dark:border-[#635325] text-[#7C5E10] dark:text-[#FDE68A] hover:brightness-95 font-bold text-xs transition-all"
-        >
+        <button id="btn-open-og-optimizer" type="button" class="px-3 py-1.5 rounded-xl bg-[#FEFCE8] dark:bg-[#3F351D] border border-[#FDE68A] dark:border-[#635325] text-[#7C5E10] dark:text-[#FDE68A] hover:brightness-95 font-bold text-xs transition-all">
           🖼️ OG 용량 줄이기
         </button>
-        <button
-          id="btn-change-password"
-          type="button"
-          class="px-3 py-1.5 rounded-xl bg-white/90 dark:bg-[#3F2A4D] border border-[#F5C2DC] dark:border-[#7B4B6E] text-[#83395F] dark:text-[#FCE7F3] hover:bg-[#FCE7F3] dark:hover:bg-[#4F3561] font-semibold text-xs transition-colors"
-        >
+        <button id="btn-change-password" type="button" class="px-3 py-1.5 rounded-xl bg-white/90 dark:bg-[#3F2A4D] border border-[#F5C2DC] dark:border-[#7B4B6E] text-[#83395F] dark:text-[#FCE7F3] hover:bg-[#FCE7F3] dark:hover:bg-[#4F3561] font-semibold text-xs transition-colors">
           🔑 비밀번호 변경
         </button>
-        <button
-          id="btn-export-html-bar"
-          type="button"
-          class="px-3 py-1.5 rounded-xl bg-[#E0F2FE] dark:bg-[#1E3A52] border border-[#BAE6FD] dark:border-[#356C91] text-[#285E82] dark:text-[#A5D8FF] hover:brightness-95 font-bold text-xs transition-all"
-        >
+        <button id="btn-export-html-bar" type="button" class="px-3 py-1.5 rounded-xl bg-[#E0F2FE] dark:bg-[#1E3A52] border border-[#BAE6FD] dark:border-[#356C91] text-[#285E82] dark:text-[#A5D8FF] hover:brightness-95 font-bold text-xs transition-all">
           📥 배포용 index.html 다운로드
         </button>
-        <button
-          id="btn-lock-admin"
-          type="button"
-          class="px-3 py-1.5 rounded-xl bg-[#FCE7F3] dark:bg-[#4F3561] text-[#83395F] dark:text-[#F7C6DF] hover:brightness-95 font-semibold text-xs transition-all"
-        >
+        <button id="btn-lock-admin" type="button" class="px-3 py-1.5 rounded-xl bg-[#FCE7F3] dark:bg-[#4F3561] text-[#83395F] dark:text-[#F7C6DF] hover:brightness-95 font-semibold text-xs transition-all">
           🔒 잠금
         </button>
       </div>
@@ -479,25 +430,15 @@
               <span>✨</span>
             </div>
 
-            <h1 id="hero-title" class="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight leading-tight">
-              <span class="sticker-title-blue">흥부쌤의</span><span class="sticker-title-pink">교육LAB</span>
-            </h1>
+            <h1 id="hero-title" class="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight leading-tight"><span class="sticker-title-blue">흥부쌤의</span><span class="sticker-title-pink">교육LAB</span></h1>
 
-            <p id="hero-subtitle" class="mt-2.5 text-sm sm:text-base text-cotton-muted dark:text-[#C5BCD6] leading-relaxed">
-              교실에서 바로 쓰는 교육용 웹앱 모음집 · 수업과 학급 운영을 즐겁게 만드는 작은 실험실입니다.
-            </p>
+            <p id="hero-subtitle" class="mt-2.5 text-sm sm:text-base text-cotton-muted dark:text-[#C5BCD6] leading-relaxed">교실에서 바로 쓰는 교육용 웹앱 모음집 · 수업과 학급 운영을 즐겁게 만드는 작은 실험실입니다.</p>
           </div>
 
           <!-- Right: Floating Creator & Stats Card -->
           <div class="browser-card rounded-3xl p-4 sm:px-5 sm:py-4 flex items-center gap-3.5 self-start md:self-auto shrink-0">
             <div class="w-12 h-12 rounded-2xl bg-[#FFF6ED] dark:bg-[#3D2B4C] border border-white dark:border-white/15 flex items-center justify-center shadow-sm shrink-0 overflow-hidden relative">
-              <img
-                id="card-avatar-img"
-                src="./og-image.png"
-                alt="흥부쌤 아바타"
-                class="teacher-avatar-crop"
-                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-              />
+              <img id="card-avatar-img" src="./og-image.png" alt="흥부쌤 아바타" class="teacher-avatar-crop" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" style="object-position: 79.2246% 47.9367%; transform-origin: 79.2246% 47.9367%; transform: scale(3.45);">
               <span class="hidden text-xl">🧪</span>
             </div>
             <div class="min-w-0">
@@ -508,9 +449,9 @@
                 </span>
               </div>
               <div class="mt-1 flex items-center gap-2.5 text-xs text-cotton-muted dark:text-[#C0B7D1]">
-                <span>보유 웹앱 <strong id="stat-total-apps" class="text-[#8B5AA8] dark:text-[#D9B8FF]">0개</strong></span>
+                <span>보유 웹앱 <strong id="stat-total-apps" class="text-[#8B5AA8] dark:text-[#D9B8FF]">10개</strong></span>
                 <span class="opacity-40">•</span>
-                <span>카테고리 <strong id="stat-total-categories" class="text-[#4E84A8] dark:text-[#A5D8FF]">0개</strong></span>
+                <span>카테고리 <strong id="stat-total-categories" class="text-[#4E84A8] dark:text-[#A5D8FF]">5개</strong></span>
               </div>
             </div>
           </div>
@@ -520,18 +461,8 @@
         <div class="mt-6">
           <div class="relative flex items-center">
             <span class="absolute left-4 text-cotton-muted dark:text-[#AEA4C4] text-base pointer-events-none">🔍</span>
-            <input
-              id="search-input"
-              type="text"
-              placeholder="웹앱 검색하기 (앱 이름, 수업 주제, 태그)..."
-              class="w-full pl-11 pr-11 py-3.5 rounded-2xl bg-white/85 dark:bg-[#231E33]/85 backdrop-blur-md border border-white dark:border-white/15 text-cotton-plum dark:text-white placeholder-[#968CA8] dark:placeholder-[#8D83A3] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#D3B6F5] dark:focus:ring-[#B393E8] transition-all text-sm sm:text-base"
-            />
-            <button
-              id="btn-clear-search"
-              type="button"
-              class="hidden absolute right-3.5 p-1.5 rounded-lg text-[#9C93AE] hover:text-cotton-plum dark:hover:text-white hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors text-xs font-bold"
-              title="검색어 지우기"
-            >
+            <input id="search-input" type="text" placeholder="웹앱 검색하기 (앱 이름, 수업 주제, 태그)..." class="w-full pl-11 pr-11 py-3.5 rounded-2xl bg-white/85 dark:bg-[#231E33]/85 backdrop-blur-md border border-white dark:border-white/15 text-cotton-plum dark:text-white placeholder-[#968CA8] dark:placeholder-[#8D83A3] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#D3B6F5] dark:focus:ring-[#B393E8] transition-all text-sm sm:text-base">
+            <button id="btn-clear-search" type="button" class="hidden absolute right-3.5 p-1.5 rounded-lg text-[#9C93AE] hover:text-cotton-plum dark:hover:text-white hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors text-xs font-bold" title="검색어 지우기">
               ✕
             </button>
           </div>
@@ -539,8 +470,46 @@
 
         <!-- Category Filter Pills Row -->
         <div id="category-filters" class="mt-4 flex flex-wrap items-center gap-2">
-          <!-- Rendered by JS -->
-        </div>
+            <button type="button" data-category="전체" class="category-pill px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 shadow-sm btn-cotton">
+              <span>전체</span>
+              <span class="text-[11px] opacity-75">(10)</span>
+            </button>
+          
+            <button type="button" data-category="수업/학급" class="category-pill px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 shadow-sm bg-white/80 dark:bg-white/10 backdrop-blur-md border border-white dark:border-white/10 text-cotton-muted dark:text-[#D5CBE8] hover:bg-white dark:hover:bg-white/15">
+              <span>수업/학급</span>
+              <span class="text-[11px] opacity-75">(5)</span>
+            </button>
+          
+            <button type="button" data-category="교육연극" class="category-pill px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 shadow-sm bg-white/80 dark:bg-white/10 backdrop-blur-md border border-white dark:border-white/10 text-cotton-muted dark:text-[#D5CBE8] hover:bg-white dark:hover:bg-white/15">
+              <span>교육연극</span>
+              <span class="text-[11px] opacity-75">(1)</span>
+            </button>
+          
+            <button type="button" data-category="생활지도" class="category-pill px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 shadow-sm bg-white/80 dark:bg-white/10 backdrop-blur-md border border-white dark:border-white/10 text-cotton-muted dark:text-[#D5CBE8] hover:bg-white dark:hover:bg-white/15">
+              <span>생활지도</span>
+              <span class="text-[11px] opacity-75">(2)</span>
+            </button>
+          
+            <button type="button" data-category="게임/활동" class="category-pill px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 shadow-sm bg-white/80 dark:bg-white/10 backdrop-blur-md border border-white dark:border-white/10 text-cotton-muted dark:text-[#D5CBE8] hover:bg-white dark:hover:bg-white/15">
+              <span>게임/활동</span>
+              <span class="text-[11px] opacity-75">(1)</span>
+            </button>
+          
+            <button type="button" data-category="유틸리티" class="category-pill px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 shadow-sm bg-white/80 dark:bg-white/10 backdrop-blur-md border border-white dark:border-white/10 text-cotton-muted dark:text-[#D5CBE8] hover:bg-white dark:hover:bg-white/15">
+              <span>유틸리티</span>
+              <span class="text-[11px] opacity-75">(1)</span>
+            </button>
+          
+            <button type="button" data-category="기타" class="category-pill px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 shadow-sm bg-white/80 dark:bg-white/10 backdrop-blur-md border border-white dark:border-white/10 text-cotton-muted dark:text-[#D5CBE8] hover:bg-white dark:hover:bg-white/15">
+              <span>기타</span>
+              <span class="text-[11px] opacity-75">(0)</span>
+            </button>
+          
+            <button type="button" data-action="open-category-modal" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1 border border-dashed border-[#E89AC2] dark:border-[#7B4B6E] bg-[#FDF2F8]/85 dark:bg-[#3A2336]/80 text-[#9D4E76] dark:text-[#F8B8D8] hover:brightness-95 shadow-xs">
+              <span>+</span>
+              <span>카테고리 관리</span>
+            </button>
+          </div>
       </div>
     </section>
 
@@ -549,19 +518,713 @@
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- App Cards Grid -->
         <div id="app-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          <!-- Rendered by JS -->
-        </div>
+              <article data-app-id="app-1797811331656" draggable="true" class="browser-card group rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 cursor-grab active:cursor-grabbing">
+                <!-- Cute Pastel Browser Window Top Bar & Body -->
+                <div>
+              <div class="bg-[#FCE7F3]/85 dark:bg-[#3A2336]/90 border-[#FBCFE8] dark:border-[#593452] px-4 py-2.5 border-b flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FF9EB5]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FFE082]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#8CE0B8]"></span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/90 dark:bg-[#231F30]/90 text-[#9D4E76] dark:text-[#F8B8D8] shadow-xs">추천</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FDF2F8] dark:bg-[#3A2436] text-[#9D4E76] dark:text-[#F8B8D8]">
+                    수업/학급
+                  </span>
+                </div>
+              </div>
+
+              <!-- Window Body -->
+              <div class="p-5 sm:p-6">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#FCE7F3] to-[#FBCFE8] dark:from-[#4A2B43] dark:to-[#3A2235] border border-white/80 dark:border-white/10 flex items-center justify-center text-2xl shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                    🎲
+                  </div>
+                  <h3 class="text-lg font-bold text-cotton-plum dark:text-[#FAF7FF] group-hover:text-[#7E4EA1] dark:group-hover:text-[#DFC2FF] transition-colors leading-snug">
+                    우리 반 부루마블
+                  </h3>
+                </div>
+
+                <p class="mt-3 text-sm text-cotton-muted dark:text-[#C5BCD6] leading-relaxed line-clamp-2 min-h-[2.6rem]">
+                  1~6학년 2022 개정 교육과정 교과 미션과 학급 나눔을 함께 즐기는 교실 주사위 보드게임 웹앱
+                </p>
+
+                <!-- Tags -->
+                <div class="mt-3 flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#학기말마무리</span><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#복습활동</span><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#보드게임</span></div>
+              </div>
+            </div>
+
+                <!-- Card Bottom: START Launch Button & Admin Controls -->
+                <div class="px-5 pb-5 sm:px-6 sm:pb-6">
+                  <a href="https://class-marble.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-cotton w-full py-2.5 px-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition-all cursor-pointer select-none">
+                    <span>START! 실행하기</span>
+                    <span class="text-xs">↗</span>
+                  </a>
+                  
+                
+                <div class="mt-2.5 pt-2.5 border-t border-[#EFE5F8] dark:border-white/10 space-y-2">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <button type="button" data-action="move-prev" data-id="app-1797811331656" disabled="" title="앞으로 이동" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#F7F1FC] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+                      ◀ 앞
+                    </button>
+                    <span class="flex-1 text-center text-[11px] font-semibold text-cotton-muted dark:text-[#B9AFCB] select-none cursor-grab active:cursor-grabbing" title="카드를 드래그해서 순서를 바꿀 수 있어요">
+                      ⋮⋮ 순서 1 / 10
+                    </span>
+                    <button type="button" data-action="move-next" data-id="app-1797811331656" title="뒤로 이동" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#F7F1FC] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+                      뒤 ▶
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-action="edit" data-id="app-1797811331656" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#F5EEFB] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 transition-colors">
+                      ✏️ 수정
+                    </button>
+                    <button type="button" data-action="delete" data-id="app-1797811331656" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#FCE7F3] dark:bg-[#42283C] text-[#9D4E76] dark:text-[#F8B8D8] hover:brightness-95 transition-all">
+                      🗑️ 삭제
+                    </button>
+                  </div>
+                </div>
+              
+                </div>
+              </article>
+            
+              <article data-app-id="app-1797558913987" draggable="true" class="browser-card group rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 cursor-grab active:cursor-grabbing">
+                <!-- Cute Pastel Browser Window Top Bar & Body -->
+                <div>
+              <div class="bg-[#FCE7F3]/85 dark:bg-[#3A2336]/90 border-[#FBCFE8] dark:border-[#593452] px-4 py-2.5 border-b flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FF9EB5]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FFE082]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#8CE0B8]"></span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/90 dark:bg-[#231F30]/90 text-[#9D4E76] dark:text-[#F8B8D8] shadow-xs">NEW</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FDF2F8] dark:bg-[#3A2436] text-[#9D4E76] dark:text-[#F8B8D8]">
+                    수업/학급
+                  </span>
+                </div>
+              </div>
+
+              <!-- Window Body -->
+              <div class="p-5 sm:p-6">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#FCE7F3] to-[#FBCFE8] dark:from-[#4A2B43] dark:to-[#3A2235] border border-white/80 dark:border-white/10 flex items-center justify-center text-2xl shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                    🌈
+                  </div>
+                  <h3 class="text-lg font-bold text-cotton-plum dark:text-[#FAF7FF] group-hover:text-[#7E4EA1] dark:group-hover:text-[#DFC2FF] transition-colors leading-snug">
+                    리듬퀴즈
+                  </h3>
+                </div>
+
+                <p class="mt-3 text-sm text-cotton-muted dark:text-[#C5BCD6] leading-relaxed line-clamp-2 min-h-[2.6rem]">
+                  위에서 내려오는 막대 바를 동높이 투명 슬롯에 맞춰 누르며 규칙 찾기 문제를 푸는 4레인 리듬 퀴즈 게임입니다.
+                </p>
+
+                <!-- Tags -->
+                <div class="mt-3 flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#규칙찾기</span><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#리듬게임</span><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#막대바리듬</span><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#수학퀴즈</span></div>
+              </div>
+            </div>
+
+                <!-- Card Bottom: START Launch Button & Admin Controls -->
+                <div class="px-5 pb-5 sm:px-6 sm:pb-6">
+                  <a href="https://rhythmquiz-eight.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-cotton w-full py-2.5 px-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition-all cursor-pointer select-none">
+                    <span>START! 실행하기</span>
+                    <span class="text-xs">↗</span>
+                  </a>
+                  
+                
+                <div class="mt-2.5 pt-2.5 border-t border-[#EFE5F8] dark:border-white/10 space-y-2">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <button type="button" data-action="move-prev" data-id="app-1797558913987" title="앞으로 이동" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#F7F1FC] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+                      ◀ 앞
+                    </button>
+                    <span class="flex-1 text-center text-[11px] font-semibold text-cotton-muted dark:text-[#B9AFCB] select-none cursor-grab active:cursor-grabbing" title="카드를 드래그해서 순서를 바꿀 수 있어요">
+                      ⋮⋮ 순서 2 / 10
+                    </span>
+                    <button type="button" data-action="move-next" data-id="app-1797558913987" title="뒤로 이동" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#F7F1FC] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+                      뒤 ▶
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-action="edit" data-id="app-1797558913987" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#F5EEFB] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 transition-colors">
+                      ✏️ 수정
+                    </button>
+                    <button type="button" data-action="delete" data-id="app-1797558913987" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#FCE7F3] dark:bg-[#42283C] text-[#9D4E76] dark:text-[#F8B8D8] hover:brightness-95 transition-all">
+                      🗑️ 삭제
+                    </button>
+                  </div>
+                </div>
+              
+                </div>
+              </article>
+            
+              <article data-app-id="app-1797401412436" draggable="true" class="browser-card group rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 cursor-grab active:cursor-grabbing">
+                <!-- Cute Pastel Browser Window Top Bar & Body -->
+                <div>
+              <div class="bg-[#FCE7F3]/85 dark:bg-[#3A2336]/90 border-[#FBCFE8] dark:border-[#593452] px-4 py-2.5 border-b flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FF9EB5]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FFE082]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#8CE0B8]"></span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/90 dark:bg-[#231F30]/90 text-[#9D4E76] dark:text-[#F8B8D8] shadow-xs">추천</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FDF2F8] dark:bg-[#3A2436] text-[#9D4E76] dark:text-[#F8B8D8]">
+                    수업/학급
+                  </span>
+                </div>
+              </div>
+
+              <!-- Window Body -->
+              <div class="p-5 sm:p-6">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#FCE7F3] to-[#FBCFE8] dark:from-[#4A2B43] dark:to-[#3A2235] border border-white/80 dark:border-white/10 flex items-center justify-center text-2xl shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                    📚
+                  </div>
+                  <h3 class="text-lg font-bold text-cotton-plum dark:text-[#FAF7FF] group-hover:text-[#7E4EA1] dark:group-hover:text-[#DFC2FF] transition-colors leading-snug">
+                    (책 만들기)슬기로운 2학년 생활
+                  </h3>
+                </div>
+
+                <p class="mt-3 text-sm text-cotton-muted dark:text-[#C5BCD6] leading-relaxed line-clamp-2 min-h-[2.6rem]">
+                  후배들을 위한 질문을 직접 정하고 그림과 글로 8쪽 미니북을 만들어 스르륵 넘겨 읽는 2학년 학급 책 만들기 웹앱입니다.
+                </p>
+
+                <!-- Tags -->
+                <div class="mt-3 flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#책만들기</span><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#통합(기억)</span><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#2학년 사용설명서</span></div>
+              </div>
+            </div>
+
+                <!-- Card Bottom: START Launch Button & Admin Controls -->
+                <div class="px-5 pb-5 sm:px-6 sm:pb-6">
+                  <a href="https://grade2book.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-cotton w-full py-2.5 px-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition-all cursor-pointer select-none">
+                    <span>START! 실행하기</span>
+                    <span class="text-xs">↗</span>
+                  </a>
+                  
+                
+                <div class="mt-2.5 pt-2.5 border-t border-[#EFE5F8] dark:border-white/10 space-y-2">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <button type="button" data-action="move-prev" data-id="app-1797401412436" title="앞으로 이동" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#F7F1FC] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+                      ◀ 앞
+                    </button>
+                    <span class="flex-1 text-center text-[11px] font-semibold text-cotton-muted dark:text-[#B9AFCB] select-none cursor-grab active:cursor-grabbing" title="카드를 드래그해서 순서를 바꿀 수 있어요">
+                      ⋮⋮ 순서 3 / 10
+                    </span>
+                    <button type="button" data-action="move-next" data-id="app-1797401412436" title="뒤로 이동" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#F7F1FC] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+                      뒤 ▶
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-action="edit" data-id="app-1797401412436" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#F5EEFB] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 transition-colors">
+                      ✏️ 수정
+                    </button>
+                    <button type="button" data-action="delete" data-id="app-1797401412436" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#FCE7F3] dark:bg-[#42283C] text-[#9D4E76] dark:text-[#F8B8D8] hover:brightness-95 transition-all">
+                      🗑️ 삭제
+                    </button>
+                  </div>
+                </div>
+              
+                </div>
+              </article>
+            
+              <article data-app-id="app-news-2" draggable="true" class="browser-card group rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 cursor-grab active:cursor-grabbing">
+                <!-- Cute Pastel Browser Window Top Bar & Body -->
+                <div>
+              <div class="bg-[#FFEDD5]/85 dark:bg-[#3F2821]/90 border-[#FED7AA] dark:border-[#633F34] px-4 py-2.5 border-b flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FF9EB5]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FFE082]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#8CE0B8]"></span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/90 dark:bg-[#231F30]/90 text-[#9D4E76] dark:text-[#F8B8D8] shadow-xs">NEW</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FFF7ED] dark:bg-[#3B2620] text-[#9F5A33] dark:text-[#FBC9A5]">
+                    수업/학급
+                  </span>
+                </div>
+              </div>
+
+              <!-- Window Body -->
+              <div class="p-5 sm:p-6">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#FFEDD5] to-[#FED7AA] dark:from-[#54352B] dark:to-[#3F2821] border border-white/80 dark:border-white/10 flex items-center justify-center text-2xl shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                    📰
+                  </div>
+                  <h3 class="text-lg font-bold text-cotton-plum dark:text-[#FAF7FF] group-hover:text-[#7E4EA1] dark:group-hover:text-[#DFC2FF] transition-colors leading-snug">
+                    우리 반 1년 신문 기사 만들기
+                  </h3>
+                </div>
+
+                <p class="mt-3 text-sm text-cotton-muted dark:text-[#C5BCD6] leading-relaxed line-clamp-2 min-h-[2.6rem]">
+                  학급의 소중한 추억과 사진을 모아 표·그래프와 함께 생생한 우리 반 신문을 완성해 보세요.
+                </p>
+
+                <!-- Tags -->
+                <div class="mt-3 flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#학급신문</span><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#추억정리</span><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#글쓰기</span></div>
+              </div>
+            </div>
+
+                <!-- Card Bottom: START Launch Button & Admin Controls -->
+                <div class="px-5 pb-5 sm:px-6 sm:pb-6">
+                  <a href="https://hbclass-news.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-cotton w-full py-2.5 px-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition-all cursor-pointer select-none">
+                    <span>START! 실행하기</span>
+                    <span class="text-xs">↗</span>
+                  </a>
+                  
+                
+                <div class="mt-2.5 pt-2.5 border-t border-[#EFE5F8] dark:border-white/10 space-y-2">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <button type="button" data-action="move-prev" data-id="app-news-2" title="앞으로 이동" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#F7F1FC] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+                      ◀ 앞
+                    </button>
+                    <span class="flex-1 text-center text-[11px] font-semibold text-cotton-muted dark:text-[#B9AFCB] select-none cursor-grab active:cursor-grabbing" title="카드를 드래그해서 순서를 바꿀 수 있어요">
+                      ⋮⋮ 순서 4 / 10
+                    </span>
+                    <button type="button" data-action="move-next" data-id="app-news-2" title="뒤로 이동" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#F7F1FC] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+                      뒤 ▶
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-action="edit" data-id="app-news-2" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#F5EEFB] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 transition-colors">
+                      ✏️ 수정
+                    </button>
+                    <button type="button" data-action="delete" data-id="app-news-2" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#FCE7F3] dark:bg-[#42283C] text-[#9D4E76] dark:text-[#F8B8D8] hover:brightness-95 transition-all">
+                      🗑️ 삭제
+                    </button>
+                  </div>
+                </div>
+              
+                </div>
+              </article>
+            
+              <article data-app-id="app-group-4" draggable="true" class="browser-card group rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 cursor-grab active:cursor-grabbing">
+                <!-- Cute Pastel Browser Window Top Bar & Body -->
+                <div>
+              <div class="bg-[#FCE7F3]/85 dark:bg-[#3A2336]/90 border-[#FBCFE8] dark:border-[#593452] px-4 py-2.5 border-b flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FF9EB5]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FFE082]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#8CE0B8]"></span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FDF2F8] dark:bg-[#3A2436] text-[#9D4E76] dark:text-[#F8B8D8]">
+                    게임/활동
+                  </span>
+                </div>
+              </div>
+
+              <!-- Window Body -->
+              <div class="p-5 sm:p-6">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#FCE7F3] to-[#FBCFE8] dark:from-[#4A2B43] dark:to-[#3A2235] border border-white/80 dark:border-white/10 flex items-center justify-center text-2xl shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                    🧩
+                  </div>
+                  <h3 class="text-lg font-bold text-cotton-plum dark:text-[#FAF7FF] group-hover:text-[#7E4EA1] dark:group-hover:text-[#DFC2FF] transition-colors leading-snug">
+                    피라미드 달리기
+                  </h3>
+                </div>
+
+                <p class="mt-3 text-sm text-cotton-muted dark:text-[#C5BCD6] leading-relaxed line-clamp-2 min-h-[2.6rem]">
+                  피라미드 달리기 규칙 설명과 놀이 시간에 바로 사용할 수 있어요.
+                </p>
+
+                <!-- Tags -->
+                <div class="mt-3 flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#모둠뽑기</span><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#랜덤추첨</span><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#학급운영</span></div>
+              </div>
+            </div>
+
+                <!-- Card Bottom: START Launch Button & Admin Controls -->
+                <div class="px-5 pb-5 sm:px-6 sm:pb-6">
+                  <a href="https://pyramidrun.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-cotton w-full py-2.5 px-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition-all cursor-pointer select-none">
+                    <span>START! 실행하기</span>
+                    <span class="text-xs">↗</span>
+                  </a>
+                  
+                
+                <div class="mt-2.5 pt-2.5 border-t border-[#EFE5F8] dark:border-white/10 space-y-2">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <button type="button" data-action="move-prev" data-id="app-group-4" title="앞으로 이동" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#F7F1FC] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+                      ◀ 앞
+                    </button>
+                    <span class="flex-1 text-center text-[11px] font-semibold text-cotton-muted dark:text-[#B9AFCB] select-none cursor-grab active:cursor-grabbing" title="카드를 드래그해서 순서를 바꿀 수 있어요">
+                      ⋮⋮ 순서 5 / 10
+                    </span>
+                    <button type="button" data-action="move-next" data-id="app-group-4" title="뒤로 이동" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#F7F1FC] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+                      뒤 ▶
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-action="edit" data-id="app-group-4" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#F5EEFB] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 transition-colors">
+                      ✏️ 수정
+                    </button>
+                    <button type="button" data-action="delete" data-id="app-group-4" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#FCE7F3] dark:bg-[#42283C] text-[#9D4E76] dark:text-[#F8B8D8] hover:brightness-95 transition-all">
+                      🗑️ 삭제
+                    </button>
+                  </div>
+                </div>
+              
+                </div>
+              </article>
+            
+              <article data-app-id="app-timer-3" draggable="true" class="browser-card group rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 cursor-grab active:cursor-grabbing">
+                <!-- Cute Pastel Browser Window Top Bar & Body -->
+                <div>
+              <div class="bg-[#E0F2FE]/85 dark:bg-[#1D354D]/90 border-[#BAE6FD] dark:border-[#2E5275] px-4 py-2.5 border-b flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FF9EB5]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FFE082]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#8CE0B8]"></span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/90 dark:bg-[#231F30]/90 text-[#9D4E76] dark:text-[#F8B8D8] shadow-xs">인기</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#F0F9FF] dark:bg-[#1B3147] text-[#356C91] dark:text-[#A5D8FF]">
+                    유틸리티
+                  </span>
+                </div>
+              </div>
+
+              <!-- Window Body -->
+              <div class="p-5 sm:p-6">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#E0F2FE] to-[#BAE6FD] dark:from-[#264666] dark:to-[#1D354D] border border-white/80 dark:border-white/10 flex items-center justify-center text-2xl shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                    ⏱️
+                  </div>
+                  <h3 class="text-lg font-bold text-cotton-plum dark:text-[#FAF7FF] group-hover:text-[#7E4EA1] dark:group-hover:text-[#DFC2FF] transition-colors leading-snug">
+                    체육관 올인원 키트
+                  </h3>
+                </div>
+
+                <p class="mt-3 text-sm text-cotton-muted dark:text-[#C5BCD6] leading-relaxed line-clamp-2 min-h-[2.6rem]">
+                  점수판, 3종 타이머(카운트다운·스톱워치·순환운동), 줄넘기 계수기, 전신 반응 신호등, 전자 호루라기·효과음 보드, 선공·미션 뽑기까지 6개 핵심 기능 탑재!
+                </p>
+
+                <!-- Tags -->
+                <div class="mt-3 flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#점수판</span><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#타이머</span><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#수업도구</span><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#시간관리</span></div>
+              </div>
+            </div>
+
+                <!-- Card Bottom: START Launch Button & Admin Controls -->
+                <div class="px-5 pb-5 sm:px-6 sm:pb-6">
+                  <a href="https://gymkit-cyan.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-cotton w-full py-2.5 px-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition-all cursor-pointer select-none">
+                    <span>START! 실행하기</span>
+                    <span class="text-xs">↗</span>
+                  </a>
+                  
+                
+                <div class="mt-2.5 pt-2.5 border-t border-[#EFE5F8] dark:border-white/10 space-y-2">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <button type="button" data-action="move-prev" data-id="app-timer-3" title="앞으로 이동" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#F7F1FC] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+                      ◀ 앞
+                    </button>
+                    <span class="flex-1 text-center text-[11px] font-semibold text-cotton-muted dark:text-[#B9AFCB] select-none cursor-grab active:cursor-grabbing" title="카드를 드래그해서 순서를 바꿀 수 있어요">
+                      ⋮⋮ 순서 6 / 10
+                    </span>
+                    <button type="button" data-action="move-next" data-id="app-timer-3" title="뒤로 이동" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#F7F1FC] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+                      뒤 ▶
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-action="edit" data-id="app-timer-3" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#F5EEFB] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 transition-colors">
+                      ✏️ 수정
+                    </button>
+                    <button type="button" data-action="delete" data-id="app-timer-3" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#FCE7F3] dark:bg-[#42283C] text-[#9D4E76] dark:text-[#F8B8D8] hover:brightness-95 transition-all">
+                      🗑️ 삭제
+                    </button>
+                  </div>
+                </div>
+              
+                </div>
+              </article>
+            
+              <article data-app-id="app-drama-1" draggable="true" class="browser-card group rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 cursor-grab active:cursor-grabbing">
+                <!-- Cute Pastel Browser Window Top Bar & Body -->
+                <div>
+              <div class="bg-[#EDE9FE]/85 dark:bg-[#2F254A]/90 border-[#DDD6FE] dark:border-[#493A73] px-4 py-2.5 border-b flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FF9EB5]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FFE082]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#8CE0B8]"></span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/90 dark:bg-[#231F30]/90 text-[#9D4E76] dark:text-[#F8B8D8] shadow-xs">추천</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#F5F3FF] dark:bg-[#2F2647] text-[#6B4EA1] dark:text-[#D4BFFF]">
+                    교육연극
+                  </span>
+                </div>
+              </div>
+
+              <!-- Window Body -->
+              <div class="p-5 sm:p-6">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#EDE9FE] to-[#DDD6FE] dark:from-[#3D3061] dark:to-[#2F254A] border border-white/80 dark:border-white/10 flex items-center justify-center text-2xl shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                    🎭
+                  </div>
+                  <h3 class="text-lg font-bold text-cotton-plum dark:text-[#FAF7FF] group-hover:text-[#7E4EA1] dark:group-hover:text-[#DFC2FF] transition-colors leading-snug">
+                    교육연극 활동 모음
+                  </h3>
+                </div>
+
+                <p class="mt-3 text-sm text-cotton-muted dark:text-[#C5BCD6] leading-relaxed line-clamp-2 min-h-[2.6rem]">
+                  교실에서 바로 활용할 수 있는 교육연극 기법과 역할놀이 활동 가이드를 한곳에 모았습니다.
+                </p>
+
+                <!-- Tags -->
+                <div class="mt-3 flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#교육연극</span><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#역할놀이</span><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#수업활동</span></div>
+              </div>
+            </div>
+
+                <!-- Card Bottom: START Launch Button & Admin Controls -->
+                <div class="px-5 pb-5 sm:px-6 sm:pb-6">
+                  <a href="https://hbedurama.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-cotton w-full py-2.5 px-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition-all cursor-pointer select-none">
+                    <span>START! 실행하기</span>
+                    <span class="text-xs">↗</span>
+                  </a>
+                  
+                
+                <div class="mt-2.5 pt-2.5 border-t border-[#EFE5F8] dark:border-white/10 space-y-2">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <button type="button" data-action="move-prev" data-id="app-drama-1" title="앞으로 이동" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#F7F1FC] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+                      ◀ 앞
+                    </button>
+                    <span class="flex-1 text-center text-[11px] font-semibold text-cotton-muted dark:text-[#B9AFCB] select-none cursor-grab active:cursor-grabbing" title="카드를 드래그해서 순서를 바꿀 수 있어요">
+                      ⋮⋮ 순서 7 / 10
+                    </span>
+                    <button type="button" data-action="move-next" data-id="app-drama-1" title="뒤로 이동" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#F7F1FC] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+                      뒤 ▶
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-action="edit" data-id="app-drama-1" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#F5EEFB] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 transition-colors">
+                      ✏️ 수정
+                    </button>
+                    <button type="button" data-action="delete" data-id="app-drama-1" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#FCE7F3] dark:bg-[#42283C] text-[#9D4E76] dark:text-[#F8B8D8] hover:brightness-95 transition-all">
+                      🗑️ 삭제
+                    </button>
+                  </div>
+                </div>
+              
+                </div>
+              </article>
+            
+              <article data-app-id="app-1797394081493" draggable="true" class="browser-card group rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 cursor-grab active:cursor-grabbing">
+                <!-- Cute Pastel Browser Window Top Bar & Body -->
+                <div>
+              <div class="bg-[#FCE7F3]/85 dark:bg-[#3A2336]/90 border-[#FBCFE8] dark:border-[#593452] px-4 py-2.5 border-b flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FF9EB5]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FFE082]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#8CE0B8]"></span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/90 dark:bg-[#231F30]/90 text-[#9D4E76] dark:text-[#F8B8D8] shadow-xs">추천</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FDF2F8] dark:bg-[#3A2436] text-[#9D4E76] dark:text-[#F8B8D8]">
+                    생활지도
+                  </span>
+                </div>
+              </div>
+
+              <!-- Window Body -->
+              <div class="p-5 sm:p-6">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#FCE7F3] to-[#FBCFE8] dark:from-[#4A2B43] dark:to-[#3A2235] border border-white/80 dark:border-white/10 flex items-center justify-center text-2xl shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                    💌
+                  </div>
+                  <h3 class="text-lg font-bold text-cotton-plum dark:text-[#FAF7FF] group-hover:text-[#7E4EA1] dark:group-hover:text-[#DFC2FF] transition-colors leading-snug">
+                    마음 평화소(갈등 중재)
+                  </h3>
+                </div>
+
+                <p class="mt-3 text-sm text-cotton-muted dark:text-[#C5BCD6] leading-relaxed line-clamp-2 min-h-[2.6rem]">
+                  감정 확인부터 격려·해결까지, 아이들 스스로 마음을 푸는 갈등 중재 도우미
+                </p>
+
+                <!-- Tags -->
+                <div class="mt-3 flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#사회정서역량</span><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#자기인식</span><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#관계기술</span><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#갈등조정</span></div>
+              </div>
+            </div>
+
+                <!-- Card Bottom: START Launch Button & Admin Controls -->
+                <div class="px-5 pb-5 sm:px-6 sm:pb-6">
+                  <a href="https://peacetalk-kappa.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-cotton w-full py-2.5 px-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition-all cursor-pointer select-none">
+                    <span>START! 실행하기</span>
+                    <span class="text-xs">↗</span>
+                  </a>
+                  
+                
+                <div class="mt-2.5 pt-2.5 border-t border-[#EFE5F8] dark:border-white/10 space-y-2">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <button type="button" data-action="move-prev" data-id="app-1797394081493" title="앞으로 이동" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#F7F1FC] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+                      ◀ 앞
+                    </button>
+                    <span class="flex-1 text-center text-[11px] font-semibold text-cotton-muted dark:text-[#B9AFCB] select-none cursor-grab active:cursor-grabbing" title="카드를 드래그해서 순서를 바꿀 수 있어요">
+                      ⋮⋮ 순서 8 / 10
+                    </span>
+                    <button type="button" data-action="move-next" data-id="app-1797394081493" title="뒤로 이동" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#F7F1FC] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+                      뒤 ▶
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-action="edit" data-id="app-1797394081493" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#F5EEFB] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 transition-colors">
+                      ✏️ 수정
+                    </button>
+                    <button type="button" data-action="delete" data-id="app-1797394081493" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#FCE7F3] dark:bg-[#42283C] text-[#9D4E76] dark:text-[#F8B8D8] hover:brightness-95 transition-all">
+                      🗑️ 삭제
+                    </button>
+                  </div>
+                </div>
+              
+                </div>
+              </article>
+            
+              <article data-app-id="app-1797341594235" draggable="true" class="browser-card group rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 cursor-grab active:cursor-grabbing">
+                <!-- Cute Pastel Browser Window Top Bar & Body -->
+                <div>
+              <div class="bg-[#FEF9C3]/85 dark:bg-[#3B321D]/90 border-[#FEF08A] dark:border-[#5C4E2D] px-4 py-2.5 border-b flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FF9EB5]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FFE082]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#8CE0B8]"></span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/90 dark:bg-[#231F30]/90 text-[#9D4E76] dark:text-[#F8B8D8] shadow-xs">추천</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FEFCE8] dark:bg-[#362F1B] text-[#8B6F23] dark:text-[#F7E396]">
+                    생활지도
+                  </span>
+                </div>
+              </div>
+
+              <!-- Window Body -->
+              <div class="p-5 sm:p-6">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#FEF9C3] to-[#FEF08A] dark:from-[#4F4327] dark:to-[#3B321D] border border-white/80 dark:border-white/10 flex items-center justify-center text-2xl shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                    💌
+                  </div>
+                  <h3 class="text-lg font-bold text-cotton-plum dark:text-[#FAF7FF] group-hover:text-[#7E4EA1] dark:group-hover:text-[#DFC2FF] transition-colors leading-snug">
+                    초등 성장 나침반
+                  </h3>
+                </div>
+
+                <p class="mt-3 text-sm text-cotton-muted dark:text-[#C5BCD6] leading-relaxed line-clamp-2 min-h-[2.6rem]">
+                  학년군과 성별을 선택하시면 발달 시기에 맞춘 정서·생활, 학습, 건강 문항과 가정 내 실천 가이드를 안내해 드립니다.
+                </p>
+
+                <!-- Tags -->
+                <div class="mt-3 flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#가정연계</span><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#우리아이진단</span></div>
+              </div>
+            </div>
+
+                <!-- Card Bottom: START Launch Button & Admin Controls -->
+                <div class="px-5 pb-5 sm:px-6 sm:pb-6">
+                  <a href="https://compass-five-gamma.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-cotton w-full py-2.5 px-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition-all cursor-pointer select-none">
+                    <span>START! 실행하기</span>
+                    <span class="text-xs">↗</span>
+                  </a>
+                  
+                
+                <div class="mt-2.5 pt-2.5 border-t border-[#EFE5F8] dark:border-white/10 space-y-2">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <button type="button" data-action="move-prev" data-id="app-1797341594235" title="앞으로 이동" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#F7F1FC] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+                      ◀ 앞
+                    </button>
+                    <span class="flex-1 text-center text-[11px] font-semibold text-cotton-muted dark:text-[#B9AFCB] select-none cursor-grab active:cursor-grabbing" title="카드를 드래그해서 순서를 바꿀 수 있어요">
+                      ⋮⋮ 순서 9 / 10
+                    </span>
+                    <button type="button" data-action="move-next" data-id="app-1797341594235" title="뒤로 이동" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#F7F1FC] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+                      뒤 ▶
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-action="edit" data-id="app-1797341594235" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#F5EEFB] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 transition-colors">
+                      ✏️ 수정
+                    </button>
+                    <button type="button" data-action="delete" data-id="app-1797341594235" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#FCE7F3] dark:bg-[#42283C] text-[#9D4E76] dark:text-[#F8B8D8] hover:brightness-95 transition-all">
+                      🗑️ 삭제
+                    </button>
+                  </div>
+                </div>
+              
+                </div>
+              </article>
+            
+              <article data-app-id="app-1797385786865" draggable="true" class="browser-card group rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 cursor-grab active:cursor-grabbing">
+                <!-- Cute Pastel Browser Window Top Bar & Body -->
+                <div>
+              <div class="bg-[#DCFCE7]/85 dark:bg-[#1C382C]/90 border-[#BBF7D0] dark:border-[#2D5946] px-4 py-2.5 border-b flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FF9EB5]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FFE082]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#8CE0B8]"></span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/90 dark:bg-[#231F30]/90 text-[#9D4E76] dark:text-[#F8B8D8] shadow-xs">NEW</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#F0FDF4] dark:bg-[#1A3329] text-[#2F7252] dark:text-[#A3E8C4]">
+                    수업/학급
+                  </span>
+                </div>
+              </div>
+
+              <!-- Window Body -->
+              <div class="p-5 sm:p-6">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#DCFCE7] to-[#BBF7D0] dark:from-[#254A3A] dark:to-[#1C382C] border border-white/80 dark:border-white/10 flex items-center justify-center text-2xl shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                    🔎
+                  </div>
+                  <h3 class="text-lg font-bold text-cotton-plum dark:text-[#FAF7FF] group-hover:text-[#7E4EA1] dark:group-hover:text-[#DFC2FF] transition-colors leading-snug">
+                    See Think Wonder 비주얼 보드
+                  </h3>
+                </div>
+
+                <p class="mt-3 text-sm text-cotton-muted dark:text-[#C5BCD6] leading-relaxed line-clamp-2 min-h-[2.6rem]">
+                  보이는 것, 생각나는 것, 궁금한 것을 한 눈에 볼 수 있어요.
+                </p>
+
+                <!-- Tags -->
+                <div class="mt-3 flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#IB수업</span><span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-[#F7F1FC] dark:bg-white/10 text-cotton-muted dark:text-[#C5BCD6]">#탐구수업</span></div>
+              </div>
+            </div>
+
+                <!-- Card Bottom: START Launch Button & Admin Controls -->
+                <div class="px-5 pb-5 sm:px-6 sm:pb-6">
+                  <a href="https://stwboard.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-cotton w-full py-2.5 px-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition-all cursor-pointer select-none">
+                    <span>START! 실행하기</span>
+                    <span class="text-xs">↗</span>
+                  </a>
+                  
+                
+                <div class="mt-2.5 pt-2.5 border-t border-[#EFE5F8] dark:border-white/10 space-y-2">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <button type="button" data-action="move-prev" data-id="app-1797385786865" title="앞으로 이동" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#F7F1FC] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+                      ◀ 앞
+                    </button>
+                    <span class="flex-1 text-center text-[11px] font-semibold text-cotton-muted dark:text-[#B9AFCB] select-none cursor-grab active:cursor-grabbing" title="카드를 드래그해서 순서를 바꿀 수 있어요">
+                      ⋮⋮ 순서 10 / 10
+                    </span>
+                    <button type="button" data-action="move-next" data-id="app-1797385786865" disabled="" title="뒤로 이동" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#F7F1FC] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+                      뒤 ▶
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-action="edit" data-id="app-1797385786865" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#F5EEFB] dark:bg-white/10 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#EBDCF9] dark:hover:bg-white/20 transition-colors">
+                      ✏️ 수정
+                    </button>
+                    <button type="button" data-action="delete" data-id="app-1797385786865" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#FCE7F3] dark:bg-[#42283C] text-[#9D4E76] dark:text-[#F8B8D8] hover:brightness-95 transition-all">
+                      🗑️ 삭제
+                    </button>
+                  </div>
+                </div>
+              
+                </div>
+              </article>
+            </div>
 
         <!-- Empty State -->
         <div id="empty-state" class="hidden text-center py-16 px-4 rounded-3xl border border-dashed border-white dark:border-white/15 bg-white/65 dark:bg-white/5 backdrop-blur-md">
           <div class="text-4xl mb-3">☁️</div>
           <h3 class="text-lg font-bold text-cotton-plum dark:text-[#F3EFFA]">조건에 맞는 웹앱이 없어요</h3>
           <p class="mt-1 text-sm text-cotton-muted dark:text-[#B9AFCB]">검색어나 카테고리를 바꾸거나 새로운 웹앱을 등록해 보세요.</p>
-          <button
-            id="btn-reset-filters"
-            type="button"
-            class="mt-5 px-4 py-2 rounded-xl bg-white dark:bg-white/10 text-cotton-plum dark:text-white text-sm font-semibold shadow-sm hover:bg-[#F7F1FC] dark:hover:bg-white/20 transition-colors"
-          >
+          <button id="btn-reset-filters" type="button" class="mt-5 px-4 py-2 rounded-xl bg-white dark:bg-white/10 text-cotton-plum dark:text-white text-sm font-semibold shadow-sm hover:bg-[#F7F1FC] dark:hover:bg-white/20 transition-colors">
             필터 초기화
           </button>
         </div>
@@ -573,65 +1236,41 @@
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div id="about-grid" class="grid grid-cols-1 lg:grid-cols-5 gap-6 sm:gap-8">
           <!-- Creator Intro Card -->
-          <div id="about-profile-card" class="lg:col-span-5 browser-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-all">
+          <div id="about-profile-card" class="browser-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-all lg:col-span-3">
             <div>
               <div class="flex items-start justify-between gap-4">
                 <div class="flex items-center gap-4">
                   <div class="w-14 h-14 rounded-2xl bg-[#FFF6ED] dark:bg-[#3D2B4C] border border-white dark:border-white/10 flex items-center justify-center shadow-sm shrink-0 overflow-hidden relative">
-                    <img
-                      id="about-avatar-img"
-                      src="./og-image.png"
-                      alt="흥부쌤 프로필"
-                      class="teacher-avatar-crop"
-                      onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-                    />
+                    <img id="about-avatar-img" src="./og-image.png" alt="흥부쌤 프로필" class="teacher-avatar-crop" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" style="object-position: 79.2246% 47.9367%; transform-origin: 79.2246% 47.9367%; transform: scale(3.45);">
                     <span class="hidden text-2xl">🧪</span>
                   </div>
                   <div>
                     <span class="text-xs font-bold uppercase tracking-wider text-[#9D63B5] dark:text-[#D5B2F2]">About Lab</span>
-                    <h3 id="about-creator-name" class="text-xl font-bold text-cotton-plum dark:text-[#FAF7FF] mt-0.5">
-                      흥부쌤
-                    </h3>
+                    <h3 id="about-creator-name" class="text-xl font-bold text-cotton-plum dark:text-[#FAF7FF] mt-0.5">흥부쌤</h3>
                   </div>
                 </div>
-                <button
-                  id="btn-edit-profile-card"
-                  type="button"
-                  class="hidden px-3 py-1.5 rounded-xl text-xs font-semibold border border-[#E8DCF4] dark:border-white/15 bg-white/90 dark:bg-white/5 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#F7F1FC] dark:hover:bg-white/10 transition-colors"
-                >
+                <button id="btn-edit-profile-card" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-[#E8DCF4] dark:border-white/15 bg-white/90 dark:bg-white/5 text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#F7F1FC] dark:hover:bg-white/10 transition-colors hidden">
                   ✏️ 프로필 수정
                 </button>
               </div>
 
-              <p id="about-creator-bio" class="mt-4 text-sm sm:text-base text-cotton-muted dark:text-[#C5BCD6] leading-relaxed">
-                아이들과 함께 웃고 배우는 교실을 꿈꾸며, 수업과 학급 운영에 꼭 필요한 작은 웹앱들을 직접 만들고 있습니다.
-              </p>
+              <p id="about-creator-bio" class="mt-4 text-sm sm:text-base text-cotton-muted dark:text-[#C5BCD6] leading-relaxed">아이들과 함께 웃고 배우는 교실을 꿈꾸며, 수업과 학급 운영에 꼭 필요한 작은 웹앱들을 직접 만들고 있습니다.</p>
             </div>
 
             <div class="mt-6 pt-5 border-t border-[#EFE5F8] dark:border-white/10 flex flex-wrap items-center gap-3">
-              <a
-                id="about-blog-link"
-                href="https://blog.naver.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/90 dark:bg-white/5 border border-[#EAE0F5] dark:border-white/15 text-xs sm:text-sm font-semibold text-cotton-plum dark:text-[#EAE2F8] hover:bg-[#F7F1FC] dark:hover:bg-white/10 transition-colors shadow-sm"
-              >
+              <a id="about-blog-link" href="https://hbedulab.tistory.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/90 dark:bg-white/5 border border-[#EAE0F5] dark:border-white/15 text-xs sm:text-sm font-semibold text-cotton-plum dark:text-[#EAE2F8] hover:bg-[#F7F1FC] dark:hover:bg-white/10 transition-colors shadow-sm">
                 <span>📝</span>
                 <span>흥부쌤의 수업 기록 블로그 방문</span>
               </a>
-              <a
-                id="about-email-link"
-                href="mailto:heungbu.lab@example.com"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/90 dark:bg-white/5 border border-[#EAE0F5] dark:border-white/15 text-xs sm:text-sm font-semibold text-cotton-plum dark:text-[#EAE2F8] hover:bg-[#F7F1FC] dark:hover:bg-white/10 transition-colors shadow-sm"
-              >
+              <a id="about-email-link" href="mailto:naruto071883@gmail.com" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/90 dark:bg-white/5 border border-[#EAE0F5] dark:border-white/15 text-xs sm:text-sm font-semibold text-cotton-plum dark:text-[#EAE2F8] hover:bg-[#F7F1FC] dark:hover:bg-white/10 transition-colors shadow-sm">
                 <span>✉️</span>
-                <span id="about-email-text">heungbu.lab@example.com</span>
+                <span id="about-email-text">naruto071883@gmail.com</span>
               </a>
             </div>
           </div>
 
           <!-- GitHub Pages Export & Data Management Card (Admin Mode Only) -->
-          <div id="admin-export-card" class="hidden lg:col-span-2 browser-card rounded-3xl p-6 sm:p-8 flex-col justify-between">
+          <div id="admin-export-card" class="lg:col-span-2 browser-card rounded-3xl p-6 sm:p-8 flex-col justify-between hidden">
             <div>
               <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E0F2FE] dark:bg-[#1E3A52] text-[#356C91] dark:text-[#A5D8FF] text-xs font-bold mb-3">
                 <span>🌐</span>
@@ -646,19 +1285,11 @@
             </div>
 
             <div class="mt-6 flex flex-col gap-2.5">
-              <button
-                id="btn-export-html"
-                type="button"
-                class="btn-cotton w-full px-4 py-3 rounded-xl font-bold text-sm active:scale-[0.99] transition-all flex items-center justify-center gap-2"
-              >
+              <button id="btn-export-html" type="button" class="btn-cotton w-full px-4 py-3 rounded-xl font-bold text-sm active:scale-[0.99] transition-all flex items-center justify-center gap-2">
                 <span>📥</span>
                 <span>GitHub Pages용 index.html 다운로드</span>
               </button>
-              <button
-                id="btn-reset-sample"
-                type="button"
-                class="w-full px-4 py-2.5 rounded-xl border border-[#EAE0F5] dark:border-white/15 bg-white/85 dark:bg-white/5 hover:bg-[#F7F1FC] dark:hover:bg-white/10 text-cotton-muted dark:text-[#C5BCD6] font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5"
-              >
+              <button id="btn-reset-sample" type="button" class="w-full px-4 py-2.5 rounded-xl border border-[#EAE0F5] dark:border-white/15 bg-white/85 dark:bg-white/5 hover:bg-[#F7F1FC] dark:hover:bg-white/10 text-cotton-muted dark:text-[#C5BCD6] font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5">
                 <span>🔄</span>
                 <span>기본 샘플 데이터로 초기화</span>
               </button>
@@ -679,7 +1310,7 @@
   <!-- ========================================================= -->
   <!-- Modal 1: Add / Edit App Modal                             -->
   <!-- ========================================================= -->
-  <div id="app-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2E2836]/45 dark:bg-black/65 backdrop-blur-sm">
+  <div id="app-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2E2836]/45 dark:bg-black/65 backdrop-blur-sm hidden">
     <div class="w-full max-w-lg rounded-3xl bg-[#FDFBFF] dark:bg-[#231F30] border border-[#EBDFF6] dark:border-white/15 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
       <!-- Modal Header -->
       <div class="px-6 py-4 border-b border-[#F2EBF9] dark:border-white/10 flex items-center justify-between">
@@ -691,30 +1322,17 @@
 
       <!-- Modal Form -->
       <form id="app-form" class="p-6 space-y-4 overflow-y-auto">
-        <input type="hidden" id="app-id" />
+        <input type="hidden" id="app-id" value="">
 
         <!-- App Name & Emoji -->
         <div class="grid grid-cols-4 gap-3">
           <div class="col-span-3">
             <label for="app-title" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">앱 이름 *</label>
-            <input
-              id="app-title"
-              type="text"
-              required
-              placeholder="예: 두근두근 모둠 뽑기"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]"
-            />
+            <input id="app-title" type="text" required="" placeholder="예: 두근두근 모둠 뽑기" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]">
           </div>
           <div class="col-span-1">
             <label for="app-icon" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">아이콘</label>
-            <input
-              id="app-icon"
-              type="text"
-              maxlength="4"
-              value="✨"
-              placeholder="🧪"
-              class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-center text-lg focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]"
-            />
+            <input id="app-icon" type="text" maxlength="4" value="✨" placeholder="🧪" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-center text-lg focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]">
           </div>
         </div>
 
@@ -724,36 +1342,83 @@
             <label class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5]">아이콘 선택</label>
             <span class="text-[11px] text-cotton-muted dark:text-[#A99EC0]">클릭해서 선택하거나 위 칸에 직접 입력</span>
           </div>
-          <div
-            id="icon-picker"
-            class="grid grid-cols-8 gap-1.5 p-2.5 rounded-2xl bg-white/80 dark:bg-[#1A1723]/80 border border-[#E8DCF4] dark:border-white/15 max-h-36 overflow-y-auto"
-          >
-            <!-- Rendered by JS -->
+          <div id="icon-picker" class="grid grid-cols-8 gap-1.5 p-2.5 rounded-2xl bg-white/80 dark:bg-[#1A1723]/80 border border-[#E8DCF4] dark:border-white/15 max-h-36 overflow-y-auto">
+            <button type="button" data-icon="🧪" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">🧪</button>
+          
+            <button type="button" data-icon="🎭" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">🎭</button>
+          
+            <button type="button" data-icon="📰" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">📰</button>
+          
+            <button type="button" data-icon="⏱️" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">⏱️</button>
+          
+            <button type="button" data-icon="🎲" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all bg-[#FCE7F3] dark:bg-[#42283C] ring-2 ring-[#E89AC2] scale-105 shadow-sm">🎲</button>
+          
+            <button type="button" data-icon="☁️" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">☁️</button>
+          
+            <button type="button" data-icon="📚" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">📚</button>
+          
+            <button type="button" data-icon="✏️" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">✏️</button>
+          
+            <button type="button" data-icon="🎨" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">🎨</button>
+          
+            <button type="button" data-icon="🎵" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">🎵</button>
+          
+            <button type="button" data-icon="🎤" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">🎤</button>
+          
+            <button type="button" data-icon="📷" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">📷</button>
+          
+            <button type="button" data-icon="🎬" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">🎬</button>
+          
+            <button type="button" data-icon="🧩" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">🧩</button>
+          
+            <button type="button" data-icon="🏆" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">🏆</button>
+          
+            <button type="button" data-icon="💡" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">💡</button>
+          
+            <button type="button" data-icon="🔎" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">🔎</button>
+          
+            <button type="button" data-icon="📊" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">📊</button>
+          
+            <button type="button" data-icon="📅" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">📅</button>
+          
+            <button type="button" data-icon="📢" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">📢</button>
+          
+            <button type="button" data-icon="🎯" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">🎯</button>
+          
+            <button type="button" data-icon="🎡" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">🎡</button>
+          
+            <button type="button" data-icon="🃏" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">🃏</button>
+          
+            <button type="button" data-icon="💌" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">💌</button>
+          
+            <button type="button" data-icon="🌱" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">🌱</button>
+          
+            <button type="button" data-icon="🌈" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">🌈</button>
+          
+            <button type="button" data-icon="⭐" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">⭐</button>
+          
+            <button type="button" data-icon="🔔" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">🔔</button>
+          
+            <button type="button" data-icon="🧭" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">🧭</button>
+          
+            <button type="button" data-icon="💻" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">💻</button>
+          
+            <button type="button" data-icon="🤝" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">🤝</button>
+          
+            <button type="button" data-icon="✨" class="icon-option h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:bg-[#F5EEFB] dark:hover:bg-white/10 hover:scale-105">✨</button>
           </div>
         </div>
 
         <!-- Description -->
         <div>
           <label for="app-desc" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">한 줄 설명 *</label>
-          <textarea
-            id="app-desc"
-            rows="2"
-            required
-            placeholder="이 웹앱이 수업이나 일상에서 어떻게 쓰이는지 간단히 적어주세요."
-            class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5] resize-none"
-          ></textarea>
+          <textarea id="app-desc" rows="2" required="" placeholder="이 웹앱이 수업이나 일상에서 어떻게 쓰이는지 간단히 적어주세요." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5] resize-none"></textarea>
         </div>
 
         <!-- URL -->
         <div>
           <label for="app-url" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">웹앱 URL *</label>
-          <input
-            id="app-url"
-            type="url"
-            required
-            placeholder="https://username.github.io/my-app/"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]"
-          />
+          <input id="app-url" type="url" required="" placeholder="https://username.github.io/my-app/" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]">
         </div>
 
         <!-- Category & Badge -->
@@ -761,27 +1426,15 @@
           <div>
             <div class="flex items-center justify-between mb-1.5">
               <label for="app-category" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5]">카테고리</label>
-              <button
-                id="btn-quick-add-category"
-                type="button"
-                class="text-[11px] font-bold text-[#9D4E76] dark:text-[#F8B8D8] hover:underline"
-              >
+              <button id="btn-quick-add-category" type="button" class="text-[11px] font-bold text-[#9D4E76] dark:text-[#F8B8D8] hover:underline">
                 + 새 카테고리
               </button>
             </div>
-            <select
-              id="app-category"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]"
-            >
-              <!-- Rendered by JS -->
-            </select>
+            <select id="app-category" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]"><option value="수업/학급">수업/학급</option><option value="교육연극">교육연극</option><option value="생활지도">생활지도</option><option value="게임/활동">게임/활동</option><option value="유틸리티">유틸리티</option><option value="기타">기타</option></select>
           </div>
           <div>
             <label for="app-badge" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">배지</label>
-            <select
-              id="app-badge"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]"
-            >
+            <select id="app-badge" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]">
               <option value="">없음</option>
               <option value="NEW">NEW</option>
               <option value="인기">인기</option>
@@ -793,25 +1446,11 @@
         <!-- Inline Quick-Add Category Box (inside App Modal) -->
         <div id="quick-add-category-box" class="hidden p-3 rounded-2xl bg-[#FDF2F8] dark:bg-[#2F223A] border border-[#F5C2DC] dark:border-[#6B3B5E]">
           <div class="flex items-center gap-2">
-            <input
-              id="quick-category-input"
-              type="text"
-              maxlength="20"
-              placeholder="새 카테고리 이름 (예: 학급경영, 국어)"
-              class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-xs text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]"
-            />
-            <button
-              id="btn-quick-category-save"
-              type="button"
-              class="btn-cotton px-3 py-2 rounded-xl text-xs font-bold shrink-0"
-            >
+            <input id="quick-category-input" type="text" maxlength="20" placeholder="새 카테고리 이름 (예: 학급경영, 국어)" class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-xs text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]">
+            <button id="btn-quick-category-save" type="button" class="btn-cotton px-3 py-2 rounded-xl text-xs font-bold shrink-0">
               추가
             </button>
-            <button
-              id="btn-quick-category-cancel"
-              type="button"
-              class="px-2.5 py-2 rounded-xl text-xs font-semibold text-cotton-muted dark:text-[#C5BCD6] hover:bg-white/70 dark:hover:bg-white/10 shrink-0"
-            >
+            <button id="btn-quick-category-cancel" type="button" class="px-2.5 py-2 rounded-xl text-xs font-semibold text-cotton-muted dark:text-[#C5BCD6] hover:bg-white/70 dark:hover:bg-white/10 shrink-0">
               취소
             </button>
           </div>
@@ -820,36 +1459,34 @@
         <!-- Tags -->
         <div>
           <label for="app-tags" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">태그 (쉼표로 구분)</label>
-          <input
-            id="app-tags"
-            type="text"
-            placeholder="예: 교육연극, 모둠활동, 타이머"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]"
-          />
+          <input id="app-tags" type="text" placeholder="예: 교육연극, 모둠활동, 타이머" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]">
         </div>
 
         <!-- Pastel Accent Color Selector -->
         <div>
           <label class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-2">대표 파스텔 컬러</label>
           <div id="color-picker" class="flex flex-wrap items-center gap-2.5">
-            <!-- Rendered by JS -->
-          </div>
-          <input type="hidden" id="app-color" value="pink" />
+              <button type="button" data-color="pink" title="솜사탕 핑크" class="color-dot w-8 h-8 rounded-full bg-[#F8B8D8] border border-black/5 transition-transform ring-2 ring-offset-2 dark:ring-offset-[#231F30] ring-[#E89AC2] scale-110"></button>
+            
+              <button type="button" data-color="lavender" title="소프트 라벤더" class="color-dot w-8 h-8 rounded-full bg-[#D4BFFF] border border-black/5 transition-transform hover:scale-105"></button>
+            
+              <button type="button" data-color="sky" title="파스텔 스카이" class="color-dot w-8 h-8 rounded-full bg-[#A5D8FF] border border-black/5 transition-transform hover:scale-105"></button>
+            
+              <button type="button" data-color="mint" title="크림 민트" class="color-dot w-8 h-8 rounded-full bg-[#A3E8C4] border border-black/5 transition-transform hover:scale-105"></button>
+            
+              <button type="button" data-color="peach" title="피치 코랄" class="color-dot w-8 h-8 rounded-full bg-[#FBC9A5] border border-black/5 transition-transform hover:scale-105"></button>
+            
+              <button type="button" data-color="butter" title="버터 옐로우" class="color-dot w-8 h-8 rounded-full bg-[#F7E396] border border-black/5 transition-transform hover:scale-105"></button>
+            </div>
+          <input type="hidden" id="app-color" value="pink">
         </div>
 
         <!-- Submit Buttons -->
         <div class="pt-3 flex items-center justify-end gap-2 border-t border-[#F2EBF9] dark:border-white/10">
-          <button
-            id="btn-cancel-app-modal"
-            type="button"
-            class="px-4 py-2.5 rounded-xl text-sm font-semibold text-cotton-muted dark:text-[#C5BCD6] hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors"
-          >
+          <button id="btn-cancel-app-modal" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-cotton-muted dark:text-[#C5BCD6] hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors">
             취소
           </button>
-          <button
-            type="submit"
-            class="btn-cotton px-5 py-2.5 rounded-xl text-sm font-bold transition-all"
-          >
+          <button type="submit" class="btn-cotton px-5 py-2.5 rounded-xl text-sm font-bold transition-all">
             저장하기
           </button>
         </div>
@@ -878,29 +1515,16 @@
               <span>프로필 사진 등록 · 크기 및 위치 조절</span>
             </label>
             <div class="flex items-center gap-1.5">
-              <button
-                id="btn-center-avatar"
-                type="button"
-                class="px-2.5 py-1 rounded-lg bg-white/90 dark:bg-white/10 border border-[#E8DCF4] dark:border-white/15 text-[11px] font-semibold text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#FCE7F3] dark:hover:bg-white/20 transition-colors"
-              >
+              <button id="btn-center-avatar" type="button" class="px-2.5 py-1 rounded-lg bg-white/90 dark:bg-white/10 border border-[#E8DCF4] dark:border-white/15 text-[11px] font-semibold text-cotton-plum dark:text-[#E5DCF5] hover:bg-[#FCE7F3] dark:hover:bg-white/20 transition-colors">
                 중앙 맞춤 (1.0x)
               </button>
-              <button
-                id="btn-reset-character-img"
-                type="button"
-                class="px-2.5 py-1 rounded-lg bg-white/90 dark:bg-white/10 border border-[#E8DCF4] dark:border-white/15 text-[11px] font-semibold text-[#9D4E76] dark:text-[#F8B8D8] hover:bg-[#FCE7F3] dark:hover:bg-white/20 transition-colors"
-              >
+              <button id="btn-reset-character-img" type="button" class="px-2.5 py-1 rounded-lg bg-white/90 dark:bg-white/10 border border-[#E8DCF4] dark:border-white/15 text-[11px] font-semibold text-[#9D4E76] dark:text-[#F8B8D8] hover:bg-[#FCE7F3] dark:hover:bg-white/20 transition-colors">
                 기본 흥부쌤 위치
               </button>
             </div>
           </div>
 
-          <input
-            id="prof-character-file"
-            type="file"
-            accept="image/*"
-            class="w-full text-xs text-cotton-muted dark:text-[#C5BCD6] file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-white file:text-[#83395F] dark:file:bg-[#42283C] dark:file:text-[#F8B8D8] hover:file:brightness-95 cursor-pointer shadow-2xs"
-          />
+          <input id="prof-character-file" type="file" accept="image/*" class="w-full text-xs text-cotton-muted dark:text-[#C5BCD6] file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-white file:text-[#83395F] dark:file:bg-[#42283C] dark:file:text-[#F8B8D8] hover:file:brightness-95 cursor-pointer shadow-2xs">
 
           <!-- Dual Live Preview Area -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
@@ -909,18 +1533,8 @@
               <span class="text-[11px] font-bold text-cotton-muted dark:text-[#B9AFCB] mb-2">
                 크롭 조절 미리보기 (드래그·휠 확대)
               </span>
-              <div
-                id="avatar-crop-stage"
-                title="드래그하여 위치 이동, 마우스 휠로 확대/축소"
-                class="relative w-32 h-32 rounded-3xl bg-[#FFF6ED] dark:bg-[#3D2B4C] border-2 border-[#E89AC2] shadow-md overflow-hidden cursor-grab active:cursor-grabbing touch-none select-none"
-              >
-                <img
-                  id="preview-crop-img"
-                  src="./og-image.png"
-                  alt="크롭 미리보기"
-                  class="teacher-avatar-crop"
-                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-                />
+              <div id="avatar-crop-stage" title="드래그하여 위치 이동, 마우스 휠로 확대/축소" class="relative w-32 h-32 rounded-3xl bg-[#FFF6ED] dark:bg-[#3D2B4C] border-2 border-[#E89AC2] shadow-md overflow-hidden cursor-grab active:cursor-grabbing touch-none select-none">
+                <img id="preview-crop-img" src="./og-image.png" alt="크롭 미리보기" class="teacher-avatar-crop" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
                 <span class="hidden w-full h-full flex items-center justify-center text-3xl">🧪</span>
                 <!-- Subtle Rule-of-Thirds Guide Overlay -->
                 <div class="pointer-events-none absolute inset-0 border border-white/40 rounded-3xl">
@@ -937,13 +1551,7 @@
               </span>
               <div class="my-auto p-3 rounded-2xl bg-gradient-to-r from-[#FCE7F3]/70 via-[#FFF8EE]/80 to-[#E0F2FE]/70 dark:from-[#322442] dark:to-[#223047] border border-white dark:border-white/15 flex items-center gap-3 shadow-xs">
                 <div class="w-12 h-12 rounded-2xl bg-[#FFF6ED] dark:bg-[#3D2B4C] border border-white dark:border-white/15 flex items-center justify-center shadow-sm shrink-0 overflow-hidden relative">
-                  <img
-                    id="preview-card-img"
-                    src="./og-image.png"
-                    alt="카드 적용 미리보기"
-                    class="teacher-avatar-crop"
-                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-                  />
+                  <img id="preview-card-img" src="./og-image.png" alt="카드 적용 미리보기" class="teacher-avatar-crop" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
                   <span class="hidden text-xl">🧪</span>
                 </div>
                 <div class="min-w-0">
@@ -971,7 +1579,7 @@
                 <span>🔍 크기</span>
                 <span id="val-avatar-zoom" class="text-[#9D4E76] dark:text-[#F8B8D8]">3.3x</span>
               </div>
-              <input id="range-avatar-zoom" type="range" min="1" max="5" step="0.05" value="3.3" class="cotton-range w-full" />
+              <input id="range-avatar-zoom" type="range" min="1" max="5" step="0.05" value="3.3" class="cotton-range w-full">
             </div>
 
             <div class="p-2.5 rounded-xl bg-white/80 dark:bg-[#1A1723]/75 border border-white dark:border-white/10">
@@ -979,7 +1587,7 @@
                 <span>↔️ 가로 위치</span>
                 <span id="val-avatar-x" class="text-[#6B4EA1] dark:text-[#D4BFFF]">75%</span>
               </div>
-              <input id="range-avatar-x" type="range" min="0" max="100" step="0.5" value="74.5" class="cotton-range w-full" />
+              <input id="range-avatar-x" type="range" min="0" max="100" step="0.5" value="74.5" class="cotton-range w-full">
             </div>
 
             <div class="p-2.5 rounded-xl bg-white/80 dark:bg-[#1A1723]/75 border border-white dark:border-white/10">
@@ -987,13 +1595,13 @@
                 <span>↕️ 세로 위치</span>
                 <span id="val-avatar-y" class="text-[#356C91] dark:text-[#A5D8FF]">47%</span>
               </div>
-              <input id="range-avatar-y" type="range" min="0" max="100" step="0.5" value="47" class="cotton-range w-full" />
+              <input id="range-avatar-y" type="range" min="0" max="100" step="0.5" value="47" class="cotton-range w-full">
             </div>
           </div>
 
           <!-- Optional: Also sync custom photo to bottom-right background -->
           <label class="flex items-center gap-2 text-[11px] text-cotton-muted dark:text-[#C0B7D1] cursor-pointer select-none">
-            <input id="prof-apply-to-bg" type="checkbox" class="rounded border-[#D8C6EC] text-[#D98BB5] focus:ring-[#D3B6F5]" />
+            <input id="prof-apply-to-bg" type="checkbox" class="rounded border-[#D8C6EC] text-[#D98BB5] focus:ring-[#D3B6F5]">
             <span>하단 배경 일러스트에도 이 이미지 함께 적용 (해제 시 기본 흥부쌤·아이들 배경 유지)</span>
           </label>
         </div>
@@ -1001,32 +1609,32 @@
         <!-- Text Info Fields -->
         <div>
           <label for="prof-site-title" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">사이트 이름</label>
-          <input id="prof-site-title" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]" />
+          <input id="prof-site-title" type="text" required="" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]">
         </div>
         <div>
           <label for="prof-hero-title" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">메인 타이틀</label>
-          <input id="prof-hero-title" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]" />
+          <input id="prof-hero-title" type="text" required="" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]">
         </div>
         <div>
           <label for="prof-hero-subtitle" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">상단 소개 문구</label>
-          <textarea id="prof-hero-subtitle" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5] resize-none"></textarea>
+          <textarea id="prof-hero-subtitle" rows="2" required="" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5] resize-none"></textarea>
         </div>
         <div class="pt-2 border-t border-[#F2EBF9] dark:border-white/10">
           <label for="prof-creator-name" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">제작자 이름 / 닉네임</label>
-          <input id="prof-creator-name" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]" />
+          <input id="prof-creator-name" type="text" required="" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]">
         </div>
         <div>
           <label for="prof-creator-bio" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">제작자 소개글</label>
-          <textarea id="prof-creator-bio" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5] resize-none"></textarea>
+          <textarea id="prof-creator-bio" rows="3" required="" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5] resize-none"></textarea>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="prof-blog" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">수업 기록 블로그 URL</label>
-            <input id="prof-blog" type="url" placeholder="https://blog.naver.com/username" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]" />
+            <input id="prof-blog" type="url" placeholder="https://blog.naver.com/username" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]">
           </div>
           <div>
             <label for="prof-email" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1.5">이메일</label>
-            <input id="prof-email" type="email" placeholder="heungbu.lab@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]" />
+            <input id="prof-email" type="email" placeholder="heungbu.lab@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]">
           </div>
         </div>
 
@@ -1037,11 +1645,7 @@
               <span>💬</span>
               <span>카카오톡 링크 OG 설정 및 미리보기 확인</span>
             </span>
-            <button
-              id="btn-fill-current-url"
-              type="button"
-              class="px-2.5 py-1 rounded-lg bg-white/90 dark:bg-white/10 border border-[#FCD34D] dark:border-white/15 text-[11px] font-semibold text-[#7C5E10] dark:text-[#FDE68A] hover:brightness-95 transition-all"
-            >
+            <button id="btn-fill-current-url" type="button" class="px-2.5 py-1 rounded-lg bg-white/90 dark:bg-white/10 border border-[#FCD34D] dark:border-white/15 text-[11px] font-semibold text-[#7C5E10] dark:text-[#FDE68A] hover:brightness-95 transition-all">
               현재 배포 주소 자동 채우기
             </button>
           </div>
@@ -1056,12 +1660,7 @@
               <span class="text-[10px] font-semibold text-[#2F7252] dark:text-[#A3E8C4]">권장 500KB 이하</span>
             </div>
 
-            <input
-              id="og-compress-file"
-              type="file"
-              accept="image/*"
-              class="w-full text-xs text-cotton-muted dark:text-[#C5BCD6] file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-[#FEF3C7] file:text-[#7C5E10] dark:file:bg-[#4A3D1C] dark:file:text-[#FDE68A] hover:file:brightness-95 cursor-pointer"
-            />
+            <input id="og-compress-file" type="file" accept="image/*" class="w-full text-xs text-cotton-muted dark:text-[#C5BCD6] file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-[#FEF3C7] file:text-[#7C5E10] dark:file:bg-[#4A3D1C] dark:file:text-[#FDE68A] hover:file:brightness-95 cursor-pointer">
 
             <div class="flex flex-wrap items-center gap-3">
               <div class="flex-1 min-w-[140px]">
@@ -1069,15 +1668,10 @@
                   <span>압축 화질 (JPG)</span>
                   <span id="og-compress-quality-val" class="font-bold text-[#7C5E10] dark:text-[#FDE68A]">82%</span>
                 </div>
-                <input id="og-compress-quality" type="range" min="0.5" max="0.92" step="0.02" value="0.82" class="cotton-range w-full" />
+                <input id="og-compress-quality" type="range" min="0.5" max="0.92" step="0.02" value="0.82" class="cotton-range w-full">
               </div>
 
-              <button
-                id="btn-download-og-jpg"
-                type="button"
-                disabled
-                class="px-3.5 py-2 rounded-xl bg-[#FEE500] text-[#191919] text-xs font-bold shadow-xs hover:brightness-95 disabled:opacity-40 disabled:cursor-not-allowed transition-all shrink-0"
-              >
+              <button id="btn-download-og-jpg" type="button" disabled="" class="px-3.5 py-2 rounded-xl bg-[#FEE500] text-[#191919] text-xs font-bold shadow-xs hover:brightness-95 disabled:opacity-40 disabled:cursor-not-allowed transition-all shrink-0">
                 📥 og-image.jpg 다운로드
               </button>
             </div>
@@ -1092,45 +1686,27 @@
               <label for="prof-og-url" class="block text-[11px] font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1">
                 실제 배포 웹페이지 주소 (og:url)
               </label>
-              <input
-                id="prof-og-url"
-                type="url"
-                placeholder="https://edulab-rust.vercel.app/"
-                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-xs text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#FCD34D]"
-              />
+              <input id="prof-og-url" type="url" placeholder="https://edulab-rust.vercel.app/" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-xs text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#FCD34D]">
             </div>
             <div>
               <label for="prof-og-image" class="block text-[11px] font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1">
                 OG 썸네일 이미지 주소 (og:image · 반드시 https:// 전체 경로)
               </label>
-              <input
-                id="prof-og-image"
-                type="url"
-                placeholder="https://edulab-rust.vercel.app/og-image.jpg?v=2"
-                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-xs text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#FCD34D]"
-              />
+              <input id="prof-og-image" type="url" placeholder="https://edulab-rust.vercel.app/og-image.jpg?v=2" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-xs text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#FCD34D]">
             </div>
           </div>
 
           <!-- Simulated KakaoTalk Share Card -->
           <div class="rounded-2xl bg-white dark:bg-[#1E1B29] border border-[#EAE0F5] dark:border-white/10 overflow-hidden shadow-xs">
             <div class="relative aspect-[1.91/1] w-full bg-[#FCE7F3]/50 dark:bg-[#2B2238] flex items-center justify-center overflow-hidden">
-              <img
-                id="preview-og-img"
-                src="./og-image.png"
-                alt="카카오톡 OG 미리보기"
-                class="w-full h-full object-cover"
-              />
+              <img id="preview-og-img" src="./og-image.png" alt="카카오톡 OG 미리보기" class="w-full h-full object-cover">
               <div id="preview-og-fallback" class="hidden text-center px-4">
                 <div class="text-2xl mb-1">🖼️</div>
                 <p class="text-[11px] font-semibold text-cotton-muted dark:text-[#C5BCD6]">
                   og-image.png 이미지를 불러올 수 없습니다. 배포 폴더에 og-image.png를 함께 올려주세요.
                 </p>
               </div>
-              <span
-                id="og-img-status"
-                class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/95 dark:bg-[#231F30]/95 text-[#2F7252] dark:text-[#A3E8C4] shadow-xs"
-              >
+              <span id="og-img-status" class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/95 dark:bg-[#231F30]/95 text-[#2F7252] dark:text-[#A3E8C4] shadow-xs">
                 확인 중...
               </span>
             </div>
@@ -1151,12 +1727,7 @@
             <span class="text-[11px] text-[#7C5E10] dark:text-[#E5D399]">
               * 수정 후 <strong>index.html 다운로드</strong>하여 덮어쓰세요.
             </span>
-            <a
-              href="https://developers.kakao.com/tool/debugger/sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FEE500] text-[#191919] text-[11px] font-bold hover:brightness-95 transition-all"
-            >
+            <a href="https://developers.kakao.com/tool/debugger/sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FEE500] text-[#191919] text-[11px] font-bold hover:brightness-95 transition-all">
               <span>🔗 카카오 공유 디버거 (캐시 초기화)</span>
             </a>
           </div>
@@ -1198,8 +1769,8 @@
   <!-- ========================================================= -->
   <!-- Modal 4: Admin Password Unlock Modal                      -->
   <!-- ========================================================= -->
-  <div id="password-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2E2836]/45 dark:bg-black/65 backdrop-blur-sm">
-    <div id="password-modal-card" class="w-full max-w-sm rounded-3xl bg-[#FDFBFF] dark:bg-[#231F30] border border-[#EBDFF6] dark:border-white/15 shadow-2xl p-6">
+  <div id="password-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2E2836]/45 dark:bg-black/65 backdrop-blur-sm hidden">
+    <div id="password-modal-card" class="w-full max-w-sm rounded-3xl bg-[#FDFBFF] dark:bg-[#231F30] border border-[#EBDFF6] dark:border-white/15 shadow-2xl p-6 animate-shake">
       <div class="flex items-center justify-between mb-4">
         <div class="flex items-center gap-2.5">
           <span class="w-9 h-9 rounded-2xl bg-[#FCE7F3] dark:bg-[#42283C] text-[#9D4E76] dark:text-[#F8B8D8] flex items-center justify-center text-lg">🔒</span>
@@ -1216,31 +1787,17 @@
 
       <form id="password-form" class="space-y-3">
         <div>
-          <input
-            id="admin-password-input"
-            type="password"
-            required
-            autocomplete="current-password"
-            placeholder="비밀번호 입력"
-            class="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]"
-          />
-          <p id="password-error-msg" class="hidden mt-1.5 text-xs font-semibold text-[#C84B7B] dark:text-[#F8A5C2]">
+          <input id="admin-password-input" type="password" required="" autocomplete="current-password" placeholder="비밀번호 입력" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]">
+          <p id="password-error-msg" class="mt-1.5 text-xs font-semibold text-[#C84B7B] dark:text-[#F8A5C2]">
             비밀번호가 올바르지 않습니다. 다시 확인해 주세요.
           </p>
         </div>
 
         <div class="pt-2 flex items-center gap-2">
-          <button
-            id="btn-cancel-password-modal"
-            type="button"
-            class="flex-1 py-2.5 rounded-xl border border-[#E8DCF4] dark:border-white/15 text-sm font-semibold text-cotton-muted dark:text-[#D5CBE8] hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors"
-          >
+          <button id="btn-cancel-password-modal" type="button" class="flex-1 py-2.5 rounded-xl border border-[#E8DCF4] dark:border-white/15 text-sm font-semibold text-cotton-muted dark:text-[#D5CBE8] hover:bg-[#F5EEFB] dark:hover:bg-white/10 transition-colors">
             취소
           </button>
-          <button
-            type="submit"
-            class="btn-cotton flex-1 py-2.5 rounded-xl text-sm font-bold transition-all"
-          >
+          <button type="submit" class="btn-cotton flex-1 py-2.5 rounded-xl text-sm font-bold transition-all">
             잠금 해제
           </button>
         </div>
@@ -1266,15 +1823,15 @@
       <form id="change-password-form" class="space-y-3">
         <div>
           <label for="pw-current" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1">현재 비밀번호</label>
-          <input id="pw-current" type="password" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]" />
+          <input id="pw-current" type="password" required="" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]">
         </div>
         <div>
           <label for="pw-new" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1">새 비밀번호 (4자 이상)</label>
-          <input id="pw-new" type="password" required minlength="4" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]" />
+          <input id="pw-new" type="password" required="" minlength="4" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]">
         </div>
         <div>
           <label for="pw-confirm" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5] mb-1">새 비밀번호 확인</label>
-          <input id="pw-confirm" type="password" required minlength="4" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]" />
+          <input id="pw-confirm" type="password" required="" minlength="4" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]">
         </div>
         <p id="change-pw-error" class="hidden text-xs font-semibold text-[#C84B7B] dark:text-[#F8A5C2]"></p>
 
@@ -1312,18 +1869,8 @@
         <form id="category-add-form" class="space-y-1.5">
           <label for="new-category-input" class="block text-xs font-bold text-cotton-plum dark:text-[#E5DCF5]">새 카테고리 추가</label>
           <div class="flex items-center gap-2">
-            <input
-              id="new-category-input"
-              type="text"
-              maxlength="20"
-              required
-              placeholder="예: 학급경영, 수학, 상담"
-              class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]"
-            />
-            <button
-              type="submit"
-              class="btn-cotton px-4 py-2.5 rounded-xl text-sm font-bold shrink-0 active:scale-95 transition-all"
-            >
+            <input id="new-category-input" type="text" maxlength="20" required="" placeholder="예: 학급경영, 수학, 상담" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1A1723] border border-[#E8DCF4] dark:border-white/15 text-sm text-cotton-plum dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D3B6F5]">
+            <button type="submit" class="btn-cotton px-4 py-2.5 rounded-xl text-sm font-bold shrink-0 active:scale-95 transition-all">
               + 추가
             </button>
           </div>
@@ -1346,11 +1893,7 @@
 
       <!-- Modal Footer -->
       <div class="px-6 py-3.5 border-t border-[#F2EBF9] dark:border-white/10 flex justify-end">
-        <button
-          id="btn-done-category-modal"
-          type="button"
-          class="btn-cotton px-5 py-2 rounded-xl text-sm font-bold transition-all"
-        >
+        <button id="btn-done-category-modal" type="button" class="btn-cotton px-5 py-2 rounded-xl text-sm font-bold transition-all">
           완료
         </button>
       </div>
@@ -1358,10 +1901,10 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] opacity-0 translate-y-3 transition-all duration-300">
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] transition-all duration-300 opacity-0 translate-y-3">
     <div class="px-5 py-3 rounded-2xl bg-[#2E2836] dark:bg-[#F5EEFB] text-white dark:text-[#2E2836] text-sm font-semibold shadow-xl flex items-center gap-2">
-      <span id="toast-icon">✨</span>
-      <span id="toast-message">저장되었습니다.</span>
+      <span id="toast-icon">🎉</span>
+      <span id="toast-message">새 웹앱이 등록되었습니다.</span>
     </div>
   </div>
 
@@ -1450,109 +1993,186 @@
 
       /* __INITIAL_DATA_START__ */
       const INITIAL_DATA = {
-        dataVersion: 1797394300000,
-        adminPasswordHash: '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4',
-        categories: ['수업/학급', '생활지도', '교육연극', '게임/활동', '유틸리티', '기타'],
-        profile: {
-          siteTitle: '흥부쌤의 교육LAB',
-          heroTitle: '흥부쌤의 교육LAB',
-          heroSubtitle:
-            '교실에서 바로 쓰는 교육용 웹앱 모음집 · 수업과 학급 운영을 즐겁게 만드는 작은 실험실입니다.',
-          creatorName: '흥부쌤',
-          creatorBio:
-            '아이들과 함께 웃고 배우는 교실을 꿈꾸며, 수업과 학급 운영에 꼭 필요한 작은 웹앱들을 직접 만들고 있습니다.',
-          blogUrl: 'https://hbedulab.tistory.com/',
-          email: 'naruto071883@gmail.com',
-          ogUrl: 'https://edulab-rust.vercel.app/',
-          ogImage: 'https://edulab-rust.vercel.app/og-image.png',
-          characterImage: '',
-          avatarZoom: 3.45,
-          avatarPosX: 79.22455533596838,
-          avatarPosY: 47.93667654808959,
-          applyToBg: false,
-        },
-        apps: [
-          {
-            id: 'app-1797394081493',
-            title: '마음 평화소(갈등 중재)',
-            icon: '💌',
-            description: '감정 확인부터 격려·해결까지, 아이들 스스로 마음을 푸는 갈등 중재 도우미',
-            url: 'https://peacetalk-kappa.vercel.app/',
-            category: '수업/학급',
-            badge: '추천',
-            color: 'pink',
-            tags: ['사회정서역량', '자기인식', '관계기술', '갈등조정'],
-          },
-          {
-            id: 'app-1797385786865',
-            title: 'See Think Wonder 비주얼 보드',
-            icon: '🔎',
-            description: '보이는 것, 생각나는 것, 궁금한 것을 한 눈에 볼 수 있어요.',
-            url: 'https://stwboard.vercel.app/',
-            category: '수업/학급',
-            badge: '',
-            color: 'mint',
-            tags: ['IB수업', '탐구수업'],
-          },
-          {
-            id: 'app-1797341594235',
-            title: '초등 성장 나침반',
-            icon: '💌',
-            description:
-              '학년군과 성별을 선택하시면 발달 시기에 맞춘 정서·생활, 학습, 건강 문항과 가정 내 실천 가이드를 안내해 드립니다.',
-            url: 'https://compass-five-gamma.vercel.app/',
-            category: '기타',
-            badge: '',
-            color: 'butter',
-            tags: [],
-          },
-          {
-            id: 'app-drama-1',
-            title: '교육연극 활동 모음',
-            icon: '🎭',
-            description: '교실에서 바로 활용할 수 있는 교육연극 기법과 역할놀이 활동 가이드를 한곳에 모았습니다.',
-            url: 'https://hbedurama.vercel.app/',
-            category: '교육연극',
-            badge: '추천',
-            color: 'lavender',
-            tags: ['교육연극', '역할놀이', '수업활동'],
-          },
-          {
-            id: 'app-news-2',
-            title: '우리 반 1년 신문 기사 만들기',
-            icon: '📰',
-            description: '학급의 소중한 추억과 사진을 모아 표·그래프와 함께 생생한 우리 반 신문을 완성해 보세요.',
-            url: 'https://hbclass-news.vercel.app/',
-            category: '수업/학급',
-            badge: 'NEW',
-            color: 'peach',
-            tags: ['학급신문', '추억정리', '글쓰기'],
-          },
-          {
-            id: 'app-timer-3',
-            title: '체육관 올인원 키트',
-            icon: '⏱️',
-            description:
-              '점수판, 3종 타이머(카운트다운·스톱워치·순환운동), 줄넘기 계수기, 전신 반응 신호등, 전자 호루라기·효과음 보드, 선공·미션 뽑기까지 6개 핵심 기능 탑재!',
-            url: 'https://gymkit-cyan.vercel.app/',
-            category: '유틸리티',
-            badge: '인기',
-            color: 'sky',
-            tags: ['타이머', '수업도구', '시간관리'],
-          },
-          {
-            id: 'app-group-4',
-            title: '피라미드 달리기',
-            icon: '🧩',
-            description: '피라미드 달리기 규칙 설명과 놀이 시간에 바로 사용할 수 있어요.',
-            url: 'https://pyramidrun.vercel.app/',
-            category: '게임/활동',
-            badge: '',
-            color: 'pink',
-            tags: ['모둠뽑기', '랜덤추첨', '학급운영'],
-          },
-        ],
-      };
+  "dataVersion": 1797811453790,
+  "adminPasswordHash": "1bec026ad7b921c876e44e89dd076cd90aab9665e0cd0b38512d137982acbd3b",
+  "categories": [
+    "수업/학급",
+    "교육연극",
+    "생활지도",
+    "게임/활동",
+    "유틸리티",
+    "기타"
+  ],
+  "profile": {
+    "siteTitle": "흥부쌤의 교육LAB",
+    "heroTitle": "흥부쌤의 교육LAB",
+    "heroSubtitle": "교실에서 바로 쓰는 교육용 웹앱 모음집 · 수업과 학급 운영을 즐겁게 만드는 작은 실험실입니다.",
+    "creatorName": "흥부쌤",
+    "creatorBio": "아이들과 함께 웃고 배우는 교실을 꿈꾸며, 수업과 학급 운영에 꼭 필요한 작은 웹앱들을 직접 만들고 있습니다.",
+    "blogUrl": "https://hbedulab.tistory.com/",
+    "email": "naruto071883@gmail.com",
+    "ogUrl": "https://edulab-rust.vercel.app/",
+    "ogImage": "https://edulab-rust.vercel.app/og-image.png",
+    "characterImage": "",
+    "avatarZoom": 3.45,
+    "avatarPosX": 79.22455533596838,
+    "avatarPosY": 47.93667654808959,
+    "applyToBg": false
+  },
+  "apps": [
+    {
+      "id": "app-1797811331656",
+      "title": "우리 반 부루마블",
+      "icon": "🎲",
+      "description": "1~6학년 2022 개정 교육과정 교과 미션과 학급 나눔을 함께 즐기는 교실 주사위 보드게임 웹앱",
+      "url": "https://class-marble.vercel.app/",
+      "category": "수업/학급",
+      "badge": "추천",
+      "color": "pink",
+      "tags": [
+        "학기말마무리",
+        "복습활동",
+        "보드게임"
+      ]
+    },
+    {
+      "id": "app-1797558913987",
+      "title": "리듬퀴즈",
+      "icon": "🌈",
+      "description": "위에서 내려오는 막대 바를 동높이 투명 슬롯에 맞춰 누르며 규칙 찾기 문제를 푸는 4레인 리듬 퀴즈 게임입니다.",
+      "url": "https://rhythmquiz-eight.vercel.app/",
+      "category": "수업/학급",
+      "badge": "NEW",
+      "color": "pink",
+      "tags": [
+        "규칙찾기",
+        "리듬게임",
+        "막대바리듬",
+        "수학퀴즈"
+      ]
+    },
+    {
+      "id": "app-1797401412436",
+      "title": "(책 만들기)슬기로운 2학년 생활",
+      "icon": "📚",
+      "description": "후배들을 위한 질문을 직접 정하고 그림과 글로 8쪽 미니북을 만들어 스르륵 넘겨 읽는 2학년 학급 책 만들기 웹앱입니다.",
+      "url": "https://grade2book.vercel.app/",
+      "category": "수업/학급",
+      "badge": "추천",
+      "color": "pink",
+      "tags": [
+        "책만들기",
+        "통합(기억)",
+        "2학년 사용설명서"
+      ]
+    },
+    {
+      "id": "app-news-2",
+      "title": "우리 반 1년 신문 기사 만들기",
+      "icon": "📰",
+      "description": "학급의 소중한 추억과 사진을 모아 표·그래프와 함께 생생한 우리 반 신문을 완성해 보세요.",
+      "url": "https://hbclass-news.vercel.app/",
+      "category": "수업/학급",
+      "badge": "NEW",
+      "color": "peach",
+      "tags": [
+        "학급신문",
+        "추억정리",
+        "글쓰기"
+      ]
+    },
+    {
+      "id": "app-group-4",
+      "title": "피라미드 달리기",
+      "icon": "🧩",
+      "description": "피라미드 달리기 규칙 설명과 놀이 시간에 바로 사용할 수 있어요.",
+      "url": "https://pyramidrun.vercel.app/",
+      "category": "게임/활동",
+      "badge": "",
+      "color": "pink",
+      "tags": [
+        "모둠뽑기",
+        "랜덤추첨",
+        "학급운영"
+      ]
+    },
+    {
+      "id": "app-timer-3",
+      "title": "체육관 올인원 키트",
+      "icon": "⏱️",
+      "description": "점수판, 3종 타이머(카운트다운·스톱워치·순환운동), 줄넘기 계수기, 전신 반응 신호등, 전자 호루라기·효과음 보드, 선공·미션 뽑기까지 6개 핵심 기능 탑재!",
+      "url": "https://gymkit-cyan.vercel.app/",
+      "category": "유틸리티",
+      "badge": "인기",
+      "color": "sky",
+      "tags": [
+        "점수판",
+        "타이머",
+        "수업도구",
+        "시간관리"
+      ]
+    },
+    {
+      "id": "app-drama-1",
+      "title": "교육연극 활동 모음",
+      "icon": "🎭",
+      "description": "교실에서 바로 활용할 수 있는 교육연극 기법과 역할놀이 활동 가이드를 한곳에 모았습니다.",
+      "url": "https://hbedurama.vercel.app/",
+      "category": "교육연극",
+      "badge": "추천",
+      "color": "lavender",
+      "tags": [
+        "교육연극",
+        "역할놀이",
+        "수업활동"
+      ]
+    },
+    {
+      "id": "app-1797394081493",
+      "title": "마음 평화소(갈등 중재)",
+      "icon": "💌",
+      "description": "감정 확인부터 격려·해결까지, 아이들 스스로 마음을 푸는 갈등 중재 도우미",
+      "url": "https://peacetalk-kappa.vercel.app/",
+      "category": "생활지도",
+      "badge": "추천",
+      "color": "pink",
+      "tags": [
+        "사회정서역량",
+        "자기인식",
+        "관계기술",
+        "갈등조정"
+      ]
+    },
+    {
+      "id": "app-1797341594235",
+      "title": "초등 성장 나침반",
+      "icon": "💌",
+      "description": "학년군과 성별을 선택하시면 발달 시기에 맞춘 정서·생활, 학습, 건강 문항과 가정 내 실천 가이드를 안내해 드립니다.",
+      "url": "https://compass-five-gamma.vercel.app/",
+      "category": "생활지도",
+      "badge": "추천",
+      "color": "butter",
+      "tags": [
+        "가정연계",
+        "우리아이진단"
+      ]
+    },
+    {
+      "id": "app-1797385786865",
+      "title": "See Think Wonder 비주얼 보드",
+      "icon": "🔎",
+      "description": "보이는 것, 생각나는 것, 궁금한 것을 한 눈에 볼 수 있어요.",
+      "url": "https://stwboard.vercel.app/",
+      "category": "수업/학급",
+      "badge": "NEW",
+      "color": "mint",
+      "tags": [
+        "IB수업",
+        "탐구수업"
+      ]
+    }
+  ]
+};
       /* __INITIAL_DATA_END__ */
 
       // Application State
@@ -3748,5 +4368,5 @@
       renderAll();
     })();
   </script>
-</body>
-</html>
+
+<!----comment node----></body></html>
